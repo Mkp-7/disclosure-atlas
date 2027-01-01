@@ -1,6 +1,8 @@
 """Dependency-free smoke test for the public release."""
 
-import csv, json, subprocess
+import csv
+import json
+import subprocess
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -26,3 +28,13 @@ for path in subprocess.check_output(["git", "ls-files"], text=True).splitlines()
     assert not path.startswith(("data/derived/", "work/", "data/raw/", ".venv/"))
     assert ".sqlite" not in path and ".env" not in path
 print("Public snapshot passes consistency and exclusion checks.")
+
+# Reject a checked-in snapshot that diverges from the shared interface or annotations.
+for asset in ("ui.js", "style.css"):
+    assert (root / "web" / asset).read_text(encoding="utf8") in s
+with (root / "data/assessments.csv").open(encoding="utf8") as f:
+    ref = {(r["model"], int(r["topic"])): r for r in csv.DictReader(f)}
+for r in d["records"]:
+    original = ref[r["model"], r["topic"]]
+    for field in ("grade", "page", "anchor", "reason", "role"):
+        assert str(r[field]) == original[field], (r["id"], field)

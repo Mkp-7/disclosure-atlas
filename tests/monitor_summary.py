@@ -1,5 +1,5 @@
-from pathlib import Path
 import json
+from pathlib import Path
 from urllib.parse import urlparse
 
 data = json.loads(Path("data/derived/monitor.json").read_text())
