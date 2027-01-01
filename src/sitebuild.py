@@ -34,7 +34,18 @@ def public_html(data):
         "</head>", "<style>" + asset("studio.css") + "</style></head>"
     ).replace(
         "<script>window.snapshot=",
-        "<script>" + asset("studio.js") + "</script><script>window.snapshot=",
+        "<script>"
+        + "\n".join(
+            asset(name)
+            for name in (
+                "rank.js",
+                "results.js",
+                "engines.js",
+                "research.js",
+                "studio.js",
+            )
+        )
+        + "</script><script>window.snapshot=",
     )
 
 

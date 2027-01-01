@@ -101,6 +101,17 @@ with TemporaryDirectory() as sandbox, sync_playwright() as pw:
     )
     p.click("#citeBtn")
     assert p.input_value("#refPage") == "2"
+    p.locator("#similar").evaluate("el=>el.closest('details').open=true")
+    p.click("#similar")
+    p.wait_for_selector("#semantic .hit", timeout=90000)
+    assert "p. 3" in p.locator("#semantic .hit").first.inner_text()
+    p.click("#scan")
+    p.wait_for_function(
+        "document.querySelector('#scanState').textContent.includes('OCR text')",
+        timeout=90000,
+    )
+    assert "French" in p.text_content("#readText")
+    p.fill("#refPage", "2")
     save(p, "Reader One", "Direct")
     p.fill("#remarks", "Changed view of evidence.")
     p.select_option("#vote", "Partial")
@@ -118,8 +129,12 @@ with TemporaryDirectory() as sandbox, sync_playwright() as pw:
     upload(mobile)
     mobile.select_option("#focusTopic", "4")
     assert mobile.locator("#ranked").count() == 0
+    assert not mobile.locator("#leadsCsv,#compareNew,#similar,#anchorBtn").count()
+    mobile.evaluate("location.hash='#evaluation'")
+    mobile.wait_for_url("**/#workspace/current/4")
     mobile.fill("#refPage", "2")
     save(mobile, "Reader Two", "Direct")
+    assert mobile.is_disabled("#vote")
     mobile.screenshot(path=sandbox + "/phone.png", full_page=True)
     mobile.locator("#decision a").click()
     mobile.set_input_files("#importFile", a)
@@ -134,6 +149,14 @@ with TemporaryDirectory() as sandbox, sync_playwright() as pw:
         raise
     assert "1 matches" in p.inner_text("#pageInfo").lower()
     p.screenshot(path=sandbox + "/built.png")
+    mobile.goto(base + "#research")
+    mobile.wait_for_selector("#chain")
+    assert mobile.evaluate("document.documentElement.scrollWidth") == 390
+    p.goto(base + "#research")
+    p.click("#context")
+    p.wait_for_selector("#contexts a", timeout=30000)
+    p.goto(base + "#evaluation")
+    p.wait_for_selector("text=45 / 47")
     assert not errors, errors
     b.close()
 server.shutdown()

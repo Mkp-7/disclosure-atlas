@@ -30,7 +30,16 @@ for path in subprocess.check_output(["git", "ls-files"], text=True).splitlines()
 print("Public snapshot passes consistency and exclusion checks.")
 
 # Reject a checked-in snapshot that diverges from the shared interface or annotations.
-for asset in ("ui.js", "style.css", "studio.js", "studio.css"):
+for asset in (
+    "ui.js",
+    "style.css",
+    "studio.js",
+    "studio.css",
+    "rank.js",
+    "research.js",
+    "results.js",
+    "engines.js",
+):
     assert (root / "web" / asset).read_text(encoding="utf8") in s
 with (root / "data/assessments.csv").open(encoding="utf8") as f:
     ref = {(r["model"], int(r["topic"])): r for r in csv.DictReader(f)}
@@ -41,3 +50,18 @@ for r in d["records"]:
 
 for asset in ["pdf.js", "worker.js", "LICENSE"]:
     assert (root / "docs/vendor/pdfjs" / asset).is_file()
+
+extra = json.loads(
+    (root / "web/results.js")
+    .read_text(encoding="utf8")
+    .removeprefix("const Results=")
+    .strip()
+    .removesuffix(";")
+)
+assert extra["bench"] == json.loads((root / "data/browser.json").read_text())
+assert len(extra["cards"]) == 11
+for c, ref in zip(
+    extra["cards"], json.loads((root / "data/transfer.json").read_text())
+):
+    assert len(c.pop("ranks")) == len(c["labels"]) == 11
+    assert c == ref

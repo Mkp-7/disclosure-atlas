@@ -44,10 +44,11 @@ const tabs = [
 ];
 const hosted = demo && location.protocol !== "file:";
 if (hosted) {
-  tabs.push("Workspace", "Reviews");
+  tabs.push("Workspace", "Reviews", "Research");
   icons.push(
     "M4 3h16v18H4Z M8 3v18 M11 8h6 M11 12h5",
     "M4 4h16v16H4z M7 12l3 3 7-7",
+    "M4 20V8h4v12z M11 20V4h4v16z M18 20V11h3v9z",
   );
 }
 function icon(i) {
@@ -258,7 +259,7 @@ function overview() {
     ' disclosure topics. See which claims the sources support and where a follow-up is needed.</p><div class="actions">' +
     (hosted
       ? link("#workspace", "Analyze a PDF &nbsp; →") +
-        link("#findings", "Explore findings", "textlink")
+        link("#research", "Explore 11 more cards", "textlink")
       : link("#findings", "Explore findings &nbsp; →")) +
     link("#methodology", "How we assessed evidence", "textlink") +
     "</div></div>" +
@@ -956,6 +957,9 @@ function evaluation() {
         T.length +
         " topics. The reference labels were prepared with access to the same cards. The scores describe this corpus only.",
     ) +
+    (hosted
+      ? Research.metrics() + "<h2>Python pipeline · separate baseline</h2>"
+      : "") +
     '<div class="metrics">' +
     D.metrics
       .map(
@@ -1082,7 +1086,7 @@ function method() {
       "Transparency requirements",
     ) +
     "</article>" +
-    "<article><h2>How search works</h2><p>The interactive workspace scans extracted text for topic phrases and literal queries. Candidate pages are suggestions. It generates no automatic compliance decisions. Use the original PDF to verify each lead. Scans without a text layer require OCR before upload.</p><p>The separate published benchmark uses a different search method. Each PDF is divided into 96-word windows with 24 words of overlap. Keyword overlap and word-level TF-IDF rank passages. Only the top five distinct pages per query survive. A final cue check can withhold all results. A reviewer can search every page independently.</p><p>We dropped the latent semantic component after it failed to improve first-place retrieval on the original two-section pilot. The new filter prioritizes avoiding unsupported suggestions. It may miss paraphrases.</p><p>Exact SHA-256 fingerprints pin PDF and Markdown inputs. Web notices have preserved observations and dated fingerprints. The catalog monitor flags changes without modifying research.</p></article></div>"
+    "<article><h2>How search works</h2><p>The interactive workspace scans extracted text for topic phrases and literal queries. Candidate pages are suggestions. It generates no automatic compliance decisions. Use the original PDF to verify each lead. On GitHub Pages, Scan page runs local OCR for English, Spanish or French. Verify its text against the image. Search by meaning compares English passages with MiniLM. Neither optional tool contributes to the benchmark.</p><p>The separate Python benchmark uses a different search method. Each PDF is divided into 96-word windows with 24 words of overlap. Keyword overlap and word-level TF-IDF rank passages. Only the top five distinct pages per query survive. A final cue check can withhold all results. A reviewer can search every page independently.</p><p>We dropped the latent semantic component after it failed to improve first-place retrieval on the original two-section pilot. The new filter prioritizes avoiding unsupported suggestions. It may miss paraphrases.</p><p>Exact SHA-256 fingerprints pin PDF and Markdown inputs. Web notices have preserved observations and dated fingerprints. The catalog monitor flags changes without modifying research.</p></article></div>"
   );
 }
 function reports() {
@@ -1227,6 +1231,7 @@ function menu(open) {
   $("menu").setAttribute("aria-expanded", open);
 }
 function render() {
+  if (hosted && Studio.guard()) return;
   if (hosted) Studio.leave();
   menu(false);
   timer = null;
@@ -1243,8 +1248,8 @@ function render() {
     .map((t, k) => ({ t, k }))
     .sort(
       (a, b) =>
-        [0, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8].indexOf(a.k) -
-        [0, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8].indexOf(b.k),
+        [0, 9, 11, 10, 1, 2, 3, 4, 5, 6, 7, 8].indexOf(a.k) -
+        [0, 9, 11, 10, 1, 2, 3, 4, 5, 6, 7, 8].indexOf(b.k),
     )
     .map(
       ({ t, k }) =>
@@ -1279,8 +1284,10 @@ function render() {
     reports,
     () => Studio.home(),
     () => Studio.reviews(),
+    () => Research.view(),
   ][i]();
   if (hosted) Studio.mount(route, params);
+  if (hosted && route === "research") Research.bind();
   if (i === 4 && !demo) {
     showPage(active.page);
     let d = localStorage.getItem(draftKey());

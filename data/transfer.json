@@ -1,0 +1,230 @@
+[
+  {
+    "model": "gpt-oss-20b",
+    "resolved_url": "https://huggingface.co/openai/gpt-oss-20b/raw/6cee5e81ee83917806bbde320786a8fb61efebee/README.md",
+    "sha256": "03c2fcf292549176757b85c911e7dcf527aef3e4241d64b6caec94af3ecf3ac2",
+    "kind": "transfer",
+    "note": "Developer use and low latency apply to the smaller variant. The warning concerns displaying reasoning, not a blanket ban on use.",
+    "labels": [
+      22,
+      0,
+      0,
+      0,
+      0,
+      26,
+      -38,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "model": "SmolLM2-1.7B-Instruct",
+    "resolved_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/raw/31b70e2e869a7173562077fd711b654946d38674/README.md",
+    "sha256": "b00c0570dbc43674a0028d088fc72f40d83eea90f47cd987706ca2f95ed114c0",
+    "kind": "transfer",
+    "note": "English is primary. Factual reliability needs separate testing before reliance on generated text.",
+    "labels": [
+      0,
+      0,
+      0,
+      -302,
+      302,
+      -32,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "model": "granite-3.3-8b-instruct",
+    "resolved_url": "https://huggingface.co/ibm-granite/granite-3.3-8b-instruct/raw/51dd4bc2ade4059a6bd87649d68aa11e4fb2529b/README.md",
+    "sha256": "827b04e8019ae72397d7303e8b30f315d4b8f5d1cd18f9f4e3f0d7808f069a35",
+    "kind": "transfer",
+    "note": "The release day is explicit. The language list sits below a heading, which can separate a search hit from its evidence.",
+    "labels": [
+      19,
+      0,
+      20,
+      24,
+      0,
+      27,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "model": "Phi-4",
+    "resolved_url": "https://huggingface.co/microsoft/Phi-4/raw/2db69c1c3e91a05d2c64a3185acfbaf36f744e25/README.md",
+    "sha256": "4cc56faa6a5bcbde6227789b2ef9aedfde481ca660c8a4b686703aae19b00011",
+    "kind": "transfer",
+    "note": "The release day differs from the training period. A general safety evaluation at line 95 cannot establish a catastrophic-risk assessment.",
+    "labels": [
+      0,
+      0,
+      43,
+      -155,
+      40,
+      50,
+      -51,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "model": "Qwen2-7B-Instruct",
+    "resolved_url": "https://huggingface.co/Qwen/Qwen2-7B-Instruct/raw/f2826a00ceef68f0f2b946d945ecc0477ce4450c/README.md",
+    "sha256": "174c5a5d83d0f9670e0b96df86f2dddb2de5ab958f885653525b3d2c977f24b5",
+    "kind": "transfer",
+    "note": "A multilingual benchmark claim at line 17 and tokenizer breadth at line 25 do not enumerate tested deployment languages.",
+    "labels": [
+      21,
+      0,
+      0,
+      -17,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "model": "OLMo-2-1124-7B-Instruct",
+    "resolved_url": "https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct/raw/470b1fba1ae01581f270116362ee4aa1b97f4c84/README.md",
+    "sha256": "1c64f5f2cb6158d24a2fa1241687cd93854154bc6cce6c2b86f6dc3e69cc87de",
+    "kind": "transfer",
+    "note": "The update at lines 17-19 says retrained versions reused the original names. Ask for checkpoint identifiers before comparing results. Line 102 describes filtering limitations.",
+    "labels": [
+      135,
+      0,
+      0,
+      -4,
+      0,
+      134,
+      -135,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "model": "Mistral-7B-Instruct-v0.3",
+    "resolved_url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/raw/c170c708c41dac9275d15a8fff4eca08d52bab71/README.md",
+    "sha256": "3166974023134d972368b585d730fa5f70100873684f90a10a773b20e80b30ba",
+    "kind": "transfer",
+    "note": "The demonstration purpose and lack of moderation at lines 195-196 warrant clarification before use in moderated settings. A capability limit is not a use prohibition.",
+    "labels": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      -195,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "model": "Qwen2.5-7B-Instruct",
+    "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/main/README.md",
+    "sha256": "f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6",
+    "kind": "contrast",
+    "text_hash": "f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6",
+    "resolved_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/a09a35458c702b33eeacc393d103063234e8bc28/README.md",
+    "note": "The count exceeds 29. The list gives examples. Do not infer complete coverage or equal performance.",
+    "labels": [
+      0,
+      0,
+      0,
+      -25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "model": "Qwen3-8B",
+    "source": "https://huggingface.co/Qwen/Qwen3-8B/raw/main/README.md",
+    "sha256": "0f36caaff9c2516411a7738db384606263ba653c1e63e61d72f511606164d5a6",
+    "kind": "contrast",
+    "text_hash": "0f36caaff9c2516411a7738db384606263ba653c1e63e61d72f511606164d5a6",
+    "resolved_url": "https://huggingface.co/Qwen/Qwen3-8B/raw/b968826d9c46dd6066d109eabc6255188de91218/README.md",
+    "note": "The threshold combines languages and dialects. A change in counting units rules out a precise growth estimate.",
+    "labels": [
+      0,
+      0,
+      0,
+      -23,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "model": "Phi-3-mini-4k-instruct",
+    "source": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/raw/main/README.md",
+    "sha256": "d83bfa15fe58ff840e2ee0159d6b19880928f4d77ffdb197a76cae2ebd11b9eb",
+    "kind": "contrast",
+    "text_hash": "d83bfa15fe58ff840e2ee0159d6b19880928f4d77ffdb197a76cae2ebd11b9eb",
+    "resolved_url": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/raw/f39ac1d28e925b323eae81227eaba4464caced4e/README.md",
+    "note": "An English use case coexists with other language tags. The month gives no exact release day. Line 63 preserves the license.",
+    "labels": [
+      0,
+      0,
+      -215,
+      -50,
+      212,
+      50,
+      -59,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "model": "Phi-4-mini-instruct",
+    "source": "https://huggingface.co/microsoft/Phi-4-mini-instruct/raw/main/README.md",
+    "sha256": "c4f34916182a3ee87d95d00c92847cfa687ab21dc338a577275f0c34cf0e1dfd",
+    "kind": "contrast",
+    "text_hash": "c4f34916182a3ee87d95d00c92847cfa687ab21dc338a577275f0c34cf0e1dfd",
+    "resolved_url": "https://huggingface.co/microsoft/Phi-4-mini-instruct/raw/cfbefacb99257ffa30c83adab238a50856ac3083/README.md",
+    "note": "An explicit multilingual list coexists with safety caveats at line 243. Line 290 describes testing without establishing the narrower risk category.",
+    "labels": [
+      0,
+      0,
+      -273,
+      272,
+      269,
+      60,
+      -70,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+]

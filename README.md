@@ -78,3 +78,6 @@ python tests/browser_check.py
 ```
 
 The script starts an isolated loopback server and disposable review journal. It tests citation saving, draft recovery, a blind trial, horizontal overflow and automated WCAG 2.0/2.1 A/AA rules on nine routes at two viewport widths in both editions. A clean scan is not a conformance certification. Manual assistive technology testing remains necessary.
+## Browser release
+
+The PDFs and walkthrough above document the historical six-card baseline. [Research](https://mkp-7.github.io/disclosure-atlas/#research) adds 11 pinned Markdown cards and 121 exploratory topic screens. [Evaluation](https://mkp-7.github.io/disclosure-atlas/#evaluation) separates live PDF ranking from Python results. [Validation and threat model](reports/validation.md) covers reproducibility, transfer failures, privacy, assets and the uncompleted independent pilot.

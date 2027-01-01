@@ -19,51 +19,18 @@ const Studio = (() => {
     historyView = false;
   const fmt = "disclosure-atlas-v1";
   const verbs = ["Direct", "Partial", "Open", "Withdrawn"];
-  const tests = [
-    [
-      /\b(?:https?:\/\/|www\.)[^\s]+|\b[\w-]+\.(?:org|ai|com|io|net|edu)\b/i,
-      "Check that the site belongs to the developer, rather than a cited source.",
-    ],
-    [
-      /\b(?:contact us|to contact|support page|reach us|feedback form|email us)\b|[\w.+-]+@[\w.-]+\.\w+/i,
-      "Can a person actually send a message through this channel?",
-    ],
-    [
-      /\b(?:release date|released (?:on|in)|available (?:since|from)|launched on|date of release)\b.{0,23}\d{4}/i,
-      "Check model identity and distinguish release from publication and training cutoff.",
-    ],
-    [
-      /\b(?:supported languages|languages supported|language support|supports? (?:over )?\d+\+? languages|multilingual support|support of \d+\+? languages)/i,
-      "A language benchmark is not a product support statement.",
-    ],
-    [
-      /\b(?:outputs? (?:text|images?|audio|video)|output (?:modalities|formats?)|produces? (?:text|images?|audio)|outputs?:|text.only output|generates? text)/i,
-      "Check outputs separately from supported inputs.",
-    ],
-    [
-      /\b(?:intended (?:for|use|uses|purpose|application)|designed (?:for|to)|primary use cases?|target users?)/i,
-      "Distinguish a recommended use from a capability demonstration.",
-    ],
-    [
-      /\b(?:prohibited uses?|usage policy|use restrictions?|acceptable use|out.of.scope|restricted uses?|must not|not permitted)/i,
-      "Follow policy references to the applicable version.",
-    ],
-    [
-      /\b(?:catastrophic risks?|risk assessment|risk analysis|risk evaluation|risk framework)/i,
-      "Check whether the risk definition and methods are explained.",
-    ],
-    [
-      /\b(?:does not cross|remain low|assessment results?|evaluation results?|risk findings|exceeded the threshold|results of (?:the|our) assessment)/i,
-      "Relate each result to a specific assessment and threshold.",
-    ],
-    [
-      /\b(?:external (?:testing|testers?|evaluat\w*|red teaming)|third.party (?:review|evaluat\w*|testing)|independent (?:assessment|evaluat\w*|audit))/i,
-      "Distinguish external benchmark authors from actual evaluators.",
-    ],
-    [
-      /\b(?:we (?:apply|implemented|deployed)|mitigation measures|implemented safeguards|safeguards we|safety measures|deployment safeguards|maintain blocking classifiers|safety controls)/i,
-      "Separate implemented controls from proposed ones.",
-    ],
+  const prompts = [
+    "Check that the site belongs to the developer, rather than a cited source.",
+    "Can a person actually send a message through this channel?",
+    "Check model identity and distinguish release from publication and training cutoff.",
+    "A language benchmark is not a product support statement.",
+    "Check outputs separately from supported inputs.",
+    "Distinguish a recommended use from a capability demonstration.",
+    "Follow policy references to the applicable version.",
+    "Check whether the risk definition and methods are explained.",
+    "Relate each result to a specific assessment and threshold.",
+    "Distinguish external benchmark authors from actual evaluators.",
+    "Separate implemented controls from proposed ones.",
   ];
   const normalize = (t) =>
     t
@@ -130,7 +97,7 @@ const Studio = (() => {
           " topics and record your assessment.",
         "Browser analysis",
       ) +
-      '<div id="desk"><article class="drop" id="drop"><div class="dropIcon" aria-hidden="true">↑</div><h2>Analyze a PDF</h2><p>Choose a text-based PDF or drop it here. Up to 50 MB and 600 pages.</p><div class="line center"><button class="primary" id="choose">Choose PDF</button><input hidden type="file" id="upload" accept=".pdf,application/pdf" aria-label="Choose PDF"><button id="sample">Try a sample report</button></div><p class="help">The PDF stays in this tab. Drafts and decisions stay in this browser until removed. Export reviews before clearing browser data.</p><p role="status" id="progress"></p></article>' +
+      '<div id="desk"><article class="drop" id="drop"><div class="dropIcon" aria-hidden="true">↑</div><h2>Analyze a PDF</h2><p>Select up to six PDFs for a case. Each may contain 600 pages and use up to 50 MB. Scan individual image pages after opening.</p><div class="line center"><button class="primary" id="choose">Choose PDF</button><input hidden type="file" multiple id="upload" accept=".pdf,application/pdf" aria-label="Choose PDF"><button id="sample">Try a sample report</button></div><p class="help">The PDF stays in this tab. Drafts and decisions stay in this browser until removed. Export reviews before clearing browser data.</p><p role="status" id="progress"></p></article>' +
       '<div class="two"><article><h2>Published system cards</h2><p>Open a public PDF and check its fingerprint.</p>' +
       M.map(
         (m) =>
@@ -151,7 +118,7 @@ const Studio = (() => {
   }
   function bindHome() {
     $("choose").onclick = () => $("upload").click();
-    $("upload").onchange = (e) => loadUpload(e.target.files[0]);
+    $("upload").onchange = (e) => batch(e.target.files);
     $("drop").ondragover = (e) => {
       e.preventDefault();
       e.currentTarget.classList.add("hover");
@@ -160,7 +127,7 @@ const Studio = (() => {
     $("drop").ondrop = (e) => {
       e.preventDefault();
       e.currentTarget.classList.remove("hover");
-      loadUpload(e.dataTransfer.files[0]);
+      batch(e.dataTransfer.files);
     };
     $("sample").onclick = () => go("workspace/" + M.at(-1).id + "/5");
     $("blindStart").onclick = () => {
@@ -189,13 +156,28 @@ const Studio = (() => {
       }
     } else if (view === "reviews") loadJournal();
   }
+  let bundle = [],
+    locked = new Set(),
+    active = false;
+  async function batch(files) {
+    if (!files.length) return;
+    if (files.length > 6 || (blind && files.length > 1))
+      return notice(
+        "Choose one file for blind review or up to six for assisted review.",
+      );
+    bundle = [];
+    for (const f of files) {
+      await loadUpload(f);
+      if (file?.source !== f) break;
+    }
+  }
   async function loadUpload(f) {
     if (!f) return;
     if (!f.size || f.size > 50 * 1024 * 1024) {
-      $("progress").textContent = "Choose a PDF between 1 byte and 50 MB.";
+      notice("Choose a PDF between 1 byte and 50 MB.");
       return;
     }
-    tab = 1;
+    tab = blind ? 1 + Math.floor(Math.random() * T.length) : 1;
     await load(null, f);
   }
   async function pdfLib() {
@@ -210,7 +192,7 @@ const Studio = (() => {
   }
   async function load(m, f) {
     const token = ++run,
-      progress = $("progress");
+      progress = $("progress") || $("pageInfo");
     let doc;
     try {
       progress.textContent = m
@@ -266,36 +248,35 @@ const Studio = (() => {
           .filter(Boolean);
         const text = parts.join(" ");
         pages.push(text);
-        tests.forEach(([rx], i) => {
-          const match = text.match(rx);
-          if (!match) return;
-          const score =
-            Number(!/\.{4}|(?:\d+ +){5}/.test(text.slice(0, 400))) +
-            Number(
-              !/table of contents|bibliography|^references/i.test(
-                text.slice(0, 120),
-              ),
-            ) +
-            Number(text.length > 90);
-          hits[i].push({ n, pos: match.index, phrase: match[0], score });
-        });
         page.cleanup();
       }
       if (run !== token) {
         await doc.loadingTask.destroy();
         return;
       }
-      for (const h of hits) h.sort((x, y) => y.score - x.score || x.n - y.n);
+      hits.splice(0, hits.length, ...AtlasRank.rank(pages));
       const prior = file;
       file = {
         doc,
         pages,
         hits,
+        source: f,
+        ocr: new Set(),
         hash: fingerprint,
         name: (m?.name || f.name).slice(0, 240),
         model: M.find((x) => x.hash === fingerprint),
       };
       if (prior) prior.doc.loadingTask.destroy().catch(() => {});
+      if (f && !bundle.some((b) => b.hash === fingerprint))
+        bundle.push({
+          name: file.name,
+          hash: fingerprint,
+          hits,
+          pages,
+          source: f,
+        });
+      if (!f) bundle = [];
+      locked.clear();
       enter();
     } catch (e) {
       if (doc && doc !== file?.doc) doc.loadingTask.destroy().catch(() => {});
@@ -361,6 +342,7 @@ const Studio = (() => {
         " · " +
         (otherOnly.join(", ") || "none") +
         ". Empty or scanned pages excluded. A wording or layout change can flag a whole page.";
+      status.insertAdjacentHTML("afterend", passageDiff(file.pages, other));
     } catch {
       status.textContent =
         "Unable to compare. Select an unlocked text PDF up to 50 MB and 600 pages.";
@@ -368,6 +350,231 @@ const Studio = (() => {
       if (doc) doc.loadingTask.destroy().catch(() => {});
     }
   }
+  function passageDiff(a, b) {
+    $("passageDiff")?.remove();
+    const chunks = (pages) =>
+      pages.flatMap((text, i) =>
+        text
+          .split(/(?<=[.!?])\s+(?=[A-Z0-9])/)
+          .map((t) => ({ n: i + 1, t: t.trim() }))
+          .filter((x) => x.t),
+      );
+    function side(a, b, label) {
+      const counts = new Map();
+      for (const { t } of chunks(b)) counts.set(t, 1 + (counts.get(t) || 0));
+      const unique = chunks(a).filter(({ t }) => {
+        if (!counts.get(t)) return true;
+        counts.set(t, counts.get(t) - 1);
+      });
+      return (
+        "<h3>" +
+        label +
+        " · " +
+        unique.length +
+        "</h3>" +
+        unique
+          .slice(0, 60)
+          .map(
+            (x) =>
+              '<p class="wrap">p. ' +
+              x.n +
+              " · " +
+              esc(x.t.slice(0, 750)) +
+              "</p>",
+          )
+          .join("")
+      );
+    }
+    return (
+      '<details id="passageDiff"><summary>Changed passages</summary><p>First 60 unmatched segments each way, up to 750 characters each. Sentence boundaries approximate paragraphs. Check extraction and formatting.</p>' +
+      side(a, b, "Open file only") +
+      side(b, a, "Comparison only") +
+      "</details>"
+    );
+  }
+  function tools() {
+    const aside = document.querySelector(".readerTools");
+    const panels = [...aside.children];
+    aside.insertAdjacentHTML(
+      "afterbegin",
+      '<div class="line panes">' +
+        ["All", "Search", "Topic", "Decision"]
+          .map(
+            (v, i) =>
+              '<button data-pane="' +
+              i +
+              '" aria-pressed="' +
+              !i +
+              '">' +
+              v +
+              "</button>",
+          )
+          .join("") +
+        "</div>",
+    );
+    function show(i) {
+      panels.forEach((el, j) => (el.hidden = !!i && j !== i - 1));
+      aside
+        .querySelectorAll("[data-pane]")
+        .forEach((b) =>
+          b.setAttribute("aria-pressed", String(+b.dataset.pane === i)),
+        );
+    }
+    aside
+      .querySelectorAll("[data-pane]")
+      .forEach((b) => (b.onclick = () => show(+b.dataset.pane)));
+    $("citeBtn").addEventListener("click", () => show(0));
+    $("readText").insertAdjacentHTML(
+      "beforebegin",
+      '<button id="quote">Add selected text to rationale</button>',
+    );
+    $("quote").onpointerdown = (e) => e.preventDefault();
+    $("quote").onclick = () => {
+      const sel = getSelection(),
+        text = sel.toString().trim();
+      if (
+        !text ||
+        !$("readText").contains(sel.anchorNode) ||
+        !file.pages[current - 1].includes(text)
+      )
+        return notice("Select a passage from Page text first.");
+      const note = $("remarks"),
+        next =
+          note.value +
+          "\n[p. " +
+          current +
+          (file.ocr.has(current) ? " OCR" : "") +
+          "] “" +
+          text +
+          "”\n";
+      if (next.length > 3000) return notice("Shorten your selected text.");
+      note.value = next;
+      $("refPage").value = current;
+      show(0);
+      keep();
+      notice("Passage added. Explain its relevance.");
+    };
+    $("pageInfo").insertAdjacentHTML(
+      "afterend",
+      '<div class="line"><select id="language" aria-label="Scan language"><option value="eng">English</option><option value="spa">Spanish</option><option value="fra">French</option></select><button id="scan">Scan page</button><small id="scanState" role="status"></small></div>',
+    );
+    $("scan").onclick = async (e) => {
+      const b = e.target,
+        n = current,
+        f = file,
+        state = $("scanState");
+      b.disabled = true;
+      state.textContent = "Reading page locally…";
+      try {
+        const t = await Engines.scan(f.doc, n, $("language").value);
+        if (!b.isConnected) return;
+        if (!t) throw Error();
+        f.pages[n - 1] = t;
+        f.ocr.add(n);
+        f.hits.splice(0, T.length, ...AtlasRank.rank(f.pages));
+        keep();
+        topic();
+        draw(n, "");
+      } catch (err) {
+        console.error(err);
+        state.textContent = "No text recovered. Check the image and language.";
+      } finally {
+        b.disabled = false;
+      }
+    };
+    if (blind) return;
+    $("findText").insertAdjacentHTML(
+      "afterend",
+      '<details><summary>Search by meaning</summary><p class="help">Enter a short English query above. MiniLM compares overlapping passages locally. First use downloads about 35 MB. Long files can take minutes. Experimental similarity scores are not confidence levels.</p><button id="similar">Find related passages</button><div role="status" id="semantic"></div></details>',
+    );
+    $("similar").onclick = async (e) => {
+      const b = e.target,
+        box = $("semantic"),
+        q = $("term").value.trim();
+      if (!q) return notice("Enter search terms first.");
+      b.disabled = true;
+      box.textContent = "Loading local model…";
+      try {
+        const hits = await Engines.similar(q, file.pages, box);
+        box.innerHTML =
+          hits
+            .map(
+              (x, i) =>
+                '<button class="hit" data-index="' +
+                i +
+                '"><b>p. ' +
+                x.n +
+                " · " +
+                x.score.toFixed(2) +
+                "</b><span>" +
+                esc(x.phrase) +
+                "</span></button>",
+            )
+            .join("") || "No searchable text.";
+        box
+          .querySelectorAll("button")
+          .forEach(
+            (btn, i) =>
+              (btn.onclick = () =>
+                draw(hits[i].n, hits[i].phrase.slice(0, 48))),
+          );
+      } catch (err) {
+        console.error(err);
+        box.textContent = "Model unavailable. Use full text search.";
+      } finally {
+        b.disabled = false;
+      }
+    };
+    if (bundle.length > 1) {
+      $("desk")
+        .querySelector(".fileline")
+        .insertAdjacentHTML(
+          "beforeend",
+          "<details><summary>Case evidence · " +
+            bundle.length +
+            ' files</summary><p>Compare the highest ranked passage per document. Opposing wording flags a possible conflict, including scope differences. Verify before recording.</p><div id="caseLinks"></div></details>',
+        );
+    }
+  }
+  function caseLinks() {
+    if (!$("caseLinks")) return;
+    const rows = bundle.map((b) => b.hits[tab - 1][0]);
+    $("caseLinks").innerHTML =
+      (new Set(rows.filter(Boolean).map((h) => h.signal)).size > 1
+        ? '<p class="warn">Possible conflict - verify polarity and scope.</p>'
+        : "") +
+      bundle
+        .map((b, i) => {
+          const h = rows[i];
+          return (
+            '<button class="hit" data-case="' +
+            i +
+            '"><b>' +
+            esc(b.name) +
+            "</b><span>" +
+            (h
+              ? "p. " +
+                h.n +
+                " · " +
+                h.signal +
+                " · " +
+                excerpt(b.pages[h.n - 1], h.pos, h.phrase)
+              : "No lead") +
+            "</span></button>"
+          );
+        })
+        .join("");
+    $("caseLinks")
+      .querySelectorAll("button")
+      .forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            keep();
+            load(null, bundle[i].source);
+          }),
+      );
+  }
+
   function enter() {
     query = "";
     zoom = 1;
@@ -389,7 +596,7 @@ const Studio = (() => {
       (blanks
         ? '<p class="warn">' +
           blanks +
-          " pages have no extractable text. They can be viewed but are excluded from search. For scans, use a PDF with OCR text.</p>"
+          " pages initially lacked text. Use Scan page to add searchable text for this session.</p>"
         : "") +
       "</article>" +
       '<div class="reading"><article class="readingMain"><div class="line"><button id="prev" aria-label="Previous PDF page">←</button><input aria-label="PDF page number" id="pageNo" type="number" min="1" max="' +
@@ -401,39 +608,56 @@ const Studio = (() => {
       '<article><div class="line"><h2>' +
       (blind ? "Blind review" : "Topic analysis") +
       '</h2><span id="completion" class="push muted"></span></div><div id="topicList"></div><div id="leads"></div></article><article id="decision"></article></div></div>';
-    $("compareNew").onclick = () => {
-      if (!$("second").files[0]) return notice("Select the other PDF first.");
-      compareFile($("second").files[0]);
-    };
-    $("leadsCsv").onclick = () => {
-      const rows = file.hits.flatMap((h, i) =>
-        (h.length ? h : [{ n: "", phrase: "No phrase located" }]).map((x) => [
-          file.hash,
-          T[i].name,
-          x.n,
-          x.phrase,
-        ]),
-      );
-      download(
-        "atlas-leads.csv",
-        [
-          "Fingerprint,Topic,Page,Keyword lead",
-          ...rows.map((row) =>
-            row
-              .map((x) => '"' + String(x).replaceAll('"', '""') + '"')
-              .join(","),
-          ),
-        ].join("\r\n"),
-        "text/csv",
-      );
-    };
+    active = blind;
+    document.body.classList.toggle("sealed", blind);
+    if (blind) {
+      $("second").closest("details").remove();
+      $("replace").hidden = true;
+    } else {
+      $("compareNew").onclick = () => {
+        if (!$("second").files[0]) return notice("Select the other PDF first.");
+        compareFile($("second").files[0]);
+      };
+      $("leadsCsv").onclick = () => {
+        const rows = file.hits.flatMap((h, i) =>
+          (h.length ? h : [{ n: "", phrase: "No phrase located" }]).map((x) => [
+            file.hash,
+            T[i].name,
+            x.n,
+            x.phrase,
+          ]),
+        );
+        download(
+          "atlas-leads.csv",
+          [
+            "Fingerprint,Topic,Page,Keyword lead",
+            ...rows.map((row) =>
+              row
+                .map((x) => '"' + String(x).replaceAll('"', '""') + '"')
+                .join(","),
+            ),
+          ].join("\r\n"),
+          "text/csv",
+        );
+      };
+    }
+    tools();
     $("replace").onclick = () => {
       if (location.hash === "#workspace") render();
       else go("workspace");
     };
     $("mode").onclick = () => {
       keep();
+      if (
+        blind &&
+        !confirm(
+          "End the blind session and reveal assisted tools? Saved decisions remain in Reviews.",
+        )
+      )
+        return;
       blind = !blind;
+      locked.clear();
+      if (blind) tab = 1 + Math.floor(Math.random() * T.length);
       enter();
     };
     $("prev").onclick = () => draw(current - 1);
@@ -483,6 +707,7 @@ const Studio = (() => {
           '"><b>p. ' +
           h.n +
           "</b><span>" +
+          (h.signal === "Possible negation" ? "Check negation · " : "") +
           excerpt(file.pages[h.n - 1], h.pos, h.phrase) +
           "</span></button>",
       )
@@ -521,6 +746,9 @@ const Studio = (() => {
     $("prev").disabled = n === 1;
     $("next").disabled = n === doc.numPages;
     $("readText").textContent = file.pages[n - 1];
+    $("scanState").textContent = file.ocr.has(n)
+      ? "OCR text - verify against image."
+      : "";
     $("pageInfo").textContent = "Rendering…";
     try {
       const pg = await doc.getPage(n);
@@ -601,6 +829,7 @@ const Studio = (() => {
   }
 
   function topic() {
+    caseLinks();
     const idx = tab - 1,
       h = file.hits[idx],
       studyRow = file.model ? row(file.model.id, tab) : null;
@@ -611,7 +840,7 @@ const Studio = (() => {
           file.hits.filter((h) => h.length).length +
           " of " +
           T.length +
-          " topics have keyword leads</summary>" +
+          " topics have ranked leads</summary>" +
           T.map(
             (t, i) =>
               '<button type="button" class="topicJump" data-tab="' +
@@ -636,7 +865,7 @@ const Studio = (() => {
       .forEach((b) => (b.onclick = () => choose(+b.dataset.tab)));
     $("leads").innerHTML =
       "<p>" +
-      tests[idx][1] +
+      prompts[idx] +
       "</p>" +
       (blind
         ? '<p class="note">Blind mode · study grades, previous decisions and automated page suggestions are hidden.</p>'
@@ -657,7 +886,7 @@ const Studio = (() => {
             : "") +
           '<p class="help">' +
           (h.length
-            ? h.length + " candidate pages. Keyword leads require verification."
+            ? h.length + " candidate pages. Ranked leads require verification."
             : "No matching phrase. Search for other wording before drawing conclusions.") +
           '</p><div class="hitlist" id="ranked"></div>');
     if (!blind) result(h, "ranked");
@@ -666,7 +895,6 @@ const Studio = (() => {
     }
     if ($("anchorBtn")) $("anchorBtn").onclick = anchor;
     if (blind) draw(1, "");
-    else if (studyRow) anchor();
     else if (h.length) draw(h[0].n, h[0].phrase);
     else draw(1, "");
     review();
@@ -756,7 +984,7 @@ const Studio = (() => {
       '<label>PDF page<input type="number" id="refPage" min="1" max="' +
       file.pages.length +
       '"></label><label>Evidence and rationale<textarea rows="4" required minlength="3" maxlength="3000" id="remarks"></textarea></label><div class="line"><button class="primary">Save decision</button><span class="help" role="status" id="draftState"></span></div></form><div class="actions"><button id="nextQuestion">Next topic →</button>' +
-      link("#reviews", "Review files") +
+      link("#reviews", blind ? "Finish blind session" : "Review files") +
       "</div>" +
       (blind
         ? ""
@@ -764,6 +992,18 @@ const Studio = (() => {
           history.length +
           "</h3>" +
           historyRows(history, true));
+    if (blind) {
+      $("decision").querySelector("a").onclick = () => {
+        blind = active = false;
+        document.body.classList.remove("sealed");
+      };
+      if (locked.size) $("reviewerName").readOnly = true;
+      if (locked.has(tab)) {
+        for (const el of $("record").elements) el.disabled = true;
+        $("draftState").textContent =
+          "Decision saved and locked for this session";
+      }
+    }
     $("vote").required = true;
     $("reviewerName").onchange = () => {
       identity = $("reviewerName").value.trim();
@@ -789,7 +1029,7 @@ const Studio = (() => {
         }),
     );
     $("record").onsubmit = saveVote;
-    restoreDraft();
+    if (!blind || !locked.has(tab)) restoreDraft();
   }
   async function saveVote(e) {
     e.preventDefault();
@@ -801,6 +1041,17 @@ const Studio = (() => {
       return notice("Provide an alias and a rationale.");
     if (!p && grades.slice(0, 2).includes(grade))
       return notice("Cite a page for Direct or Partial.");
+    if (blind && locked.has(tab)) return;
+    if (
+      p &&
+      !blind &&
+      grades.slice(0, 2).includes(grade) &&
+      !file.hits[tab - 1].some((h) => h.n === p) &&
+      !confirm(
+        "This page has no ranked cue for this topic. Confirm you checked the source and explained the connection in your rationale.",
+      )
+    )
+      return;
     const k = getKey(),
       item = {
         id: crypto.randomUUID(),
@@ -818,6 +1069,7 @@ const Studio = (() => {
       };
     try {
       await append([item]);
+      if (blind) locked.add(item.topic);
       delete drafts[k];
       if (db) await storeData("drafts", (s) => s.delete(k));
       if ($("record") && getKey() === k) {
@@ -1011,6 +1263,85 @@ const Studio = (() => {
     };
     filters();
   }
+  function brief(all) {
+    $("brief")?.remove();
+    if (!all.length) return;
+    $("comparison").insertAdjacentHTML(
+      "afterend",
+      '<details id="brief"><summary>Draft a finding and information request</summary>' +
+        pick(
+          "findingTopic",
+          "Topic",
+          Array.from(new Set(all.map((e) => e.topic))).map((n) => [
+            n,
+            T[n - 1].name,
+          ]),
+          all[0].topic,
+        ) +
+        pick(
+          "priority",
+          "Materiality",
+          ["Unassessed", "Low", "Moderate", "High"].map((s) => [s, s]),
+          "Unassessed",
+        ) +
+        '<label>Affected users<input id="affected" maxlength="200"></label><label>Consequence, uncertainties and reconciliation<textarea id="impact" rows="3" maxlength="2000"></textarea></label><label>Supporting public source URL (optional)<input type="url" id="extraLink" maxlength="650"></label><label>Requested records<textarea rows="3" id="requestText" maxlength="1800"></textarea></label><p class="help">Draft only. Includes reviewer notes. Check citations and redact personal information before sharing. Unsaved fields reset when filters change.</p><button id="draftLetter">Preview</button><pre class="wrap" id="preview"></pre><button id="downloadLetter" hidden>Download text</button></details>',
+    );
+    function request() {
+      const n = +$("findingTopic").value;
+      $("requestText").value =
+        "Please provide the dated, version-specific records documenting " +
+        T[n - 1].name.toLowerCase() +
+        ", including the applicable scope, exceptions and prior revisions. Identify the responsible team and distinguish published material from internal testing. If no records exist, please explain the basis for the public statement.";
+    }
+    request();
+    $("findingTopic").onchange = request;
+    $("brief").oninput = () => {
+      $("preview").textContent = "";
+      $("downloadLetter").hidden = true;
+    };
+    $("draftLetter").onclick = () => {
+      const n = +$("findingTopic").value,
+        rows = all.filter((r) => r.topic === n),
+        m = M.find((m) => m.hash === rows[0].hash);
+      const dispute = new Set(rows.map((r) => r.grade)).size > 1;
+      if (
+        !$("extraLink").checkValidity() ||
+        ($("extraLink").value && !/^https?:\/\//i.test($("extraLink").value))
+      )
+        return notice("Check the public URL.");
+      const result = [
+        "DRAFT | Request for information",
+        rows[0].name,
+        T[n - 1].name,
+        "Fingerprint " + rows[0].hash,
+        "",
+        "Materiality - " + $("priority").value,
+        "Affected users - " + ($("affected").value || "Unspecified"),
+        dispute
+          ? "Unresolved grade disagreement - reconcile before reliance"
+          : "Verify scope and applicability before reliance",
+        ...rows.map((r) =>
+          [
+            r.grade,
+            r.page ? "p. " + r.page : "No citation",
+            r.note,
+            m ? m.url + (r.page ? "#page=" + r.page : "") : "",
+          ].join(" | "),
+        ),
+        $("extraLink").value,
+        $("impact").value,
+        "",
+        "To the records custodian,",
+        $("requestText").value,
+        "Please identify any limits on completeness. This request makes no determination of noncompliance.",
+      ].join("\n");
+      $("preview").textContent = result;
+      $("downloadLetter").hidden = false;
+      $("downloadLetter").onclick = () =>
+        download("information-request.txt", result, "text/plain;charset=utf-8");
+    };
+  }
+
   function filters() {
     const v = events.filter((e) => e.hash === $("reviewFile").value);
     const users = [...new Set(v.map((e) => e.reviewer))];
@@ -1105,6 +1436,7 @@ const Studio = (() => {
         '<p class="help">' +
         medians.join(" / ") +
         ". Durations include idle time since topic selection or the previous save. They do not establish time savings.</p>";
+      brief(all);
       $("past").innerHTML = historyRows(items);
       $("saveJson").onclick = () =>
         download(
@@ -1122,5 +1454,14 @@ const Studio = (() => {
     $("reviewUser").onchange = filter;
     filter();
   }
-  return { home, reviews, leave, mount };
+  function guard() {
+    if (active && $("record")) {
+      history.replaceState(null, "", "#workspace/current/" + tab);
+      notice("Finish blind review before navigating.");
+      return true;
+    }
+    if (!location.hash.startsWith("#workspace")) blind = false;
+    return false;
+  }
+  return { home, reviews, leave, mount, guard };
 })();
