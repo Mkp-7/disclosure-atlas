@@ -1,0 +1,5 @@
+model,line,form,note,anchor,source,detected,explicit
+Qwen2.5-7B-Instruct,25,Count + examples,A family-level statement gives a lower bound with examples.,over 29 languages,https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/a09a35458c702b33eeacc393d103063234e8bc28/README.md#L25,True,True
+Qwen3-8B,23,Count + dialects,The unit includes dialects. A numerical growth rate would mix definitions.,100+ languages and dialects,https://huggingface.co/Qwen/Qwen3-8B/raw/b968826d9c46dd6066d109eabc6255188de91218/README.md#L23,True,True
+Phi-3-mini-4k-instruct,50,Intended context,English is named in the use statement. This does not establish an exhaustive list.,research use in English,https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/raw/f39ac1d28e925b323eae81227eaba4464caced4e/README.md#L50,False,False
+Phi-4-mini-instruct,272,Named list,The model details enumerate languages. A named list is easier to check against a user need.,Supported languages,https://huggingface.co/microsoft/Phi-4-mini-instruct/raw/cfbefacb99257ffa30c83adab238a50856ac3083/README.md#L272,True,True

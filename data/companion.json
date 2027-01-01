@@ -1,0 +1,100 @@
+[
+  {
+    "model": "haiku-5-5",
+    "source": "https://www.anthropic.com/claude-haiku-5-5",
+    "sha256": "65039c946458745115693c0465f10856a0250588d42a6484f66a5b9ede74068f",
+    "kind": "announcement",
+    "date": "2026-10-07",
+    "published": "Oct 7, 2026",
+    "availability": "available now",
+    "example": "designed for high-volume, cost-sensitive tasks",
+    "text_hash": "c3ae2633eb994d421bdd5c62ecbe25e743ea4c7caed804101c0601545a6f6db0"
+  },
+  {
+    "model": "sonnet-5-5",
+    "source": "https://www.anthropic.com/claude-sonnet-5-5",
+    "sha256": "63605701d62b45146af5dd30460caa0a8c957f8477839ca26632c5282edeb7eb",
+    "kind": "announcement",
+    "date": "2026-09-28",
+    "published": "Sep 28, 2026",
+    "availability": "now available",
+    "example": "strongest at well-scoped everyday tasks",
+    "text_hash": "9d42c4b30f9d10e33c384046548da64f1f7f67264ba4162b4ed0d229bb2dcb22"
+  },
+  {
+    "model": "opus-5-5",
+    "source": "https://www.anthropic.com/claude-opus-5-5",
+    "sha256": "8045d3e9832fad2ec5f334fe9f0e869cf672ba388dbf80cb6c5d1ffbe1617834",
+    "kind": "announcement",
+    "date": "2026-09-22",
+    "published": "Sep 22, 2026",
+    "availability": "now available",
+    "example": "good at finding and fixing inefficiencies in software",
+    "text_hash": "dc0c314b8cce036028cc183eaf1319d5f71c9415e07e0b7e94eafa4ee81cd2ae"
+  },
+  {
+    "model": "opus-5",
+    "source": "https://www.anthropic.com/news/claude-opus-5",
+    "sha256": "4be751ab55686adaaee41a795ef62749c9e4163bab2fa3460dc87be8c5231648",
+    "kind": "announcement",
+    "date": "2026-07-24",
+    "published": "Jul 24, 2026",
+    "availability": "available today",
+    "example": "excels on valuable software engineering tasks",
+    "text_hash": "3d8610a09f076691b4e49dd81ffd2939350db4a1d32340949ca317f084245bc8"
+  },
+  {
+    "model": "sonnet-5",
+    "source": "https://www.anthropic.com/news/claude-sonnet-5",
+    "sha256": "25754020a54b9a47d8994f314088a285122e7026cf569a410890408b477aef2d",
+    "kind": "announcement",
+    "date": "2026-06-30",
+    "published": "Jun 30, 2026",
+    "availability": "From today, Claude Sonnet 5 is available",
+    "example": "make plans, use tools",
+    "text_hash": "84c3974710e6157e71ca9cc701cd6715535017d89fe830526cf9cb94dff27aa9"
+  },
+  {
+    "model": "opus-4-8",
+    "source": "https://www.anthropic.com/news/claude-opus-4-8",
+    "sha256": "0be0b77a5ea2b50c70121b6fc9cfcbb4f9b269d54bedba1270a479ac87137d74",
+    "kind": "announcement",
+    "date": "2026-05-28",
+    "published": "May 28, 2026",
+    "availability": "available today",
+    "example": "effective collaborator",
+    "text_hash": "8def2503e7baf40213b29a15ddbe4d30cb865f548af7b6d6056e99ad0ab085a7"
+  },
+  {
+    "model": "Qwen2.5-7B-Instruct",
+    "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/main/README.md",
+    "sha256": "f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6",
+    "kind": "contrast",
+    "text_hash": "f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6",
+    "resolved_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/a09a35458c702b33eeacc393d103063234e8bc28/README.md"
+  },
+  {
+    "model": "Qwen3-8B",
+    "source": "https://huggingface.co/Qwen/Qwen3-8B/raw/main/README.md",
+    "sha256": "0f36caaff9c2516411a7738db384606263ba653c1e63e61d72f511606164d5a6",
+    "kind": "contrast",
+    "text_hash": "0f36caaff9c2516411a7738db384606263ba653c1e63e61d72f511606164d5a6",
+    "resolved_url": "https://huggingface.co/Qwen/Qwen3-8B/raw/b968826d9c46dd6066d109eabc6255188de91218/README.md"
+  },
+  {
+    "model": "Phi-3-mini-4k-instruct",
+    "source": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/raw/main/README.md",
+    "sha256": "d83bfa15fe58ff840e2ee0159d6b19880928f4d77ffdb197a76cae2ebd11b9eb",
+    "kind": "contrast",
+    "text_hash": "d83bfa15fe58ff840e2ee0159d6b19880928f4d77ffdb197a76cae2ebd11b9eb",
+    "resolved_url": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/raw/f39ac1d28e925b323eae81227eaba4464caced4e/README.md"
+  },
+  {
+    "model": "Phi-4-mini-instruct",
+    "source": "https://huggingface.co/microsoft/Phi-4-mini-instruct/raw/main/README.md",
+    "sha256": "c4f34916182a3ee87d95d00c92847cfa687ab21dc338a577275f0c34cf0e1dfd",
+    "kind": "contrast",
+    "text_hash": "c4f34916182a3ee87d95d00c92847cfa687ab21dc338a577275f0c34cf0e1dfd",
+    "resolved_url": "https://huggingface.co/microsoft/Phi-4-mini-instruct/raw/cfbefacb99257ffa30c83adab238a50856ac3083/README.md"
+  }
+]

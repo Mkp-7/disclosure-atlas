@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Developer website",
+    "section": "3(a)(i)",
+    "scope": "frontier developer"
+  },
+  {
+    "name": "Contact mechanism",
+    "section": "3(a)(ii)",
+    "scope": "frontier developer"
+  },
+  {
+    "name": "Model release date",
+    "section": "3(a)(iii)",
+    "scope": "frontier developer"
+  },
+  {
+    "name": "Supported languages",
+    "section": "3(a)(iv)",
+    "scope": "frontier developer"
+  },
+  {
+    "name": "Output modalities",
+    "section": "3(a)(v)",
+    "scope": "frontier developer"
+  },
+  {
+    "name": "Intended uses",
+    "section": "3(a)(vi)",
+    "scope": "frontier developer"
+  },
+  {
+    "name": "Use restrictions or conditions",
+    "section": "3(a)(vii)",
+    "scope": "frontier developer"
+  },
+  {
+    "name": "Catastrophic risk assessments",
+    "section": "3(b)(i)",
+    "scope": "large frontier developer"
+  },
+  {
+    "name": "Assessment results",
+    "section": "3(b)(ii)",
+    "scope": "large frontier developer"
+  },
+  {
+    "name": "Third-party evaluator involvement",
+    "section": "3(b)(iii)",
+    "scope": "large frontier developer"
+  },
+  {
+    "name": "Other framework implementation steps",
+    "section": "3(b)(iv)",
+    "scope": "large frontier developer"
+  }
+]

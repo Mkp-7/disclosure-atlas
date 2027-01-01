@@ -1,0 +1,7 @@
+model,source,resolved_url,sha256
+haiku-5-5,https://www.anthropic.com/claude-haiku-5-5-system-card,https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf,d5dbaab6996c02ad6ff28b032ce5a9c7582e59af09b5d1bc0975cf0235535da9
+sonnet-5-5,https://www.anthropic.com/claude-sonnet-5-5-system-card,https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf,89cfd6a6d3aa6148eaf23f4a53006950ee7746009f381237c62920c720725785
+opus-5-5,https://www.anthropic.com/claude-opus-5-5-system-card,https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf,7311c9c6bbb16d012f1c12c7418b05949fcf7ae3e30d2c40f22050074b2a7378
+opus-5,https://www.anthropic.com/claude-opus-5-system-card,https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf,0950dae1ba6b341e4f1a009e535e0f025625efeca21bd043a9a5ae148a3f2e6b
+sonnet-5,https://www.anthropic.com/claude-sonnet-5-system-card,https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf,33573adb9f1871b903f79b77d7755a44cc20bb913ef48ac9000ddb090e41f7ed
+opus-4-8,https://www.anthropic.com/claude-opus-4-8-system-card,https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf,0df5d061b6688c2d5839476620d66960011cb69043185dbed87ed1f68ab76d8f

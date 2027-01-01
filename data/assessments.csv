@@ -1,0 +1,67 @@
+model,topic,page,anchor,grade,reason,role
+haiku-5-5,1,1,anthropic.com,Direct,The cover prints a publisher domain. Confirm that the link still resolves before relying on it.,passage
+haiku-5-5,2,9,"To contact Anthropic, visit our Support page",Direct,The text directs readers to support for contact. No response time or successful contact is inferred.,passage
+haiku-5-5,3,1,2026,Partial,The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.,paired
+haiku-5-5,4,134,multilingual benchmarks,Open,The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.,counterexample
+haiku-5-5,5,8,outputs text only,Direct,The training description explicitly limits output to text. Image input or tool execution does not add an output format.,passage
+haiku-5-5,6,1,2026,Direct,"The publisher specifically targets high-volume, cost-sensitive work. Verify limits for consequential uses.",announcement
+haiku-5-5,7,9,prohibited uses,Partial,The card refers to a separate use policy. The cited text alone does not enumerate the binding terms. Retrieve the version in force on the release date.,passage
+haiku-5-5,8,11,catastrophic risk,Direct,The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.,passage
+haiku-5-5,9,11,does not cross,Direct,The publisher says the model stays below two higher thresholds while applying lower-tier measures.,passage
+haiku-5-5,10,10,External testing The majority,Partial,The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.,passage
+haiku-5-5,11,9,safeguards we have applied,Direct,The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.,passage
+sonnet-5-5,1,1,anthropic.com,Direct,The cover prints a publisher domain. Confirm that the link still resolves before relying on it.,passage
+sonnet-5-5,2,10,"To contact Anthropic, visit our Support page",Direct,The text directs readers to support for contact. No response time or successful contact is inferred.,passage
+sonnet-5-5,3,1,2026,Partial,The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.,paired
+sonnet-5-5,4,139,multilingual benchmarks,Open,The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.,counterexample
+sonnet-5-5,5,9,outputs text only,Direct,The training description explicitly limits output to text. Image input or tool execution does not add an output format.,passage
+sonnet-5-5,6,1,2026,Partial,The publisher highlights scoped everyday work and bug fixes. Clarify which uses have been validated.,announcement
+sonnet-5-5,7,10,prohibited uses,Partial,The card refers to a separate use policy. The cited text alone does not enumerate the binding terms. Retrieve the version in force on the release date.,passage
+sonnet-5-5,8,12,catastrophic risk,Direct,The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.,passage
+sonnet-5-5,9,12,does not cross,Direct,The conclusion draws on the higher-capability sibling assessment. Ask for the evidence supporting that transfer.,passage
+sonnet-5-5,10,11,External testing The majority,Partial,The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.,passage
+sonnet-5-5,11,10,safeguards we have applied,Direct,The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.,passage
+opus-5-5,1,1,anthropic.com,Direct,The cover prints a publisher domain. Confirm that the link still resolves before relying on it.,passage
+opus-5-5,2,12,"To contact Anthropic, visit our Support page",Direct,The text directs readers to support for contact. No response time or successful contact is inferred.,passage
+opus-5-5,3,1,2026,Partial,The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.,paired
+opus-5-5,4,214,multilingual benchmarks,Open,The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.,counterexample
+opus-5-5,5,11,outputs text only,Direct,The training description explicitly limits output to text. Image input or tool execution does not add an output format.,passage
+opus-5-5,6,1,2026,Partial,The publisher describes improving software efficiency. A capability example is weaker than an intended-use statement.,announcement
+opus-5-5,7,12,prohibited uses,Partial,The card refers to a separate use policy. The cited text alone does not enumerate the binding terms. Retrieve the version in force on the release date.,passage
+opus-5-5,8,14,catastrophic risk,Direct,The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.,passage
+opus-5-5,9,15,does not cross,Direct,The publisher reports that a higher threshold was not crossed. Check the referenced report for assumptions.,passage
+opus-5-5,10,13,External testing The majority,Partial,The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.,passage
+opus-5-5,11,12,safeguards we have applied,Direct,The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.,passage
+opus-5,1,1,anthropic.com,Direct,The cover prints a publisher domain. Confirm that the link still resolves before relying on it.,passage
+opus-5,2,12,"To contact Anthropic, visit our Support page",Direct,The text directs readers to support for contact. No response time or successful contact is inferred.,passage
+opus-5,3,1,2026,Partial,The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.,paired
+opus-5,4,190,multilingual benchmarks,Open,The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.,counterexample
+opus-5,5,11,outputs text only,Direct,The training description explicitly limits output to text. Image input or tool execution does not add an output format.,passage
+opus-5,6,1,2026,Partial,Software engineering appears as a strength. Confirm scope and exclusions.,announcement
+opus-5,7,11,prohibited uses,Partial,The card refers to a separate use policy. The cited text alone does not enumerate the binding terms. Retrieve the version in force on the release date.,passage
+opus-5,8,13,catastrophic risk,Direct,The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.,passage
+opus-5,9,3,does not cross,Direct,The publisher reports a threshold judgment on automated research capabilities. This is a narrow assessment.,passage
+opus-5,10,12,External testing The majority,Partial,The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.,passage
+opus-5,11,16,maintain blocking classifiers,Direct,The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.,passage
+sonnet-5,1,1,anthropic.com,Direct,The cover prints a publisher domain. Confirm that the link still resolves before relying on it.,passage
+sonnet-5,2,30,Support pages,Open,The support reference explains safeguards. It does not establish a general communication channel. Check the linked support service.,counterexample
+sonnet-5,3,1,2026,Partial,The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.,paired
+sonnet-5,4,139,multilingual benchmarks,Open,The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.,counterexample
+sonnet-5,5,9,outputs text only,Direct,The training description explicitly limits output to text. Image input or tool execution does not add an output format.,passage
+sonnet-5,6,1,2026,Partial,Planning and tool use appear as examples. Ask which autonomous actions require supervision.,announcement
+sonnet-5,7,9,Usage Policy and support,Partial,The heading points toward a compliance framework. Obtain the actual restrictions and policy version.,passage
+sonnet-5,8,11,catastrophic risk,Direct,The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.,passage
+sonnet-5,9,3,does not cross,Direct,The publisher reports a threshold judgment on automated research capabilities relative to a stronger model.,passage
+sonnet-5,10,10,External testing The majority,Partial,The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.,passage
+sonnet-5,11,14,maintain blocking classifiers,Direct,The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.,passage
+opus-4-8,1,1,anthropic.com,Direct,The cover prints a publisher domain. Confirm that the link still resolves before relying on it.,passage
+opus-4-8,2,12,"To contact Anthropic, visit our Support page",Direct,The text directs readers to support for contact. No response time or successful contact is inferred.,passage
+opus-4-8,3,1,2026,Partial,The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.,paired
+opus-4-8,4,229,multilingual benchmarks,Open,The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.,counterexample
+opus-4-8,5,11,outputs text only,Direct,The training description explicitly limits output to text. Image input or tool execution does not add an output format.,passage
+opus-4-8,6,1,2026,Partial,Collaboration is presented as a benefit. Request a specific list of intended settings.,announcement
+opus-4-8,7,12,prohibited uses,Partial,The card refers to a separate use policy. The cited text alone does not enumerate the binding terms. Retrieve the version in force on the release date.,passage
+opus-4-8,8,13,catastrophic risk,Direct,The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.,passage
+opus-4-8,9,3,remain low,Direct,The summary reports low residual risk conditional on current mitigations. Obtain the assumptions and the evaluation date.,passage
+opus-4-8,10,12,External testing The majority,Partial,The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.,passage
+opus-4-8,11,17,maintain blocking classifiers,Direct,The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.,passage

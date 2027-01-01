@@ -1,0 +1,7 @@
+model,page,anchor,role,conclusion
+opus-4-8,108,pre-release snapshot,Checkpoint access,An outside institute could select behaviors to test on an earlier snapshot. Ask whether the public build was retested.
+opus-5,108,pre-release checkpoint,Checkpoint access,An outside institute received a checkpoint for a bounded behavioral assessment. Verify changes between that checkpoint and release.
+opus-5-5,41,pre-deployment testing,Pre-deployment study,A named evaluator examined research automation. Match its tested build to the deployed configuration.
+sonnet-5,59,built in partnership,Benchmark design,The card identifies partners who built a test. That attribution alone cannot identify who ran the evaluation.
+sonnet-5-5,49,created by Gray Swan,Benchmark design,The passage credits benchmark creators. Check who administered it and which product protections were enabled.
+haiku-5-5,50,created by Gray Swan,Benchmark design,The benchmark is attributed to external contributors. Seek a test protocol before inferring independent execution.
