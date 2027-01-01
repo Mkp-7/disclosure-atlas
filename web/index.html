@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Disclosure Atlas</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <aside id="rail">
+      <a class="brand" href="#overview"
+        ><svg viewBox="0 0 40 40" width="34" aria-hidden="true">
+          <path fill="#4c83fa" d="M1 26 20 16 39 26 20 37Z" />
+          <path fill="#75d5be" d="M1 19 20 9 39 19 20 30Z" />
+          <path fill="#fff" d="M1 12 20 2 39 12 20 23Z" /></svg
+        >Disclosure Atlas</a
+      >
+      <nav id="nav" aria-label="Workspace"></nav>
+      <div class="foot" id="foot"></div>
+    </aside>
+    <div class="shell">
+      <header>
+        <button
+          class="toggle"
+          id="menu"
+          aria-expanded="false"
+          aria-controls="rail"
+          aria-label="Toggle menu"
+        >
+          ☰</button
+        ><span class="crumb">Research workspace &nbsp; / &nbsp; </span
+        ><strong id="route">Overview</strong><span class="push"></span
+        ><a class="btn" href="#reports" id="exports">Reports &nbsp; ↗</a>
+      </header>
+      <main id="main" tabindex="-1"><p>Opening study…</p></main>
+    </div>
+    <div role="status" id="toast" hidden></div>
+    <script src="/assets/ui.js"></script>
+  </body>
+</html>

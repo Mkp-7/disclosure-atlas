@@ -171,7 +171,7 @@ def monitor():
                         "\n".join(delta), encoding="utf8"
                     )
                     row["changed_units"] = sum(l.startswith("+") for l in delta[2:])
-        except Exception as e:
+        except (OSError, ValueError, RuntimeError) as e:
             row.update(state="Unavailable", error=str(e)[:150])
         return row
 
@@ -187,7 +187,7 @@ def monitor():
             if re.search(r"-system-card/?$|\.pdf$", a["href"])
         }
         candidates = sorted(links - {s["source"] for s in registry})
-    except Exception as e:
+    except (OSError, ValueError, RuntimeError) as e:
         checks.append({"model": "Catalog", "state": "Unavailable", "error": str(e)})
         candidates = []
     snapshot = {

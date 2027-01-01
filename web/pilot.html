@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Independent round · Disclosure Atlas</title>
+<link rel="stylesheet" href="/assets/style.css">
+<main style="max-width:860px"><small>Disclosure Atlas &nbsp; / &nbsp; Local pilot</small><h1>Independent review</h1>
+<p>This screen hides the study assessment and other reviewers’ notes. Complete one condition per task. The timer includes reading and writing.</p>
+<article><form id="setup"><div class="pick"><label>Alias<input required maxlength="40" pattern="[a-zA-Z0-9 ._\-]+" id="alias"></label><label>Sequence<select id="sequence"><option>A</option><option>B</option></select></label><label>Task number<input id="index" type="number" min="1" value="1" required></label><button class="primary">Start task</button></div></form><div id="task"></div>
+<form id="answers" hidden class="stack"><hr>
+<label>Grade<select id="decision" required><option value="">Choose…</option><option>Direct</option><option>Partial</option><option>Open</option><option>Withdrawn</option></select></label>
+<p>Direct requires explicit evidence. Partial indicates a gap. Open means unresolved. Withdrawn excludes this interrupted attempt.</p>
+<label>Physical PDF page<input type="number" min="1" id="where"></label>
+<label>Reason and additional references<textarea id="reason" maxlength="3000" minlength="3" rows="4" required></textarea></label><button class="primary">Submit and end timer</button></form><p id="msg" role="status"></p></article></main>
+<script>
+const el=id=>document.getElementById(id)
+let run,started
+async function init(){
+ const stats=await (await fetch('/trials')).json()
+ el('index').max=stats.size
+ el('msg').textContent=stats.size+' tasks available. Select a number from your assignment.'
+}
+el('setup').onsubmit=async e=>{
+ e.preventDefault()
+ const r=await fetch('/trials?number='+el('index').value+'&sequence='+el('sequence').value)
+ if(!r.ok)return
+ run=await r.json()
+ el('setup').hidden=true;el('msg').textContent='Timer running · '+run.mode
+ el('task').innerHTML='<h2>'+run.name+' · '+run.field+'</h2><p><a target="_blank" href="/pdf/'+run.model+'">Read card ↗</a> &nbsp; <a target="_blank" rel="noopener" href="'+run.notice+'">Availability notice ↗</a></p>'+(run.mode==='Assisted'?'Suggested pages · '+(run.pages.map(n=>'<a class="btn" target="_blank" href="/pdf/'+run.model+'#page='+n+'">'+n+'</a>').join(' ')||'None'):'')
+ el('answers').hidden=false;el('where').max=run.max;started=performance.now()
+}
+el('answers').onsubmit=async e=>{
+ e.preventDefault()
+ const body={reviewer:el('alias').value,mode:run.mode,page:Number(el('where').value)||null,note:el('reason').value,grade:el('decision').value,seconds:(performance.now()-started)/1000}
+ const resp=await fetch('/save/'+run.id,{method:'POST',headers:{'Content-Type':'application/json','X-Atlas':'local','X-Trial':'1'},body:JSON.stringify(body)})
+ if(!resp.ok){el('msg').textContent='Check page, alias and rationale. Direct and Partial need citations.';return}
+ el('answers').reset();el('answers').hidden=true;el('setup').hidden=false;el('task').textContent=''
+ el('msg').textContent='Trial saved. Choose the next assigned task.'
+ if(Number(el('index').value)<Number(el('index').max))el('index').stepUp()
+}
+init()
+</script></html>

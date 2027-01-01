@@ -88,7 +88,7 @@ def performance(bench):
     out = []
     for method in bench[0]["retrieval"]:
 
-        def guess(r):
+        def guess(r, method=method):
             return r["retrieval"][method]
 
         pos = [r for r in bench if r["target"]]
