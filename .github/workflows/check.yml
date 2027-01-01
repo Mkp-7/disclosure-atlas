@@ -17,6 +17,7 @@ jobs:
         with:
           persist-credentials: false
       - run: node --check web/ui.js
+      - run: node --check web/studio.js
       - run: python tests/public_check.py
   rebuild:
     if: github.event_name != 'pull_request'

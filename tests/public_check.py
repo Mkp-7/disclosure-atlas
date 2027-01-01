@@ -30,7 +30,7 @@ for path in subprocess.check_output(["git", "ls-files"], text=True).splitlines()
 print("Public snapshot passes consistency and exclusion checks.")
 
 # Reject a checked-in snapshot that diverges from the shared interface or annotations.
-for asset in ("ui.js", "style.css"):
+for asset in ("ui.js", "style.css", "studio.js", "studio.css"):
     assert (root / "web" / asset).read_text(encoding="utf8") in s
 with (root / "data/assessments.csv").open(encoding="utf8") as f:
     ref = {(r["model"], int(r["topic"])): r for r in csv.DictReader(f)}
@@ -38,3 +38,6 @@ for r in d["records"]:
     original = ref[r["model"], r["topic"]]
     for field in ("grade", "page", "anchor", "reason", "role"):
         assert str(r[field]) == original[field], (r["id"], field)
+
+for asset in ["pdf.js", "worker.js", "LICENSE"]:
+    assert (root / "docs/vendor/pdfjs" / asset).is_file()

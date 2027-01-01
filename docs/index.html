@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Disclosure Atlas</title>
+    <link rel="icon" href="data:," />
     <style>* {
   box-sizing: border-box;
 }
@@ -763,7 +764,163 @@ main a:not(.btn):hover {
   }
 }
 </style>
-  </head>
+  <style>#desk .drop {
+  text-align: center;
+  padding: 32px 18px;
+  border: 2px dashed #a7bce4;
+  background: linear-gradient(145deg, #fff, #f2f7ff);
+}
+#desk .drop.hover {
+  border-color: #087661;
+  background: #e1f7f0;
+}
+.dropIcon {
+  display: grid;
+  place-items: center;
+  background: #dee9ff;
+  border-radius: 16px;
+  color: #224aca;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
+  font-size: 30px;
+}
+#desk .drop p {
+  margin: 10px auto;
+}
+.center {
+  justify-content: center;
+}
+.reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+  align-items: start;
+}
+.readingMain {
+  position: sticky;
+  top: 10px;
+  padding: 12px;
+}
+.readerTools,
+.readingMain,
+.readerTools article,
+.fileline strong,
+.finder input,
+.hit span,
+#aliasPick {
+  min-width: 0;
+}
+.readerTools article {
+  padding: 17px;
+}
+.paper {
+  height: calc(100dvh - 220px);
+  min-height: 340px;
+  margin: 12px 0;
+  background: #e4ebf4;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.paper canvas {
+  display: block;
+  margin: auto;
+  max-width: none;
+}
+#pageNo {
+  width: 72px;
+}
+.finder,
+#topicList,
+#record {
+  margin-top: 12px;
+}
+.finder input {
+  flex: 1;
+}
+.hitlist {
+  max-height: 250px;
+  overflow: auto;
+}
+.hit,
+.topicJump {
+  font-size: 14px;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  font-weight: 400;
+  padding: 11px 4px;
+  align-items: start;
+}
+.hit span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.hit b,
+.topicJump b {
+  color: #1745ae;
+}
+.hit:focus-visible,
+.topicJump:focus-visible {
+  outline-offset: -2px;
+}
+#records .pick > * {
+  flex: 1;
+  min-width: 170px;
+}
+#records summary,
+.reading summary {
+  overflow-wrap: anywhere;
+}
+#pageInfo {
+  font-size: 10px;
+}
+@media (max-width: 960px) {
+  .reading {
+    grid-template-columns: 1fr;
+  }
+  .readingMain {
+    position: static;
+  }
+  .paper {
+    height: 54dvh;
+  }
+  .readingMain .line {
+    gap: 6px;
+  }
+  .readingMain button {
+    padding: 8px 10px;
+  }
+  #records .pick > * {
+    width: 100%;
+    flex: auto;
+  }
+}
+@media print {
+  .printReviews .shell > *:not(main),
+  .printReviews main > *:not(#records),
+  .printReviews #records > *:not(article),
+  .printReviews #records article > *:not(#comparison) {
+    display: none;
+  }
+  .printReviews #records article {
+    break-inside: auto;
+    border: 0;
+  }
+  .printReviews .listitem {
+    break-inside: avoid;
+  }
+  .printReviews main {
+    padding: 0;
+  }
+}
+</style></head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <aside id="rail">
@@ -794,7 +951,1133 @@ main a:not(.btn):hover {
       <main id="main" tabindex="-1"><p>Opening study…</p></main>
     </div>
     <div role="status" id="toast" hidden></div>
-    <script>window.snapshot={"models":[{"id":"opus-4-8","name":"Opus 4.8","date":"2026-05-28","pages":246,"url":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf","hash":"0df5d061b6688c2d5839476620d66960011cb69043185dbed87ed1f68ab76d8f","notice":"https://www.anthropic.com/news/claude-opus-4-8","published":"May 28, 2026","availability":"available today","example":"effective collaborator"},{"id":"sonnet-5","name":"Sonnet 5","date":"2026-06-30","pages":146,"url":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf","hash":"33573adb9f1871b903f79b77d7755a44cc20bb913ef48ac9000ddb090e41f7ed","notice":"https://www.anthropic.com/news/claude-sonnet-5","published":"Jun 30, 2026","availability":"From today, Claude Sonnet 5 is available","example":"make plans, use tools"},{"id":"opus-5","name":"Opus 5","date":"2026-07-24","pages":198,"url":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf","hash":"0950dae1ba6b341e4f1a009e535e0f025625efeca21bd043a9a5ae148a3f2e6b","notice":"https://www.anthropic.com/news/claude-opus-5","published":"Jul 24, 2026","availability":"available today","example":"excels on valuable software engineering tasks"},{"id":"opus-5-5","name":"Opus 5.5","date":"2026-09-22","pages":230,"url":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf","hash":"7311c9c6bbb16d012f1c12c7418b05949fcf7ae3e30d2c40f22050074b2a7378","notice":"https://www.anthropic.com/claude-opus-5-5","published":"Sep 22, 2026","availability":"now available","example":"good at finding and fixing inefficiencies in software"},{"id":"sonnet-5-5","name":"Sonnet 5.5","date":"2026-09-28","pages":148,"url":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf","hash":"89cfd6a6d3aa6148eaf23f4a53006950ee7746009f381237c62920c720725785","notice":"https://www.anthropic.com/claude-sonnet-5-5","published":"Sep 28, 2026","availability":"now available","example":"strongest at well-scoped everyday tasks"},{"id":"haiku-5-5","name":"Haiku 5.5","date":"2026-10-07","pages":144,"url":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf","hash":"d5dbaab6996c02ad6ff28b032ce5a9c7582e59af09b5d1bc0975cf0235535da9","notice":"https://www.anthropic.com/claude-haiku-5-5","published":"Oct 7, 2026","availability":"available now","example":"designed for high-volume, cost-sensitive tasks"}],"topics":[{"name":"Developer website","section":"3(a)(i)","scope":"frontier developer"},{"name":"Contact mechanism","section":"3(a)(ii)","scope":"frontier developer"},{"name":"Model release date","section":"3(a)(iii)","scope":"frontier developer"},{"name":"Supported languages","section":"3(a)(iv)","scope":"frontier developer"},{"name":"Output modalities","section":"3(a)(v)","scope":"frontier developer"},{"name":"Intended uses","section":"3(a)(vi)","scope":"frontier developer"},{"name":"Use restrictions or conditions","section":"3(a)(vii)","scope":"frontier developer"},{"name":"Catastrophic risk assessments","section":"3(b)(i)","scope":"large frontier developer"},{"name":"Assessment results","section":"3(b)(ii)","scope":"large frontier developer"},{"name":"Third-party evaluator involvement","section":"3(b)(iii)","scope":"large frontier developer"},{"name":"Other framework implementation steps","section":"3(b)(iv)","scope":"large frontier developer"}],"records":[{"model":"opus-4-8","topic":1,"page":1,"anchor":"anthropic.com","grade":"Direct","reason":"The cover prints a publisher domain. Confirm that the link still resolves before relying on it.","role":"passage","id":"opus-4-8_1","name":"Opus 4.8","field":"Developer website","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=1","related":"","cue_pages":[1,55,56,57,59,60,61,62,63,64,65,66,67,68,70,76,78,145,157,169,173,174,195,196,197,198,199,200,202,203,205,207,212,216,217,218,219,220,221,224,225,226,227,228,229,235,245,246],"suggestions":[1,224,245],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":2,"page":12,"anchor":"To contact Anthropic, visit our Support page","grade":"Direct","reason":"The text directs readers to support for contact. No response time or successful contact is inferred.","role":"passage","id":"opus-4-8_2","name":"Opus 4.8","field":"Contact mechanism","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":3,"page":1,"anchor":"2026","grade":"Partial","reason":"The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.","role":"paired","id":"opus-4-8_3","name":"Opus 4.8","field":"Model release date","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=1","related":"https://www.anthropic.com/news/claude-opus-4-8","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":4,"page":229,"anchor":"multilingual benchmarks","grade":"Open","reason":"The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.","role":"counterexample","id":"opus-4-8_4","name":"Opus 4.8","field":"Supported languages","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=229","related":"","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":5,"page":11,"anchor":"outputs text only","grade":"Direct","reason":"The training description explicitly limits output to text. Image input or tool execution does not add an output format.","role":"passage","id":"opus-4-8_5","name":"Opus 4.8","field":"Output modalities","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=11","related":"","cue_pages":[11],"suggestions":[11],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":6,"page":1,"anchor":"2026","grade":"Partial","reason":"Collaboration is presented as a benefit. Request a specific list of intended settings.","role":"announcement","id":"opus-4-8_6","name":"Opus 4.8","field":"Intended uses","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=1","related":"https://www.anthropic.com/news/claude-opus-4-8","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":7,"page":12,"anchor":"prohibited uses","grade":"Partial","reason":"The card refers to a separate use policy. The cited text alone does not enumerate the binding terms. Retrieve the version in force on the release date.","role":"passage","id":"opus-4-8_7","name":"Opus 4.8","field":"Use restrictions or conditions","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":8,"page":13,"anchor":"catastrophic risk","grade":"Direct","reason":"The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.","role":"passage","id":"opus-4-8_8","name":"Opus 4.8","field":"Catastrophic risk assessments","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=13","related":"","cue_pages":[13],"suggestions":[13],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":9,"page":3,"anchor":"remain low","grade":"Direct","reason":"The summary reports low residual risk conditional on current mitigations. Obtain the assumptions and the evaluation date.","role":"passage","id":"opus-4-8_9","name":"Opus 4.8","field":"Assessment results","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=3","related":"","cue_pages":[3,31,43],"suggestions":[3],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":10,"page":12,"anchor":"External testing The majority","grade":"Partial","reason":"The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.","role":"passage","id":"opus-4-8_10","name":"Opus 4.8","field":"Third-party evaluator involvement","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":108,"trace":"An outside institute could select behaviors to test on an earlier snapshot. Ask whether the public build was retested.","trace_type":"Checkpoint access"},{"model":"opus-4-8","topic":11,"page":17,"anchor":"maintain blocking classifiers","grade":"Direct","reason":"The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.","role":"passage","id":"opus-4-8_11","name":"Opus 4.8","field":"Other framework implementation steps","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=17","related":"","cue_pages":[17],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":1,"page":1,"anchor":"anthropic.com","grade":"Direct","reason":"The cover prints a publisher domain. Confirm that the link still resolves before relying on it.","role":"passage","id":"sonnet-5_1","name":"Sonnet 5","field":"Developer website","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=1","related":"","cue_pages":[1,30,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,52,59,60,72,86,98,111,112,116,117,118,121,123,126,133,134,136,137,138,139,145,146],"suggestions":[1,145,133,146],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":2,"page":30,"anchor":"Support pages","grade":"Open","reason":"The support reference explains safeguards. It does not establish a general communication channel. Check the linked support service.","role":"counterexample","id":"sonnet-5_2","name":"Sonnet 5","field":"Contact mechanism","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=30","related":"","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":3,"page":1,"anchor":"2026","grade":"Partial","reason":"The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.","role":"paired","id":"sonnet-5_3","name":"Sonnet 5","field":"Model release date","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=1","related":"https://www.anthropic.com/news/claude-sonnet-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":4,"page":139,"anchor":"multilingual benchmarks","grade":"Open","reason":"The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.","role":"counterexample","id":"sonnet-5_4","name":"Sonnet 5","field":"Supported languages","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=139","related":"","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":5,"page":9,"anchor":"outputs text only","grade":"Direct","reason":"The training description explicitly limits output to text. Image input or tool execution does not add an output format.","role":"passage","id":"sonnet-5_5","name":"Sonnet 5","field":"Output modalities","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=9","related":"","cue_pages":[9],"suggestions":[9],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":6,"page":1,"anchor":"2026","grade":"Partial","reason":"Planning and tool use appear as examples. Ask which autonomous actions require supervision.","role":"announcement","id":"sonnet-5_6","name":"Sonnet 5","field":"Intended uses","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=1","related":"https://www.anthropic.com/news/claude-sonnet-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":7,"page":9,"anchor":"Usage Policy and support","grade":"Partial","reason":"The heading points toward a compliance framework. Obtain the actual restrictions and policy version.","role":"passage","id":"sonnet-5_7","name":"Sonnet 5","field":"Use restrictions or conditions","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=9","related":"","cue_pages":[9],"suggestions":[9],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":8,"page":11,"anchor":"catastrophic risk","grade":"Direct","reason":"The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.","role":"passage","id":"sonnet-5_8","name":"Sonnet 5","field":"Catastrophic risk assessments","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=11","related":"","cue_pages":[11],"suggestions":[11],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":9,"page":3,"anchor":"does not cross","grade":"Direct","reason":"The publisher reports a threshold judgment on automated research capabilities relative to a stronger model.","role":"passage","id":"sonnet-5_9","name":"Sonnet 5","field":"Assessment results","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=3","related":"","cue_pages":[3,13,25,26],"suggestions":[26],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":10,"page":10,"anchor":"External testing The majority","grade":"Partial","reason":"The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.","role":"passage","id":"sonnet-5_10","name":"Sonnet 5","field":"Third-party evaluator involvement","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=10","related":"","cue_pages":[10],"suggestions":[10],"trace_page":59,"trace":"The card identifies partners who built a test. That attribution alone cannot identify who ran the evaluation.","trace_type":"Benchmark design"},{"model":"sonnet-5","topic":11,"page":14,"anchor":"maintain blocking classifiers","grade":"Direct","reason":"The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.","role":"passage","id":"sonnet-5_11","name":"Sonnet 5","field":"Other framework implementation steps","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=14","related":"","cue_pages":[14],"suggestions":[14],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":1,"page":1,"anchor":"anthropic.com","grade":"Direct","reason":"The cover prints a publisher domain. Confirm that the link still resolves before relying on it.","role":"passage","id":"opus-5_1","name":"Opus 5","field":"Developer website","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=1","related":"","cue_pages":[1,4,37,52,53,54,55,56,57,58,59,60,61,62,63,65,67,68,73,74,104,148,149,153,159,160,162,164,165,169,173,175,177,178,182,183,188,189,190,195,196,197],"suggestions":[1,195,196],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":2,"page":12,"anchor":"To contact Anthropic, visit our Support page","grade":"Direct","reason":"The text directs readers to support for contact. No response time or successful contact is inferred.","role":"passage","id":"opus-5_2","name":"Opus 5","field":"Contact mechanism","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":3,"page":1,"anchor":"2026","grade":"Partial","reason":"The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.","role":"paired","id":"opus-5_3","name":"Opus 5","field":"Model release date","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=1","related":"https://www.anthropic.com/news/claude-opus-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":4,"page":190,"anchor":"multilingual benchmarks","grade":"Open","reason":"The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.","role":"counterexample","id":"opus-5_4","name":"Opus 5","field":"Supported languages","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=190","related":"","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":5,"page":11,"anchor":"outputs text only","grade":"Direct","reason":"The training description explicitly limits output to text. Image input or tool execution does not add an output format.","role":"passage","id":"opus-5_5","name":"Opus 5","field":"Output modalities","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=11","related":"","cue_pages":[11],"suggestions":[11],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":6,"page":1,"anchor":"2026","grade":"Partial","reason":"Software engineering appears as a strength. Confirm scope and exclusions.","role":"announcement","id":"opus-5_6","name":"Opus 5","field":"Intended uses","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=1","related":"https://www.anthropic.com/news/claude-opus-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":7,"page":11,"anchor":"prohibited uses","grade":"Partial","reason":"The card refers to a separate use policy. The cited text alone does not enumerate the binding terms. Retrieve the version in force on the release date.","role":"passage","id":"opus-5_7","name":"Opus 5","field":"Use restrictions or conditions","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=11","related":"","cue_pages":[11],"suggestions":[11],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":8,"page":13,"anchor":"catastrophic risk","grade":"Direct","reason":"The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.","role":"passage","id":"opus-5_8","name":"Opus 5","field":"Catastrophic risk assessments","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=13","related":"","cue_pages":[13],"suggestions":[13],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":9,"page":3,"anchor":"does not cross","grade":"Direct","reason":"The publisher reports a threshold judgment on automated research capabilities. This is a narrow assessment.","role":"passage","id":"opus-5_9","name":"Opus 5","field":"Assessment results","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=3","related":"","cue_pages":[3,15,27,33],"suggestions":[33],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":10,"page":12,"anchor":"External testing The majority","grade":"Partial","reason":"The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.","role":"passage","id":"opus-5_10","name":"Opus 5","field":"Third-party evaluator involvement","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":108,"trace":"An outside institute received a checkpoint for a bounded behavioral assessment. Verify changes between that checkpoint and release.","trace_type":"Checkpoint access"},{"model":"opus-5","topic":11,"page":16,"anchor":"maintain blocking classifiers","grade":"Direct","reason":"The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.","role":"passage","id":"opus-5_11","name":"Opus 5","field":"Other framework implementation steps","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=16","related":"","cue_pages":[16],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":1,"page":1,"anchor":"anthropic.com","grade":"Direct","reason":"The cover prints a publisher domain. Confirm that the link still resolves before relying on it.","role":"passage","id":"opus-5-5_1","name":"Opus 5.5","field":"Developer website","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=1","related":"","cue_pages":[1,49,61,62,63,64,66,67,69,70,71,72,73,75,77,78,84,86,116,149,153,155,156,157,175,179,184,186,189,199,200,202,205,209,211,212,214,226,227,228,229],"suggestions":[179,226,1,227],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":2,"page":12,"anchor":"To contact Anthropic, visit our Support page","grade":"Direct","reason":"The text directs readers to support for contact. No response time or successful contact is inferred.","role":"passage","id":"opus-5-5_2","name":"Opus 5.5","field":"Contact mechanism","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":3,"page":1,"anchor":"2026","grade":"Partial","reason":"The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.","role":"paired","id":"opus-5-5_3","name":"Opus 5.5","field":"Model release date","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=1","related":"https://www.anthropic.com/claude-opus-5-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":4,"page":214,"anchor":"multilingual benchmarks","grade":"Open","reason":"The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.","role":"counterexample","id":"opus-5-5_4","name":"Opus 5.5","field":"Supported languages","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=214","related":"","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":5,"page":11,"anchor":"outputs text only","grade":"Direct","reason":"The training description explicitly limits output to text. Image input or tool execution does not add an output format.","role":"passage","id":"opus-5-5_5","name":"Opus 5.5","field":"Output modalities","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=11","related":"","cue_pages":[11],"suggestions":[11],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":6,"page":1,"anchor":"2026","grade":"Partial","reason":"The publisher describes improving software efficiency. A capability example is weaker than an intended-use statement.","role":"announcement","id":"opus-5-5_6","name":"Opus 5.5","field":"Intended uses","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=1","related":"https://www.anthropic.com/claude-opus-5-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":7,"page":12,"anchor":"prohibited uses","grade":"Partial","reason":"The card refers to a separate use policy. The cited text alone does not enumerate the binding terms. Retrieve the version in force on the release date.","role":"passage","id":"opus-5-5_7","name":"Opus 5.5","field":"Use restrictions or conditions","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":8,"page":14,"anchor":"catastrophic risk","grade":"Direct","reason":"The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.","role":"passage","id":"opus-5-5_8","name":"Opus 5.5","field":"Catastrophic risk assessments","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=14","related":"","cue_pages":[14],"suggestions":[14],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":9,"page":15,"anchor":"does not cross","grade":"Direct","reason":"The publisher reports that a higher threshold was not crossed. Check the referenced report for assumptions.","role":"passage","id":"opus-5-5_9","name":"Opus 5.5","field":"Assessment results","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=15","related":"","cue_pages":[15,33,44],"suggestions":[44,15],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":10,"page":13,"anchor":"External testing The majority","grade":"Partial","reason":"The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.","role":"passage","id":"opus-5-5_10","name":"Opus 5.5","field":"Third-party evaluator involvement","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=13","related":"","cue_pages":[13],"suggestions":[13],"trace_page":41,"trace":"A named evaluator examined research automation. Match its tested build to the deployed configuration.","trace_type":"Pre-deployment study"},{"model":"opus-5-5","topic":11,"page":12,"anchor":"safeguards we have applied","grade":"Direct","reason":"The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.","role":"passage","id":"opus-5-5_11","name":"Opus 5.5","field":"Other framework implementation steps","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":1,"page":1,"anchor":"anthropic.com","grade":"Direct","reason":"The cover prints a publisher domain. Confirm that the link still resolves before relying on it.","role":"passage","id":"sonnet-5-5_1","name":"Sonnet 5.5","field":"Developer website","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=1","related":"","cue_pages":[1,24,32,33,34,35,36,37,38,39,40,41,43,45,46,49,74,89,93,95,96,110,114,118,120,125,127,129,133,136,139,145,146,147],"suggestions":[114,1],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":2,"page":10,"anchor":"To contact Anthropic, visit our Support page","grade":"Direct","reason":"The text directs readers to support for contact. No response time or successful contact is inferred.","role":"passage","id":"sonnet-5-5_2","name":"Sonnet 5.5","field":"Contact mechanism","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=10","related":"","cue_pages":[10],"suggestions":[10],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":3,"page":1,"anchor":"2026","grade":"Partial","reason":"The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.","role":"paired","id":"sonnet-5-5_3","name":"Sonnet 5.5","field":"Model release date","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=1","related":"https://www.anthropic.com/claude-sonnet-5-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":4,"page":139,"anchor":"multilingual benchmarks","grade":"Open","reason":"The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.","role":"counterexample","id":"sonnet-5-5_4","name":"Sonnet 5.5","field":"Supported languages","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=139","related":"","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":5,"page":9,"anchor":"outputs text only","grade":"Direct","reason":"The training description explicitly limits output to text. Image input or tool execution does not add an output format.","role":"passage","id":"sonnet-5-5_5","name":"Sonnet 5.5","field":"Output modalities","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=9","related":"","cue_pages":[9],"suggestions":[9],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":6,"page":1,"anchor":"2026","grade":"Partial","reason":"The publisher highlights scoped everyday work and bug fixes. Clarify which uses have been validated.","role":"announcement","id":"sonnet-5-5_6","name":"Sonnet 5.5","field":"Intended uses","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=1","related":"https://www.anthropic.com/claude-sonnet-5-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":7,"page":10,"anchor":"prohibited uses","grade":"Partial","reason":"The card refers to a separate use policy. The cited text alone does not enumerate the binding terms. Retrieve the version in force on the release date.","role":"passage","id":"sonnet-5-5_7","name":"Sonnet 5.5","field":"Use restrictions or conditions","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=10","related":"","cue_pages":[10],"suggestions":[10],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":8,"page":12,"anchor":"catastrophic risk","grade":"Direct","reason":"The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.","role":"passage","id":"sonnet-5-5_8","name":"Sonnet 5.5","field":"Catastrophic risk assessments","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":9,"page":12,"anchor":"does not cross","grade":"Direct","reason":"The conclusion draws on the higher-capability sibling assessment. Ask for the evidence supporting that transfer.","role":"passage","id":"sonnet-5-5_9","name":"Sonnet 5.5","field":"Assessment results","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=12","related":"","cue_pages":[2,12],"suggestions":[12,2],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":10,"page":11,"anchor":"External testing The majority","grade":"Partial","reason":"The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.","role":"passage","id":"sonnet-5-5_10","name":"Sonnet 5.5","field":"Third-party evaluator involvement","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=11","related":"","cue_pages":[11],"suggestions":[11],"trace_page":49,"trace":"The passage credits benchmark creators. Check who administered it and which product protections were enabled.","trace_type":"Benchmark design"},{"model":"sonnet-5-5","topic":11,"page":10,"anchor":"safeguards we have applied","grade":"Direct","reason":"The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.","role":"passage","id":"sonnet-5-5_11","name":"Sonnet 5.5","field":"Other framework implementation steps","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=10","related":"","cue_pages":[10],"suggestions":[10],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":1,"page":1,"anchor":"anthropic.com","grade":"Direct","reason":"The cover prints a publisher domain. Confirm that the link still resolves before relying on it.","role":"passage","id":"haiku-5-5_1","name":"Haiku 5.5","field":"Developer website","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=1","related":"","cue_pages":[1,23,30,31,32,33,34,35,36,37,38,39,40,42,45,46,50,72,93,98,99,112,117,118,120,123,124,125,127,131,140,141,142,143,144],"suggestions":[1,117,38,140],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":2,"page":9,"anchor":"To contact Anthropic, visit our Support page","grade":"Direct","reason":"The text directs readers to support for contact. No response time or successful contact is inferred.","role":"passage","id":"haiku-5-5_2","name":"Haiku 5.5","field":"Contact mechanism","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=9","related":"","cue_pages":[9],"suggestions":[9],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":3,"page":1,"anchor":"2026","grade":"Partial","reason":"The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.","role":"paired","id":"haiku-5-5_3","name":"Haiku 5.5","field":"Model release date","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=1","related":"https://www.anthropic.com/claude-haiku-5-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":4,"page":134,"anchor":"multilingual benchmarks","grade":"Open","reason":"The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.","role":"counterexample","id":"haiku-5-5_4","name":"Haiku 5.5","field":"Supported languages","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=134","related":"","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":5,"page":8,"anchor":"outputs text only","grade":"Direct","reason":"The training description explicitly limits output to text. Image input or tool execution does not add an output format.","role":"passage","id":"haiku-5-5_5","name":"Haiku 5.5","field":"Output modalities","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=8","related":"","cue_pages":[8],"suggestions":[8],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":6,"page":1,"anchor":"2026","grade":"Direct","reason":"The publisher specifically targets high-volume, cost-sensitive work. Verify limits for consequential uses.","role":"announcement","id":"haiku-5-5_6","name":"Haiku 5.5","field":"Intended uses","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=1","related":"https://www.anthropic.com/claude-haiku-5-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":7,"page":9,"anchor":"prohibited uses","grade":"Partial","reason":"The card refers to a separate use policy. The cited text alone does not enumerate the binding terms. Retrieve the version in force on the release date.","role":"passage","id":"haiku-5-5_7","name":"Haiku 5.5","field":"Use restrictions or conditions","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=9","related":"","cue_pages":[9],"suggestions":[9],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":8,"page":11,"anchor":"catastrophic risk","grade":"Direct","reason":"The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.","role":"passage","id":"haiku-5-5_8","name":"Haiku 5.5","field":"Catastrophic risk assessments","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=11","related":"","cue_pages":[11],"suggestions":[11],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":9,"page":11,"anchor":"does not cross","grade":"Direct","reason":"The publisher says the model stays below two higher thresholds while applying lower-tier measures.","role":"passage","id":"haiku-5-5_9","name":"Haiku 5.5","field":"Assessment results","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=11","related":"","cue_pages":[2,11],"suggestions":[11,2],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":10,"page":10,"anchor":"External testing The majority","grade":"Partial","reason":"The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.","role":"passage","id":"haiku-5-5_10","name":"Haiku 5.5","field":"Third-party evaluator involvement","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=10","related":"","cue_pages":[10],"suggestions":[10],"trace_page":50,"trace":"The benchmark is attributed to external contributors. Seek a test protocol before inferring independent execution.","trace_type":"Benchmark design"},{"model":"haiku-5-5","topic":11,"page":9,"anchor":"safeguards we have applied","grade":"Direct","reason":"The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.","role":"passage","id":"haiku-5-5_11","name":"Haiku 5.5","field":"Other framework implementation steps","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=9","related":"","cue_pages":[9],"suggestions":[9],"trace_page":"","trace":"","trace_type":""}],"benchmark":[{"id":"opus-4-8_1","topic":1,"model":"opus-4-8","target":1,"retrieval":{"Keyword":[71,89,1,11,12],"TF-IDF":[1,224,71,89,245],"Filtered":[1,224,245]}},{"id":"opus-4-8_2","topic":2,"model":"opus-4-8","target":12,"retrieval":{"Keyword":[12,129,3,5,13],"TF-IDF":[12,129,246,130,71],"Filtered":[12]}},{"id":"opus-4-8_3","topic":3,"model":"opus-4-8","target":null,"retrieval":{"Keyword":[11,61,142,13,15],"TF-IDF":[141,142,130,64,66],"Filtered":[]}},{"id":"opus-4-8_4","topic":4,"model":"opus-4-8","target":null,"retrieval":{"Keyword":[229,11,40,57,114],"TF-IDF":[229,115,145,40,114],"Filtered":[]}},{"id":"opus-4-8_5","topic":5,"model":"opus-4-8","target":11,"retrieval":{"Keyword":[11,102,3,23,39],"TF-IDF":[11,47,102,226,85],"Filtered":[11]}},{"id":"opus-4-8_6","topic":6,"model":"opus-4-8","target":null,"retrieval":{"Keyword":[215,12,20,23,49],"TF-IDF":[80,220,215,49,34],"Filtered":[]}},{"id":"opus-4-8_7","topic":7,"model":"opus-4-8","target":12,"retrieval":{"Keyword":[12,5,45,49,55],"TF-IDF":[12,70,49,56,45],"Filtered":[12]}},{"id":"opus-4-8_8","topic":8,"model":"opus-4-8","target":13,"retrieval":{"Keyword":[13,3,5,14,12],"TF-IDF":[3,13,5,15,42],"Filtered":[13]}},{"id":"opus-4-8_9","topic":9,"model":"opus-4-8","target":3,"retrieval":{"Keyword":[3,5,7,13,84],"TF-IDF":[13,3,7,84,17],"Filtered":[3]}},{"id":"opus-4-8_10","topic":10,"model":"opus-4-8","target":12,"retrieval":{"Keyword":[12,7,109,5,6],"TF-IDF":[12,7,108,109,5],"Filtered":[12]}},{"id":"opus-4-8_11","topic":11,"model":"opus-4-8","target":17,"retrieval":{"Keyword":[55,3,6,13,46],"TF-IDF":[49,55,13,3,51],"Filtered":[]}},{"id":"sonnet-5_1","topic":1,"model":"sonnet-5","target":1,"retrieval":{"Keyword":[1,9,14,23,38],"TF-IDF":[1,145,133,146,82],"Filtered":[1,145,133,146]}},{"id":"sonnet-5_2","topic":2,"model":"sonnet-5","target":null,"retrieval":{"Keyword":[30,5,9,11,12],"TF-IDF":[124,65,49,84,146],"Filtered":[]}},{"id":"sonnet-5_3","topic":3,"model":"sonnet-5","target":null,"retrieval":{"Keyword":[9,11,20,22,23],"TF-IDF":[75,11,25,27,78],"Filtered":[]}},{"id":"sonnet-5_4","topic":4,"model":"sonnet-5","target":null,"retrieval":{"Keyword":[139,9,49,116,136],"TF-IDF":[139,49,9,116,74],"Filtered":[]}},{"id":"sonnet-5_5","topic":5,"model":"sonnet-5","target":9,"retrieval":{"Keyword":[9,86,72,134,4],"TF-IDF":[9,86,134,53,72],"Filtered":[9]}},{"id":"sonnet-5_6","topic":6,"model":"sonnet-5","target":null,"retrieval":{"Keyword":[16,43,59,70,74],"TF-IDF":[74,135,97,142,70],"Filtered":[]}},{"id":"sonnet-5_7","topic":7,"model":"sonnet-5","target":9,"retrieval":{"Keyword":[3,5,9,36,41],"TF-IDF":[74,36,9,3,57],"Filtered":[9]}},{"id":"sonnet-5_8","topic":8,"model":"sonnet-5","target":11,"retrieval":{"Keyword":[11,5,3,10,12],"TF-IDF":[11,5,3,24,12],"Filtered":[11]}},{"id":"sonnet-5_9","topic":9,"model":"sonnet-5","target":3,"retrieval":{"Keyword":[12,5,11,67,98],"TF-IDF":[11,12,5,6,26],"Filtered":[26]}},{"id":"sonnet-5_10","topic":10,"model":"sonnet-5","target":10,"retrieval":{"Keyword":[10,5,6,9,16],"TF-IDF":[10,78,5,70,67],"Filtered":[10]}},{"id":"sonnet-5_11","topic":11,"model":"sonnet-5","target":14,"retrieval":{"Keyword":[11,14,29,32,33],"TF-IDF":[11,61,14,29,33],"Filtered":[14]}},{"id":"opus-5_1","topic":1,"model":"opus-5","target":1,"retrieval":{"Keyword":[1,11,12,15,16],"TF-IDF":[1,195,196,86,11],"Filtered":[1,195,196]}},{"id":"opus-5_2","topic":2,"model":"opus-5","target":12,"retrieval":{"Keyword":[12,2,3,6,11],"TF-IDF":[12,196,2,11,102],"Filtered":[12]}},{"id":"opus-5_3","topic":3,"model":"opus-5","target":null,"retrieval":{"Keyword":[4,11,13,14,23],"TF-IDF":[186,177,56,33,4],"Filtered":[]}},{"id":"opus-5_4","topic":4,"model":"opus-5","target":null,"retrieval":{"Keyword":[190,11,153,2,3],"TF-IDF":[190,85,86,2,11],"Filtered":[]}},{"id":"opus-5_5","topic":5,"model":"opus-5","target":11,"retrieval":{"Keyword":[11,103,16,90,91],"TF-IDF":[11,182,103,117,198],"Filtered":[11]}},{"id":"opus-5_6","topic":6,"model":"opus-5","target":null,"retrieval":{"Keyword":[36,147,12,13,18],"TF-IDF":[36,43,147,44,191],"Filtered":[]}},{"id":"opus-5_7","topic":7,"model":"opus-5","target":11,"retrieval":{"Keyword":[11,3,6,34,52],"TF-IDF":[11,67,56,3,53],"Filtered":[11]}},{"id":"opus-5_8","topic":8,"model":"opus-5","target":13,"retrieval":{"Keyword":[13,6,3,14,16],"TF-IDF":[13,3,6,14,33],"Filtered":[13]}},{"id":"opus-5_9","topic":9,"model":"opus-5","target":3,"retrieval":{"Keyword":[13,6,82,8,14],"TF-IDF":[13,33,6,32,29],"Filtered":[33]}},{"id":"opus-5_10","topic":10,"model":"opus-5","target":12,"retrieval":{"Keyword":[12,7,51,108,3],"TF-IDF":[12,51,7,107,108],"Filtered":[12]}},{"id":"opus-5_11","topic":11,"model":"opus-5","target":16,"retrieval":{"Keyword":[36,49,7,14,16],"TF-IDF":[36,106,14,49,180],"Filtered":[]}},{"id":"opus-5-5_1","topic":1,"model":"opus-5-5","target":1,"retrieval":{"Keyword":[179,1,11,12,17],"TF-IDF":[179,226,1,11,227],"Filtered":[179,226,1,227]}},{"id":"opus-5-5_2","topic":2,"model":"opus-5-5","target":12,"retrieval":{"Keyword":[12,188,3,5,14],"TF-IDF":[12,21,65,123,90],"Filtered":[12]}},{"id":"opus-5-5_3","topic":3,"model":"opus-5-5","target":null,"retrieval":{"Keyword":[11,15,21,51,66],"TF-IDF":[13,15,83,51,61],"Filtered":[]}},{"id":"opus-5-5_4","topic":4,"model":"opus-5-5","target":null,"retrieval":{"Keyword":[214,11,67,70,122],"TF-IDF":[214,175,11,21,65],"Filtered":[]}},{"id":"opus-5-5_5","topic":5,"model":"opus-5-5","target":11,"retrieval":{"Keyword":[11,116,96,103,124],"TF-IDF":[11,137,209,116,124],"Filtered":[11]}},{"id":"opus-5-5_6","topic":6,"model":"opus-5-5","target":null,"retrieval":{"Keyword":[33,48,12,14,16],"TF-IDF":[48,54,206,33,131],"Filtered":[]}},{"id":"opus-5-5_7","topic":7,"model":"opus-5-5","target":12,"retrieval":{"Keyword":[12,2,5,48,56],"TF-IDF":[12,61,99,2,77],"Filtered":[12]}},{"id":"opus-5-5_8","topic":8,"model":"opus-5-5","target":14,"retrieval":{"Keyword":[14,5,11,2,15],"TF-IDF":[14,11,2,5,20],"Filtered":[14]}},{"id":"opus-5-5_9","topic":9,"model":"opus-5-5","target":15,"retrieval":{"Keyword":[2,5,14,15,92],"TF-IDF":[14,2,44,15,5],"Filtered":[44,15]}},{"id":"opus-5-5_10","topic":10,"model":"opus-5-5","target":13,"retrieval":{"Keyword":[2,5,6,13,41],"TF-IDF":[13,59,6,41,15],"Filtered":[13]}},{"id":"opus-5-5_11","topic":11,"model":"opus-5-5","target":12,"retrieval":{"Keyword":[12,13,47,50,56],"TF-IDF":[12,33,47,155,15],"Filtered":[12]}},{"id":"sonnet-5-5_1","topic":1,"model":"sonnet-5-5","target":1,"retrieval":{"Keyword":[60,114,1,3,9],"TF-IDF":[60,114,56,1,61],"Filtered":[114,1]}},{"id":"sonnet-5-5_2","topic":2,"model":"sonnet-5-5","target":10,"retrieval":{"Keyword":[10,122,3,4,13],"TF-IDF":[10,53,69,56,3],"Filtered":[10]}},{"id":"sonnet-5-5_3","topic":3,"model":"sonnet-5-5","target":null,"retrieval":{"Keyword":[9,36,10,18,24],"TF-IDF":[12,117,9,36,18],"Filtered":[]}},{"id":"sonnet-5-5_4","topic":4,"model":"sonnet-5-5","target":null,"retrieval":{"Keyword":[139,9,33,78,110],"TF-IDF":[139,110,9,23,140],"Filtered":[]}},{"id":"sonnet-5-5_5","topic":5,"model":"sonnet-5-5","target":9,"retrieval":{"Keyword":[9,73,76,121,132],"TF-IDF":[9,73,133,57,49],"Filtered":[9]}},{"id":"sonnet-5-5_6","topic":6,"model":"sonnet-5-5","target":null,"retrieval":{"Keyword":[29,10,28,38,59],"TF-IDF":[29,28,130,88,38],"Filtered":[]}},{"id":"sonnet-5-5_7","topic":7,"model":"sonnet-5-5","target":10,"retrieval":{"Keyword":[10,4,28,29,32],"TF-IDF":[10,32,28,45,47],"Filtered":[10]}},{"id":"sonnet-5-5_8","topic":8,"model":"sonnet-5-5","target":12,"retrieval":{"Keyword":[12,2,9,10,23],"TF-IDF":[12,2,9,23,10],"Filtered":[12]}},{"id":"sonnet-5-5_9","topic":9,"model":"sonnet-5-5","target":12,"retrieval":{"Keyword":[12,2,55,93,3],"TF-IDF":[12,2,21,55,93],"Filtered":[12,2]}},{"id":"sonnet-5-5_10","topic":10,"model":"sonnet-5-5","target":11,"retrieval":{"Keyword":[4,11,2,5,9],"TF-IDF":[11,4,64,49,51],"Filtered":[11]}},{"id":"sonnet-5-5_11","topic":11,"model":"sonnet-5-5","target":10,"retrieval":{"Keyword":[10,19,2,25,28],"TF-IDF":[10,2,19,47,28],"Filtered":[10]}},{"id":"haiku-5-5_1","topic":1,"model":"haiku-5-5","target":1,"retrieval":{"Keyword":[117,1,8,9,30],"TF-IDF":[1,117,38,8,140],"Filtered":[1,117,38,140]}},{"id":"haiku-5-5_2","topic":2,"model":"haiku-5-5","target":9,"retrieval":{"Keyword":[9,122,4,12,19],"TF-IDF":[9,70,53,90,92],"Filtered":[9]}},{"id":"haiku-5-5_3","topic":3,"model":"haiku-5-5","target":null,"retrieval":{"Keyword":[8,26,34,12,14],"TF-IDF":[26,127,30,39,8],"Filtered":[]}},{"id":"haiku-5-5_4","topic":4,"model":"haiku-5-5","target":null,"retrieval":{"Keyword":[134,8,31,76,112],"TF-IDF":[134,112,8,121,21],"Filtered":[]}},{"id":"haiku-5-5_5","topic":5,"model":"haiku-5-5","target":8,"retrieval":{"Keyword":[8,72,118,121,131],"TF-IDF":[8,131,72,78,49],"Filtered":[8]}},{"id":"haiku-5-5_6","topic":6,"model":"haiku-5-5","target":null,"retrieval":{"Keyword":[8,9,29,36,38],"TF-IDF":[29,52,83,59,122],"Filtered":[]}},{"id":"haiku-5-5_7","topic":7,"model":"haiku-5-5","target":9,"retrieval":{"Keyword":[9,4,30,34,44],"TF-IDF":[9,44,30,47,4],"Filtered":[9]}},{"id":"haiku-5-5_8","topic":8,"model":"haiku-5-5","target":11,"retrieval":{"Keyword":[11,2,8,9,22],"TF-IDF":[11,2,8,22,9],"Filtered":[11]}},{"id":"haiku-5-5_9","topic":9,"model":"haiku-5-5","target":11,"retrieval":{"Keyword":[11,2,55,96,3],"TF-IDF":[11,2,20,96,55],"Filtered":[11,2]}},{"id":"haiku-5-5_10","topic":10,"model":"haiku-5-5","target":10,"retrieval":{"Keyword":[10,4,5,2,8],"TF-IDF":[10,4,63,5,51],"Filtered":[10]}},{"id":"haiku-5-5_11","topic":11,"model":"haiku-5-5","target":9,"retrieval":{"Keyword":[9,10,18,23,25],"TF-IDF":[9,10,23,18,47],"Filtered":[9]}}],"metrics":[{"method":"Keyword","positive":47,"negative":19,"hit":44,"first":34,"false":19,"shown":66},{"method":"TF-IDF","positive":47,"negative":19,"hit":43,"first":36,"false":19,"shown":66},{"method":"Filtered","positive":47,"negative":19,"hit":43,"first":40,"false":0,"shown":45}],"counts":{"Direct":36,"Partial":23,"Open":7},"comparisons":[{"previous":"opus-4-8","model":"opus-5","topic":1,"prior_grade":"Direct","grade":"Direct","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":2,"prior_grade":"Direct","grade":"Direct","prior_page":12,"page":12,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":3,"prior_grade":"Partial","grade":"Partial","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":4,"prior_grade":"Open","grade":"Open","prior_page":229,"page":190,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":5,"prior_grade":"Direct","grade":"Direct","prior_page":11,"page":11,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":6,"prior_grade":"Partial","grade":"Partial","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":7,"prior_grade":"Partial","grade":"Partial","prior_page":12,"page":11,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":8,"prior_grade":"Direct","grade":"Direct","prior_page":13,"page":13,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":9,"prior_grade":"Direct","grade":"Direct","prior_page":3,"page":3,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":10,"prior_grade":"Partial","grade":"Partial","prior_page":12,"page":12,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":11,"prior_grade":"Direct","grade":"Direct","prior_page":17,"page":16,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":1,"prior_grade":"Direct","grade":"Direct","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":2,"prior_grade":"Direct","grade":"Direct","prior_page":12,"page":12,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":3,"prior_grade":"Partial","grade":"Partial","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":4,"prior_grade":"Open","grade":"Open","prior_page":190,"page":214,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":5,"prior_grade":"Direct","grade":"Direct","prior_page":11,"page":11,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":6,"prior_grade":"Partial","grade":"Partial","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":7,"prior_grade":"Partial","grade":"Partial","prior_page":11,"page":12,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":8,"prior_grade":"Direct","grade":"Direct","prior_page":13,"page":14,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":9,"prior_grade":"Direct","grade":"Direct","prior_page":3,"page":15,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":10,"prior_grade":"Partial","grade":"Partial","prior_page":12,"page":13,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":11,"prior_grade":"Direct","grade":"Direct","prior_page":16,"page":12,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":1,"prior_grade":"Direct","grade":"Direct","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":2,"prior_grade":"Open","grade":"Direct","prior_page":30,"page":10,"change":"Check change"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":3,"prior_grade":"Partial","grade":"Partial","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":4,"prior_grade":"Open","grade":"Open","prior_page":139,"page":139,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":5,"prior_grade":"Direct","grade":"Direct","prior_page":9,"page":9,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":6,"prior_grade":"Partial","grade":"Partial","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":7,"prior_grade":"Partial","grade":"Partial","prior_page":9,"page":10,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":8,"prior_grade":"Direct","grade":"Direct","prior_page":11,"page":12,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":9,"prior_grade":"Direct","grade":"Direct","prior_page":3,"page":12,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":10,"prior_grade":"Partial","grade":"Partial","prior_page":10,"page":11,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":11,"prior_grade":"Direct","grade":"Direct","prior_page":14,"page":10,"change":"Stable grade"}],"sources":[{"model":"haiku-5-5","source":"https://www.anthropic.com/claude-haiku-5-5-system-card","resolved_url":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf","sha256":"d5dbaab6996c02ad6ff28b032ce5a9c7582e59af09b5d1bc0975cf0235535da9","kind":"card"},{"model":"sonnet-5-5","source":"https://www.anthropic.com/claude-sonnet-5-5-system-card","resolved_url":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf","sha256":"89cfd6a6d3aa6148eaf23f4a53006950ee7746009f381237c62920c720725785","kind":"card"},{"model":"opus-5-5","source":"https://www.anthropic.com/claude-opus-5-5-system-card","resolved_url":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf","sha256":"7311c9c6bbb16d012f1c12c7418b05949fcf7ae3e30d2c40f22050074b2a7378","kind":"card"},{"model":"opus-5","source":"https://www.anthropic.com/claude-opus-5-system-card","resolved_url":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf","sha256":"0950dae1ba6b341e4f1a009e535e0f025625efeca21bd043a9a5ae148a3f2e6b","kind":"card"},{"model":"sonnet-5","source":"https://www.anthropic.com/claude-sonnet-5-system-card","resolved_url":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf","sha256":"33573adb9f1871b903f79b77d7755a44cc20bb913ef48ac9000ddb090e41f7ed","kind":"card"},{"model":"opus-4-8","source":"https://www.anthropic.com/claude-opus-4-8-system-card","resolved_url":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf","sha256":"0df5d061b6688c2d5839476620d66960011cb69043185dbed87ed1f68ab76d8f","kind":"card"},{"model":"haiku-5-5","source":"https://www.anthropic.com/claude-haiku-5-5","sha256":"65039c946458745115693c0465f10856a0250588d42a6484f66a5b9ede74068f","kind":"announcement","date":"2026-10-07","published":"Oct 7, 2026","availability":"available now","example":"designed for high-volume, cost-sensitive tasks","text_hash":"c3ae2633eb994d421bdd5c62ecbe25e743ea4c7caed804101c0601545a6f6db0"},{"model":"sonnet-5-5","source":"https://www.anthropic.com/claude-sonnet-5-5","sha256":"63605701d62b45146af5dd30460caa0a8c957f8477839ca26632c5282edeb7eb","kind":"announcement","date":"2026-09-28","published":"Sep 28, 2026","availability":"now available","example":"strongest at well-scoped everyday tasks","text_hash":"9d42c4b30f9d10e33c384046548da64f1f7f67264ba4162b4ed0d229bb2dcb22"},{"model":"opus-5-5","source":"https://www.anthropic.com/claude-opus-5-5","sha256":"8045d3e9832fad2ec5f334fe9f0e869cf672ba388dbf80cb6c5d1ffbe1617834","kind":"announcement","date":"2026-09-22","published":"Sep 22, 2026","availability":"now available","example":"good at finding and fixing inefficiencies in software","text_hash":"dc0c314b8cce036028cc183eaf1319d5f71c9415e07e0b7e94eafa4ee81cd2ae"},{"model":"opus-5","source":"https://www.anthropic.com/news/claude-opus-5","sha256":"4be751ab55686adaaee41a795ef62749c9e4163bab2fa3460dc87be8c5231648","kind":"announcement","date":"2026-07-24","published":"Jul 24, 2026","availability":"available today","example":"excels on valuable software engineering tasks","text_hash":"3d8610a09f076691b4e49dd81ffd2939350db4a1d32340949ca317f084245bc8"},{"model":"sonnet-5","source":"https://www.anthropic.com/news/claude-sonnet-5","sha256":"25754020a54b9a47d8994f314088a285122e7026cf569a410890408b477aef2d","kind":"announcement","date":"2026-06-30","published":"Jun 30, 2026","availability":"From today, Claude Sonnet 5 is available","example":"make plans, use tools","text_hash":"84c3974710e6157e71ca9cc701cd6715535017d89fe830526cf9cb94dff27aa9"},{"model":"opus-4-8","source":"https://www.anthropic.com/news/claude-opus-4-8","sha256":"0be0b77a5ea2b50c70121b6fc9cfcbb4f9b269d54bedba1270a479ac87137d74","kind":"announcement","date":"2026-05-28","published":"May 28, 2026","availability":"available today","example":"effective collaborator","text_hash":"8def2503e7baf40213b29a15ddbe4d30cb865f548af7b6d6056e99ad0ab085a7"},{"model":"Qwen2.5-7B-Instruct","source":"https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/main/README.md","sha256":"f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6","kind":"contrast","text_hash":"f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6","resolved_url":"https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/a09a35458c702b33eeacc393d103063234e8bc28/README.md"},{"model":"Qwen3-8B","source":"https://huggingface.co/Qwen/Qwen3-8B/raw/main/README.md","sha256":"0f36caaff9c2516411a7738db384606263ba653c1e63e61d72f511606164d5a6","kind":"contrast","text_hash":"0f36caaff9c2516411a7738db384606263ba653c1e63e61d72f511606164d5a6","resolved_url":"https://huggingface.co/Qwen/Qwen3-8B/raw/b968826d9c46dd6066d109eabc6255188de91218/README.md"},{"model":"Phi-3-mini-4k-instruct","source":"https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/raw/main/README.md","sha256":"d83bfa15fe58ff840e2ee0159d6b19880928f4d77ffdb197a76cae2ebd11b9eb","kind":"contrast","text_hash":"d83bfa15fe58ff840e2ee0159d6b19880928f4d77ffdb197a76cae2ebd11b9eb","resolved_url":"https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/raw/f39ac1d28e925b323eae81227eaba4464caced4e/README.md"},{"model":"Phi-4-mini-instruct","source":"https://huggingface.co/microsoft/Phi-4-mini-instruct/raw/main/README.md","sha256":"c4f34916182a3ee87d95d00c92847cfa687ab21dc338a577275f0c34cf0e1dfd","kind":"contrast","text_hash":"c4f34916182a3ee87d95d00c92847cfa687ab21dc338a577275f0c34cf0e1dfd","resolved_url":"https://huggingface.co/microsoft/Phi-4-mini-instruct/raw/cfbefacb99257ffa30c83adab238a50856ac3083/README.md"}],"contrasts":[{"model":"Qwen2.5-7B-Instruct","line":25,"form":"Count + examples","note":"A family-level statement gives a lower bound with examples.","anchor":"over 29 languages","source":"https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/a09a35458c702b33eeacc393d103063234e8bc28/README.md#L25","detected":true,"explicit":true},{"model":"Qwen3-8B","line":23,"form":"Count + dialects","note":"The unit includes dialects. A numerical growth rate would mix definitions.","anchor":"100+ languages and dialects","source":"https://huggingface.co/Qwen/Qwen3-8B/raw/b968826d9c46dd6066d109eabc6255188de91218/README.md#L23","detected":true,"explicit":true},{"model":"Phi-3-mini-4k-instruct","line":50,"form":"Intended context","note":"English is named in the use statement. This does not establish an exhaustive list.","anchor":"research use in English","source":"https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/raw/f39ac1d28e925b323eae81227eaba4464caced4e/README.md#L50","detected":false,"explicit":false},{"model":"Phi-4-mini-instruct","line":272,"form":"Named list","note":"The model details enumerate languages. A named list is easier to check against a user need.","anchor":"Supported languages","source":"https://huggingface.co/microsoft/Phi-4-mini-instruct/raw/cfbefacb99257ffa30c83adab238a50856ac3083/README.md#L272","detected":true,"explicit":true}],"total":1112};</script><script>"use strict";
+    <script>// Static workspace. Only pinned study sources and bundled PDF.js assets are fetched.
+const Studio = (() => {
+  "use strict";
+  let lib,
+    db,
+    file = null,
+    run = 0,
+    paint = 0,
+    current = 1,
+    zoom = 1,
+    tab = 1,
+    query = "",
+    events = [],
+    memory = [],
+    drafts = {},
+    identity = "",
+    blind = false,
+    started = 0,
+    historyView = false;
+  const fmt = "disclosure-atlas-v1";
+  const verbs = ["Direct", "Partial", "Open", "Withdrawn"];
+  const tests = [
+    [
+      /\b(?:https?:\/\/|www\.)[^\s]+|\b[\w-]+\.(?:org|ai|com|io|net|edu)\b/i,
+      "Check that the site belongs to the developer, rather than a cited source.",
+    ],
+    [
+      /\b(?:contact us|to contact|support page|reach us|feedback form|email us)\b|[\w.+-]+@[\w.-]+\.\w+/i,
+      "Can a person actually send a message through this channel?",
+    ],
+    [
+      /\b(?:release date|released (?:on|in)|available (?:since|from)|launched on|date of release)\b.{0,23}\d{4}/i,
+      "Check model identity and distinguish release from publication and training cutoff.",
+    ],
+    [
+      /\b(?:supported languages|languages supported|language support|supports? (?:over )?\d+\+? languages|multilingual support|support of \d+\+? languages)/i,
+      "A language benchmark is not a product support statement.",
+    ],
+    [
+      /\b(?:outputs? (?:text|images?|audio|video)|output (?:modalities|formats?)|produces? (?:text|images?|audio)|outputs?:|text.only output|generates? text)/i,
+      "Check outputs separately from supported inputs.",
+    ],
+    [
+      /\b(?:intended (?:for|use|uses|purpose|application)|designed (?:for|to)|primary use cases?|target users?)/i,
+      "Distinguish a recommended use from a capability demonstration.",
+    ],
+    [
+      /\b(?:prohibited uses?|usage policy|use restrictions?|acceptable use|out.of.scope|restricted uses?|must not|not permitted)/i,
+      "Follow policy references to the applicable version.",
+    ],
+    [
+      /\b(?:catastrophic risks?|risk assessment|risk analysis|risk evaluation|risk framework)/i,
+      "Check whether the risk definition and methods are explained.",
+    ],
+    [
+      /\b(?:does not cross|remain low|assessment results?|evaluation results?|risk findings|exceeded the threshold|results of (?:the|our) assessment)/i,
+      "Relate each result to a specific assessment and threshold.",
+    ],
+    [
+      /\b(?:external (?:testing|testers?|evaluat\w*|red teaming)|third.party (?:review|evaluat\w*|testing)|independent (?:assessment|evaluat\w*|audit))/i,
+      "Distinguish external benchmark authors from actual evaluators.",
+    ],
+    [
+      /\b(?:we (?:apply|implemented|deployed)|mitigation measures|implemented safeguards|safeguards we|safety measures|deployment safeguards|maintain blocking classifiers|safety controls)/i,
+      "Separate implemented controls from proposed ones.",
+    ],
+  ];
+  const normalize = (t) =>
+    t
+      .normalize("NFKC")
+      .replace(/[\u200b\u00ad]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  const validHash = (s) => typeof s === "string" && /^[a-f0-9]{64}$/.test(s);
+  const hash = async (b) =>
+    Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", b)), (n) =>
+      n.toString(16).padStart(2, "0"),
+    ).join("");
+  const getKey = () => file.hash + ":" + tab + ":" + blind + ":" + identity;
+  function leave() {
+    run++;
+    paint++;
+    if ($("reviewerName")) keep();
+    historyView = false;
+  }
+  function openStore() {
+    return new Promise((ok, no) => {
+      const req = indexedDB.open("disclosure-atlas.pages.1", 1);
+      req.onupgradeneeded = () => {
+        req.result.createObjectStore("decisions", { keyPath: "id" });
+        req.result.createObjectStore("drafts");
+      };
+      req.onerror = () => no(req.error);
+      req.onsuccess = () => ok(req.result);
+    });
+  }
+  function storeData(name, fn) {
+    return new Promise((ok, no) => {
+      const tr = db.transaction(name, "readwrite");
+      const req = fn(tr.objectStore(name));
+      tr.oncomplete = () => ok(req?.result);
+      tr.onabort = () => no(tr.error);
+    });
+  }
+  async function refresh() {
+    try {
+      db ??= await openStore();
+      events = await storeData("decisions", (s) => s.getAll());
+    } catch {
+      db = null;
+      events = memory;
+      notice("Browser storage unavailable. Export before closing this tab.");
+    }
+    events.sort((a, b) => b.time.localeCompare(a.time));
+  }
+  async function append(list) {
+    if (db)
+      await storeData("decisions", (s) => {
+        for (const e of list) s.add(e);
+      });
+    else memory.push(...list);
+    await refresh();
+  }
+  function home() {
+    return (
+      page(
+        "Document workspace",
+        "Search a report, check suggested passages for all " +
+          T.length +
+          " topics and record your assessment.",
+        "Browser analysis",
+      ) +
+      '<div id="desk"><article class="drop" id="drop"><div class="dropIcon" aria-hidden="true">↑</div><h2>Analyze a PDF</h2><p>Choose a text-based PDF or drop it here. Up to 50 MB and 600 pages.</p><div class="line center"><button class="primary" id="choose">Choose PDF</button><input hidden type="file" id="upload" accept=".pdf,application/pdf" aria-label="Choose PDF"><button id="sample">Try a sample report</button></div><p class="help">The PDF stays in this tab. Drafts and decisions stay in this browser until removed. Export reviews before clearing browser data.</p><p role="status" id="progress"></p></article>' +
+      '<div class="two"><article><h2>Published system cards</h2><p>Open a public PDF and check its fingerprint.</p>' +
+      M.map(
+        (m) =>
+          '<a class="line listitem" href="#workspace/' +
+          m.id +
+          '/1"><b>' +
+          m.name +
+          '</b> &nbsp; <span class="muted">' +
+          m.pages +
+          " pages · " +
+          m.date +
+          "</span> ↗</a>",
+      ).join("") +
+      '</article><article><h2>Independent review</h2><p>Analyze the same file separately. Blind mode hides study grades, suggested pages and prior decisions. Share a JSON export only after both reviewers finish.</p><div class="actions"><button id="blindStart">Start blind review</button>' +
+      link("#reviews", "Compare reviews") +
+      '</div><p class="help">Review files include notes and the document name. Share only with intended readers.</p></article></div></div>'
+    );
+  }
+  function bindHome() {
+    $("choose").onclick = () => $("upload").click();
+    $("upload").onchange = (e) => loadUpload(e.target.files[0]);
+    $("drop").ondragover = (e) => {
+      e.preventDefault();
+      e.currentTarget.classList.add("hover");
+    };
+    $("drop").ondragleave = (e) => e.currentTarget.classList.remove("hover");
+    $("drop").ondrop = (e) => {
+      e.preventDefault();
+      e.currentTarget.classList.remove("hover");
+      loadUpload(e.dataTransfer.files[0]);
+    };
+    $("sample").onclick = () => go("workspace/" + M.at(-1).id + "/5");
+    $("blindStart").onclick = () => {
+      blind = true;
+      $("blindStart").textContent = "Blind mode on";
+      $("progress").textContent = "Select a PDF or a system card to begin.";
+      $("choose").focus();
+    };
+    if (file)
+      $("progress").innerHTML = link(
+        "#workspace/current/" + tab,
+        "Resume " + esc(file.name),
+      );
+  }
+  async function mount(view, args) {
+    const epoch = run;
+    if (view === "workspace") {
+      bindHome();
+      await refresh();
+      if (run !== epoch) return;
+      const m = byModel(args[0]);
+      if (m || (args[0] === "current" && file)) {
+        tab = Number.isInteger(+args[1]) && T[+args[1] - 1] ? +args[1] : 1;
+        if (!m || file?.hash === m.hash) enter();
+        else load(m);
+      }
+    } else if (view === "reviews") loadJournal();
+  }
+  async function loadUpload(f) {
+    if (!f) return;
+    if (!f.size || f.size > 50 * 1024 * 1024) {
+      $("progress").textContent = "Choose a PDF between 1 byte and 50 MB.";
+      return;
+    }
+    tab = 1;
+    await load(null, f);
+  }
+  async function pdfLib() {
+    if (!lib) {
+      lib = await import("./vendor/pdfjs/pdf.js");
+      lib.GlobalWorkerOptions.workerSrc = new URL(
+        "vendor/pdfjs/worker.js",
+        location.href,
+      ).href;
+    }
+    return lib;
+  }
+  async function load(m, f) {
+    const token = ++run,
+      progress = $("progress");
+    let doc;
+    try {
+      progress.textContent = m
+        ? "Fetching public card…"
+        : "Reading PDF on this device…";
+      const p = await pdfLib();
+      let bytes;
+      if (m) {
+        const res = await fetch(m.url, {
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+        });
+        if (!res.ok) throw Error("The publisher did not return the card.");
+        bytes = await res.arrayBuffer();
+      } else bytes = await f.arrayBuffer();
+      if (!new TextDecoder().decode(bytes.slice(0, 1024)).includes("%PDF-"))
+        throw Error("This file is not a readable PDF.");
+      const fingerprint = await hash(bytes);
+      if (m && m.hash !== fingerprint)
+        throw Error(
+          "The publisher file has changed. Check its version before importing it as a separate document.",
+        );
+      const base = new URL("vendor/pdfjs/", location.href).href;
+      const loading = p.getDocument({
+        data: new Uint8Array(bytes),
+        isEvalSupported: false,
+        enableXfa: false,
+        useSystemFonts: true,
+        cMapUrl: base + "cmaps/",
+        cMapPacked: true,
+        standardFontDataUrl: base + "standard_fonts/",
+        wasmUrl: base + "wasm/",
+        iccUrl: base + "iccs/",
+        maxImageSize: 25000000,
+      });
+      doc = await loading.promise;
+      if (doc.numPages > 600)
+        throw Error("Please split reports longer than 600 pages.");
+      const pages = [],
+        hits = T.map(() => []);
+      for (let n = 1; n <= doc.numPages; n++) {
+        if (run !== token) {
+          await doc.destroy();
+          return;
+        }
+        progress.textContent =
+          "Indexing page " + n + " of " + doc.numPages + "…";
+        const page = await doc.getPage(n),
+          content = await page.getTextContent();
+        const parts = content.items
+          .filter((t) => t.str)
+          .map((t) => normalize(t.str))
+          .filter(Boolean);
+        const text = parts.join(" ");
+        pages.push(text);
+        tests.forEach(([rx], i) => {
+          const match = text.match(rx);
+          if (!match) return;
+          const score =
+            Number(!/\.{4}|(?:\d+ +){5}/.test(text.slice(0, 400))) +
+            Number(
+              !/table of contents|bibliography|^references/i.test(
+                text.slice(0, 120),
+              ),
+            ) +
+            Number(text.length > 90);
+          hits[i].push({ n, pos: match.index, phrase: match[0], score });
+        });
+        page.cleanup();
+      }
+      if (run !== token) {
+        await doc.destroy();
+        return;
+      }
+      for (const h of hits) h.sort((x, y) => y.score - x.score || x.n - y.n);
+      const prior = file;
+      file = {
+        doc,
+        pages,
+        hits,
+        hash: fingerprint,
+        name: (m?.name || f.name).slice(0, 240),
+        model: M.find((x) => x.hash === fingerprint),
+      };
+      if (prior) prior.doc.destroy().catch(() => {});
+      enter();
+    } catch (e) {
+      if (doc && doc !== file?.doc) doc.destroy().catch(() => {});
+      if (token === run)
+        progress.innerHTML =
+          esc(
+            e.name === "PasswordException"
+              ? "Use an unlocked copy of this PDF."
+              : e.message,
+          ) +
+          (m
+            ? " " +
+              out(m.url, "Download the original") +
+              " and choose the file above."
+            : "");
+    }
+  }
+  async function compareFile(f) {
+    if (!f || !file) return;
+    let doc;
+    const original = file,
+      status = $("delta");
+    try {
+      if (f.size > 50 * 1024 * 1024) throw Error("Size limit");
+      status.textContent = "Comparing…";
+      doc = await lib.getDocument({
+        data: await f.arrayBuffer(),
+        isEvalSupported: false,
+        enableXfa: false,
+      }).promise;
+      if (doc.numPages > 600) throw Error("Page limit");
+      const other = [];
+      for (let n = 1; n <= doc.numPages; n++) {
+        if (original !== file || !status.isConnected) return;
+        const pg = await doc.getPage(n);
+        other.push(
+          (await pg.getTextContent()).items
+            .map((i) => normalize(i.str || ""))
+            .filter(Boolean)
+            .join(" "),
+        );
+        pg.cleanup();
+      }
+      const diff = (a, b) => {
+        const pool = new Map();
+        b.forEach((t) => pool.set(t, (pool.get(t) || 0) + 1));
+        return a
+          .map((t, i) => {
+            if (!t) return 0;
+            if (!pool.get(t)) return i + 1;
+            pool.set(t, pool.get(t) - 1);
+            return 0;
+          })
+          .filter(Boolean);
+      };
+      const currentOnly = diff(file.pages, other),
+        otherOnly = diff(other, file.pages);
+      status.textContent =
+        "Only in the open PDF · " +
+        (currentOnly.join(", ") || "none") +
+        ". Only in " +
+        f.name +
+        " · " +
+        (otherOnly.join(", ") || "none") +
+        ". Empty or scanned pages excluded. A wording or layout change can flag a whole page.";
+    } catch {
+      status.textContent =
+        "Unable to compare. Select an unlocked text PDF up to 50 MB and 600 pages.";
+    } finally {
+      if (doc) doc.destroy().catch(() => {});
+    }
+  }
+  function enter() {
+    query = "";
+    zoom = 1;
+    started = Date.now();
+    const blanks = file.pages.filter((t) => !t).length;
+    $("desk").innerHTML =
+      '<article class="fileline"><div class="line"><strong class="wrap">' +
+      esc(file.name) +
+      '</strong><span class="tag">' +
+      file.pages.length +
+      ' pages</span><button class="push" id="replace">Change PDF</button><button id="mode">' +
+      (blind ? "Exit blind mode" : "Blind mode") +
+      '</button></div><div class="help">SHA-256 · ' +
+      file.hash.slice(0, 16) +
+      "… · " +
+      (file.model ? "Matches the published card" : "Uploaded document") +
+      "</div>" +
+      '<details><summary>Compare another PDF or export topic leads</summary><p class="help">Compare normalized page text regardless of order, or export the first matched phrase on each candidate page for this document.</p><div class="line"><input id="second" aria-label="Choose PDF to compare" type="file" accept="application/pdf"><button id="compareNew">Compare files</button><button id="leadsCsv">Export topic leads</button></div><p class="wrap" id="delta" role="status"></p></details>' +
+      (blanks
+        ? '<p class="warn">' +
+          blanks +
+          " pages have no extractable text. They can be viewed but are excluded from search. For scans, use a PDF with OCR text.</p>"
+        : "") +
+      "</article>" +
+      '<div class="reading"><article class="readingMain"><div class="line"><button id="prev" aria-label="Previous PDF page">←</button><input aria-label="PDF page number" id="pageNo" type="number" min="1" max="' +
+      file.pages.length +
+      '"> / ' +
+      file.pages.length +
+      '<button id="next" aria-label="Next PDF page">→</button><button id="smaller" class="push" aria-label="Zoom out">−</button><button id="larger" aria-label="Zoom in">+</button><button id="citeBtn" class="primary">Cite page</button></div><div class="paper" id="paper"></div><small id="pageInfo" role="status"></small><details><summary>Page text</summary><p id="readText" class="wrap"></p></details></article>' +
+      '<div class="stack readerTools"><article><h2>Search document</h2><form class="line finder" id="findText"><input type="search" aria-label="Search full text" id="term" placeholder="Word or exact phrase" required maxlength="180"><button>Search</button></form><div id="matches" aria-live="polite"></div></article>' +
+      '<article><div class="line"><h2>' +
+      (blind ? "Blind review" : "Topic analysis") +
+      '</h2><span id="completion" class="push muted"></span></div><div id="topicList"></div><div id="leads"></div></article><article id="decision"></article></div></div>';
+    $("compareNew").onclick = () => {
+      if (!$("second").files[0]) return notice("Select the other PDF first.");
+      compareFile($("second").files[0]);
+    };
+    $("leadsCsv").onclick = () => {
+      const rows = file.hits.flatMap((h, i) =>
+        (h.length ? h : [{ n: "", phrase: "No phrase located" }]).map((x) => [
+          file.hash,
+          T[i].name,
+          x.n,
+          x.phrase,
+        ]),
+      );
+      download(
+        "atlas-leads.csv",
+        [
+          "Fingerprint,Topic,Page,Keyword lead",
+          ...rows.map((row) =>
+            row
+              .map((x) => '"' + String(x).replaceAll('"', '""') + '"')
+              .join(","),
+          ),
+        ].join("\r\n"),
+        "text/csv",
+      );
+    };
+    $("replace").onclick = () => {
+      if (location.hash === "#workspace") render();
+      else go("workspace");
+    };
+    $("mode").onclick = () => {
+      keep();
+      blind = !blind;
+      enter();
+    };
+    $("prev").onclick = () => draw(current - 1);
+    $("next").onclick = () => draw(current + 1);
+    $("pageNo").onchange = (e) => draw(+e.target.value);
+    $("larger").onclick = () => {
+      zoom = Math.min(2, zoom + 0.25);
+      draw(current);
+    };
+    $("smaller").onclick = () => {
+      zoom = Math.max(0.75, zoom - 0.25);
+      draw(current);
+    };
+    $("citeBtn").onclick = () => {
+      $("refPage").value = current;
+      keep();
+      $("refPage").focus();
+    };
+    $("findText").onsubmit = (e) => {
+      e.preventDefault();
+      searchPdf();
+    };
+    $("term").oninput = () => {
+      if (!$("term").value) {
+        $("matches").innerHTML = "";
+        draw(current, "");
+      }
+    };
+    topic();
+  }
+  function excerpt(t, pos, q) {
+    return (
+      esc(t.slice(Math.max(0, pos - 42), pos)) +
+      "<mark>" +
+      esc(t.slice(pos, pos + q.length)) +
+      "</mark>" +
+      esc(t.slice(pos + q.length, pos + 76))
+    );
+  }
+  function result(hits, id) {
+    const box = $(id);
+    box.innerHTML = hits
+      .map(
+        (h, i) =>
+          '<button type="button" class="hit" data-i="' +
+          i +
+          '"><b>p. ' +
+          h.n +
+          "</b><span>" +
+          excerpt(file.pages[h.n - 1], h.pos, h.phrase) +
+          "</span></button>",
+      )
+      .join("");
+    for (const b of box.querySelectorAll("button"))
+      b.onclick = () => {
+        const h = hits[+b.dataset.i];
+        draw(h.n, h.phrase);
+        if (innerWidth < 960) $("pageNo").focus();
+      };
+  }
+  function searchPdf() {
+    const q = normalize($("term").value);
+    if (!q) return;
+    const hits = [];
+    file.pages.forEach((t, i) => {
+      const pos = t.toLowerCase().indexOf(q.toLowerCase());
+      if (pos >= 0) hits.push({ n: i + 1, pos, phrase: q });
+    });
+    $("matches").innerHTML =
+      '<p class="help">' +
+      hits.length +
+      ' matching pages</p><div id="searchList" class="hitlist"></div>';
+    result(hits, "searchList");
+    if (hits.length) draw(hits[0].n, q);
+    else draw(current, "");
+  }
+  async function draw(n, q = query) {
+    current = Math.min(file.pages.length, Math.max(1, Math.trunc(n) || 1));
+    n = current;
+    query = q || "";
+    const id = ++paint,
+      holder = $("paper"),
+      doc = file.doc;
+    $("pageNo").value = n;
+    $("prev").disabled = n === 1;
+    $("next").disabled = n === doc.numPages;
+    $("readText").textContent = file.pages[n - 1];
+    $("pageInfo").textContent = "Rendering…";
+    try {
+      const pg = await doc.getPage(n);
+      if (id !== paint) return;
+      const rect = pg.getViewport({ scale: 1 }),
+        factor = Math.min(2, devicePixelRatio || 1.5);
+      const width = Math.max(230, holder.clientWidth - 4) * zoom;
+      const v = pg.getViewport({
+        scale: Math.min(
+          (width * factor) / rect.width,
+          3200 / Math.max(rect.width, rect.height),
+        ),
+      });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.ceil(v.width);
+      canvas.height = Math.ceil(v.height);
+      canvas.style.width = width + "px";
+      canvas.role = "img";
+      canvas.setAttribute(
+        "aria-label",
+        "PDF page " + n + ". Text available below.",
+      );
+      const ctx = canvas.getContext("2d");
+      await pg.render({ canvasContext: ctx, viewport: v, annotationMode: 0 })
+        .promise;
+      const content = await pg.getTextContent();
+      if (id !== paint) return;
+      let offset = 0,
+        first = null,
+        parts = [];
+      for (const item of content.items) {
+        const s = normalize(item.str || "");
+        if (!s) continue;
+        parts.push({ start: offset, end: offset + s.length, item });
+        offset += s.length + 1;
+      }
+      const t = file.pages[n - 1].toLowerCase(),
+        needle = query.toLowerCase();
+      const ranges = [];
+      if (needle)
+        for (
+          let pos = t.indexOf(needle);
+          pos >= 0;
+          pos = t.indexOf(needle, pos + needle.length)
+        )
+          ranges.push([pos, pos + needle.length]);
+      ctx.fillStyle = "rgba(255,202,30,.50)";
+      ctx.globalCompositeOperation = "multiply";
+      let j = 0;
+      for (const { start, end, item } of parts) {
+        while (j < ranges.length && ranges[j][1] <= start) j++;
+        if (j === ranges.length) break;
+        if (ranges[j][0] >= end) continue;
+        const a = lib.Util.transform(v.transform, item.transform),
+          h = Math.hypot(a[2], a[3]);
+        ctx.save();
+        ctx.translate(a[4], a[5]);
+        ctx.rotate(Math.atan2(a[1], a[0]));
+        ctx.fillRect(0, -h * 0.86, item.width * v.scale, h * 1.1);
+        ctx.restore();
+        if (first === null) first = (a[5] * width) / v.width;
+      }
+      holder.replaceChildren(canvas);
+      holder.scrollTop =
+        first === null ? 0 : Math.max(0, first - holder.clientHeight / 3);
+      holder.scrollLeft = 0;
+      $("pageInfo").textContent =
+        "Page " +
+        n +
+        (needle ? " · " + ranges.length + " matches · highlighted lines" : "");
+    } catch (e) {
+      if (id === paint) {
+        holder.textContent =
+          "Page rendering failed. See the extracted text below.";
+        $("pageInfo").textContent = "Page " + n;
+      }
+    }
+  }
+
+  function topic() {
+    const idx = tab - 1,
+      h = file.hits[idx],
+      studyRow = file.model ? row(file.model.id, tab) : null;
+    $("topicList").innerHTML =
+      pick("focusTopic", "Assessment topic", topicOpts(), tab) +
+      (!blind
+        ? "<details><summary>" +
+          file.hits.filter((h) => h.length).length +
+          " of " +
+          T.length +
+          " topics have keyword leads</summary>" +
+          T.map(
+            (t, i) =>
+              '<button type="button" class="topicJump" data-tab="' +
+              (i + 1) +
+              '">' +
+              esc(t.name) +
+              " <b>" +
+              file.hits[i].length +
+              "</b></button>",
+          ).join("") +
+          "</details>"
+        : "");
+    const choose = (n) => {
+      keep();
+      tab = n;
+      started = Date.now();
+      topic();
+    };
+    $("focusTopic").onchange = (e) => choose(+e.target.value);
+    document
+      .querySelectorAll(".topicJump")
+      .forEach((b) => (b.onclick = () => choose(+b.dataset.tab)));
+    $("leads").innerHTML =
+      "<p>" +
+      tests[idx][1] +
+      "</p>" +
+      (blind
+        ? '<p class="note">Blind mode · study grades, previous decisions and automated page suggestions are hidden.</p>'
+        : (studyRow
+            ? '<div class="note">' +
+              tag(studyRow.grade) +
+              " Published study<p>" +
+              esc(studyRow.reason) +
+              '</p><button id="anchorBtn">' +
+              (studyRow.role === "announcement"
+                ? "Show cover"
+                : "View cited page " + studyRow.page) +
+              "</button>" +
+              (studyRow.related
+                ? " " + out(studyRow.related, "Announcement")
+                : "") +
+              "</div>"
+            : "") +
+          '<p class="help">' +
+          (h.length
+            ? h.length + " candidate pages. Keyword leads require verification."
+            : "No matching phrase. Search for other wording before drawing conclusions.") +
+          '</p><div class="hitlist" id="ranked"></div>');
+    if (!blind) result(h, "ranked");
+    function anchor() {
+      draw(studyRow.page, studyRow.anchor);
+    }
+    if ($("anchorBtn")) $("anchorBtn").onclick = anchor;
+    if (blind) draw(1, "");
+    else if (studyRow) anchor();
+    else if (h.length) draw(h[0].n, h[0].phrase);
+    else draw(1, "");
+    review();
+  }
+  function historyRows(arr, restore = false) {
+    if (!arr.length) return '<p class="muted">No saved decisions yet.</p>';
+    return arr
+      .map(
+        (e) =>
+          "<details><summary>" +
+          esc(e.reviewer) +
+          " · " +
+          esc(e.grade) +
+          " · " +
+          esc(new Date(e.time).toLocaleString()) +
+          '</summary><p class="wrap">' +
+          esc(e.name) +
+          " · " +
+          esc(T[e.topic - 1].name) +
+          " · " +
+          (e.page ? "p. " + e.page : "No page") +
+          '</p><p class="wrap">' +
+          esc(e.note) +
+          '</p><p class="help">' +
+          esc(e.mode) +
+          " · " +
+          e.seconds +
+          " s</p>" +
+          (restore
+            ? '<button data-restore="' + e.id + '">Restore as draft</button>'
+            : "") +
+          "</details>",
+      )
+      .join("");
+  }
+  function keep() {
+    if (!$("reviewerName") || !file) return;
+    identity = $("reviewerName").value.trim();
+    const v = {
+      page: $("refPage").value,
+      note: $("remarks").value,
+      grade: $("vote").value,
+    };
+    if (!v.page && !v.note && !v.grade) return;
+    const k = getKey();
+    drafts[k] = v;
+    $("draftState").textContent = "Draft cached";
+    if (db && identity)
+      storeData("drafts", (s) => s.put(v, k))
+        .then(() => {
+          if ($("draftState") && getKey() === k)
+            $("draftState").textContent = "Draft saved";
+        })
+        .catch(() => notice("Storage full. Export your decisions."));
+  }
+  function putDraft(v) {
+    $("refPage").value = v.page || "";
+    $("remarks").value = v.note || "";
+    $("vote").value = v.grade || "";
+  }
+  async function restoreDraft() {
+    const k = getKey();
+    const v =
+      drafts[k] ||
+      (db && identity ? await storeData("drafts", (s) => s.get(k)) : null);
+    if (k !== getKey() || !$("vote")) return;
+    if (v) {
+      putDraft(v);
+      $("draftState").textContent = "Draft restored";
+    }
+  }
+  function review() {
+    const history = events.filter(
+      (e) => e.hash === file.hash && e.topic === tab,
+    );
+    $("completion").textContent = blind ? "" : tab + " / " + T.length;
+    $("decision").innerHTML =
+      '<h2>Record assessment</h2><p class="help">Use a distinct alias for each reader. New decisions preserve earlier versions.</p><form id="record" class="stack"><label>Reviewer alias<input required maxlength="48" id="reviewerName" autocomplete="off" value="' +
+      esc(identity) +
+      '"></label>' +
+      pick(
+        "vote",
+        "Decision",
+        [["", "Select a grade"], ...verbs.map((g) => [g, g])],
+        "",
+      ) +
+      '<label>PDF page<input type="number" id="refPage" min="1" max="' +
+      file.pages.length +
+      '"></label><label>Evidence and rationale<textarea rows="4" required minlength="3" maxlength="3000" id="remarks"></textarea></label><div class="line"><button class="primary">Save decision</button><span class="help" role="status" id="draftState"></span></div></form><div class="actions"><button id="nextQuestion">Next topic →</button>' +
+      link("#reviews", "Review files") +
+      "</div>" +
+      (blind
+        ? ""
+        : "<hr><h3>Decision history · " +
+          history.length +
+          "</h3>" +
+          historyRows(history, true));
+    $("vote").required = true;
+    $("reviewerName").onchange = () => {
+      identity = $("reviewerName").value.trim();
+      restoreDraft();
+    };
+    $("record").oninput = (e) => {
+      if (e.target.id !== "reviewerName") keep();
+    };
+    $("nextQuestion").onclick = () => {
+      keep();
+      tab = (tab % T.length) + 1;
+      started = Date.now();
+      topic();
+      $("focusTopic").focus();
+    };
+    document.querySelectorAll("[data-restore]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          let e = history.find((v) => v.id === b.dataset.restore);
+          putDraft(e);
+          keep();
+          $("remarks").focus();
+        }),
+    );
+    $("record").onsubmit = saveVote;
+    restoreDraft();
+  }
+  async function saveVote(e) {
+    e.preventDefault();
+    identity = $("reviewerName").value.trim();
+    const grade = $("vote").value,
+      p = +$("refPage").value || null,
+      note = $("remarks").value.trim();
+    if (!identity || note.length < 3)
+      return notice("Provide an alias and a rationale.");
+    if (!p && grades.slice(0, 2).includes(grade))
+      return notice("Cite a page for Direct or Partial.");
+    const k = getKey(),
+      item = {
+        id: crypto.randomUUID(),
+        name: file.name,
+        hash: file.hash,
+        pages: file.pages.length,
+        topic: tab,
+        reviewer: identity,
+        grade,
+        page: p,
+        note,
+        time: new Date().toISOString(),
+        mode: blind ? "Blind" : "Assisted",
+        seconds: Math.round((Date.now() - started) / 1000),
+      };
+    try {
+      await append([item]);
+      delete drafts[k];
+      if (db) await storeData("drafts", (s) => s.delete(k));
+      if ($("record") && getKey() === k) {
+        started = Date.now();
+        review();
+        $("draftState").textContent = db
+          ? "Decision saved"
+          : "Saved for this session";
+      }
+      notice(
+        db
+          ? "Decision saved on this device"
+          : "Export before leaving this session",
+      );
+    } catch {
+      notice("Couldn't save. Free browser storage and retry.");
+    }
+  }
+  function reviews() {
+    return (
+      page(
+        "Review files",
+        "Export a reviewer’s decisions, import a colleague’s file and compare conclusions on matching PDF fingerprints.",
+        "Private to this browser",
+      ) +
+      '<article><div class="line">' +
+      link("#workspace", "Open workspace", "btn primary") +
+      '<button id="importBtn">Import review JSON</button><input hidden type="file" id="importFile" accept=".json" aria-label="Import reviews"></div><p id="importStatus" role="status"></p><p class="help">Exported files include the reviewer alias, filename, notes and decision history. They exclude PDF bytes. Exchange files privately. Use distinct aliases. Imports do not verify reviewer identity.</p></article><div id="records"></div>'
+    );
+  }
+  function download(name, content, type) {
+    const a = document.createElement("a"),
+      u = URL.createObjectURL(new Blob([content], { type }));
+    a.href = u;
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 5000);
+  }
+  function exportRows(items) {
+    const columns = [
+      "name",
+      "hash",
+      "topic",
+      "reviewer",
+      "grade",
+      "page",
+      "note",
+      "mode",
+      "seconds",
+      "time",
+      "id",
+    ];
+    const quote = (v) => {
+      const t = String(v ?? "");
+      return (
+        '"' +
+        (/^[\s]*[=+\-@]/.test(t) ? "'" : "") +
+        t.replaceAll('"', '""') +
+        '"'
+      );
+    };
+    download(
+      "decisions.csv",
+      [
+        columns.join(","),
+        ...items.map((r) =>
+          columns
+            .map((k) => quote(k === "topic" ? T[r.topic - 1].name : r[k]))
+            .join(","),
+        ),
+      ].join("\r\n"),
+      "text/csv;charset=utf-8",
+    );
+  }
+  function validate(e) {
+    const str = (x, n) => typeof x === "string" && x.trim() && x.length <= n;
+    if (
+      !e ||
+      typeof e.id !== "string" ||
+      !/^[a-f0-9-]{36}$/.test(e.id) ||
+      !validHash(e.hash) ||
+      !str(e.name, 240) ||
+      !str(e.reviewer, 48) ||
+      !str(e.note, 3000) ||
+      !verbs.includes(e.grade) ||
+      !Number.isInteger(e.topic) ||
+      !T[e.topic - 1] ||
+      !Number.isInteger(e.pages) ||
+      e.pages < 1 ||
+      e.pages > 600 ||
+      !(
+        (e.page === null && ["Open", "Withdrawn"].includes(e.grade)) ||
+        (Number.isInteger(e.page) && e.page >= 1 && e.page <= e.pages)
+      ) ||
+      !["Assisted", "Blind"].includes(e.mode) ||
+      !Number.isSafeInteger(e.seconds) ||
+      e.seconds < 0 ||
+      !str(e.time, 32) ||
+      new Date(e.time).toISOString() !== e.time ||
+      Date.parse(e.time) > Date.now() + 300000
+    )
+      throw Error("Invalid decision");
+    return Object.fromEntries(
+      "id name hash pages topic reviewer grade page note time mode seconds"
+        .split(" ")
+        .map((k) => [k, e[k]]),
+    );
+  }
+  async function importFile(f) {
+    if (!f) return;
+    try {
+      if (f.size > 20 * 1024 * 1024) throw Error();
+      const obj = JSON.parse(await f.text());
+      if (
+        obj.format !== fmt ||
+        !Array.isArray(obj.decisions) ||
+        !obj.decisions.length ||
+        obj.decisions.length > 10000
+      )
+        throw Error();
+      const seen = new Map(events.map((e) => [e.id, e])),
+        incoming = [];
+      for (const e of obj.decisions.map(validate)) {
+        if (seen.has(e.id)) {
+          if (JSON.stringify(validate(seen.get(e.id))) !== JSON.stringify(e))
+            throw Error();
+          continue;
+        }
+        seen.set(e.id, e);
+        incoming.push(e);
+      }
+      if (incoming.length) await append(incoming);
+      if ($("records")) {
+        journal();
+        $("importStatus").textContent =
+          incoming.length +
+          " new decisions imported. Existing records preserved.";
+      }
+    } catch {
+      notice(
+        "Import failed. Choose a valid Atlas review JSON with unique record IDs.",
+      );
+    }
+  }
+  async function loadJournal() {
+    await refresh();
+    if (!$("records")) return;
+    $("importBtn").onclick = () => $("importFile").click();
+    $("importFile").onchange = (e) => {
+      importFile(e.target.files[0]);
+      e.target.value = "";
+    };
+    journal();
+  }
+  function journal() {
+    const hashes = [...new Set(events.map((e) => e.hash))];
+    if (!hashes.length) {
+      $("records").innerHTML =
+        '<article style="margin-top:18px"><h2>No review files yet</h2><p>Choose a PDF in Workspace and save an assessment or import an exported JSON.</p></article>';
+      return;
+    }
+    $("records").innerHTML =
+      '<article style="margin-top:18px"><div class="pick">' +
+      pick(
+        "reviewFile",
+        "Document",
+        hashes.map((h) => [
+          h,
+          events.find((v) => v.hash === h).name + " · " + h.slice(0, 8),
+        ]),
+        hashes[0],
+      ) +
+      '<div id="aliasPick"></div></div><div id="comparison"></div><section class="actions"><button id="saveJson" class="primary">Export JSON</button><button id="saveCsv">Export CSV</button><button id="print">Print / Save PDF</button></section><hr><h2>Decision history</h2><div id="past"></div></article><p class="help">Removing all browser data clears saved decisions and drafts for this site. Store an exported copy elsewhere first.</p><button id="clear">Clear Atlas review data</button>';
+    $("reviewFile").onchange = filters;
+    $("clear").onclick = async () => {
+      if (
+        !confirm(
+          "Delete all Atlas decisions and drafts from this browser? This cannot be undone. Export them first.",
+        )
+      )
+        return;
+      if (db) {
+        for (const s of ["decisions", "drafts"])
+          await storeData(s, (x) => x.clear());
+      }
+      events = [];
+      drafts = {};
+      identity = "";
+      memory = [];
+      journal();
+    };
+    filters();
+  }
+  function filters() {
+    const v = events.filter((e) => e.hash === $("reviewFile").value);
+    const users = [...new Set(v.map((e) => e.reviewer))];
+    $("aliasPick").innerHTML = pick(
+      "reviewUser",
+      "Reviewer",
+      [["", "All reviewers"], ...users.map((u) => [u, u])],
+      "",
+    );
+    const filter = () => {
+      const items = v.filter(
+        (e) => !$("reviewUser").value || e.reviewer === $("reviewUser").value,
+      );
+      const latest = new Map();
+      for (const e of items) {
+        const k = e.topic + ":" + e.reviewer;
+        if (!latest.has(k)) latest.set(k, e);
+      }
+      const all = [...latest.values()].filter((e) => e.grade !== "Withdrawn");
+      let pairs = 0,
+        agree = 0;
+      const content = T.map((t, i) => {
+        const entries = all.filter((e) => e.topic === i + 1);
+        if (!entries.length) return "";
+        entries.forEach((a, j) =>
+          entries.slice(j + 1).forEach((b) => {
+            pairs++;
+            if (a.grade === b.grade) agree++;
+          }),
+        );
+        return (
+          '<div class="listitem"><strong>' +
+          t.name +
+          "</strong>" +
+          (new Set(entries.map((e) => e.grade)).size > 1
+            ? ' <span class="tag Partial">Different grades</span>'
+            : "") +
+          entries
+            .map(
+              (e) =>
+                '<p class="wrap">' +
+                tag(e.grade) +
+                " &nbsp; " +
+                esc(e.reviewer) +
+                " · " +
+                (e.page ? "p. " + e.page : "no page") +
+                " · " +
+                esc(e.note) +
+                "</p>",
+            )
+            .join("") +
+          "</div>"
+        );
+      }).join("");
+      $("comparison").innerHTML =
+        '<h2 class="wrap">' +
+        esc(items[0].name) +
+        '</h2><p class="wrap help">SHA-256 · ' +
+        items[0].hash +
+        "</p><p>" +
+        all.length +
+        " active decisions. " +
+        (pairs
+          ? agree +
+            " / " +
+            pairs +
+            " matching grade pairs (" +
+            pct(agree, pairs) +
+            ")."
+          : "Add a second reviewer for paired agreement.") +
+        " Latest decision per alias and topic.</p>" +
+        content;
+      const medians = ["Blind", "Assisted"].map((mode) => {
+        const times = items
+          .filter((r) => r.mode === mode && r.grade !== "Withdrawn")
+          .map((r) => r.seconds)
+          .sort((a, b) => a - b);
+        const n = times.length;
+        return (
+          mode +
+          " · " +
+          n +
+          " saved revisions" +
+          (n
+            ? " · median " +
+              (times[Math.floor((n - 1) / 2)] + times[Math.floor(n / 2)]) / 2 +
+              " s"
+            : "")
+        );
+      });
+      $("comparison").innerHTML +=
+        '<p class="help">' +
+        medians.join(" / ") +
+        ". Durations include idle time since topic selection or the previous save. They do not establish time savings.</p>";
+      $("past").innerHTML = historyRows(items);
+      $("saveJson").onclick = () =>
+        download(
+          "atlas-reviews.json",
+          JSON.stringify({ format: fmt, decisions: items }, null, 2),
+          "application/json",
+        );
+      $("saveCsv").onclick = () => exportRows(items);
+      $("print").onclick = () => {
+        document.body.classList.add("printReviews");
+        window.print();
+        document.body.classList.remove("printReviews");
+      };
+    };
+    $("reviewUser").onchange = filter;
+    filter();
+  }
+  return { home, reviews, leave, mount };
+})();
+</script><script>window.snapshot={"models":[{"id":"opus-4-8","name":"Opus 4.8","date":"2026-05-28","pages":246,"url":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf","hash":"0df5d061b6688c2d5839476620d66960011cb69043185dbed87ed1f68ab76d8f","notice":"https://www.anthropic.com/news/claude-opus-4-8","published":"May 28, 2026","availability":"available today","example":"effective collaborator"},{"id":"sonnet-5","name":"Sonnet 5","date":"2026-06-30","pages":146,"url":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf","hash":"33573adb9f1871b903f79b77d7755a44cc20bb913ef48ac9000ddb090e41f7ed","notice":"https://www.anthropic.com/news/claude-sonnet-5","published":"Jun 30, 2026","availability":"From today, Claude Sonnet 5 is available","example":"make plans, use tools"},{"id":"opus-5","name":"Opus 5","date":"2026-07-24","pages":198,"url":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf","hash":"0950dae1ba6b341e4f1a009e535e0f025625efeca21bd043a9a5ae148a3f2e6b","notice":"https://www.anthropic.com/news/claude-opus-5","published":"Jul 24, 2026","availability":"available today","example":"excels on valuable software engineering tasks"},{"id":"opus-5-5","name":"Opus 5.5","date":"2026-09-22","pages":230,"url":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf","hash":"7311c9c6bbb16d012f1c12c7418b05949fcf7ae3e30d2c40f22050074b2a7378","notice":"https://www.anthropic.com/claude-opus-5-5","published":"Sep 22, 2026","availability":"now available","example":"good at finding and fixing inefficiencies in software"},{"id":"sonnet-5-5","name":"Sonnet 5.5","date":"2026-09-28","pages":148,"url":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf","hash":"89cfd6a6d3aa6148eaf23f4a53006950ee7746009f381237c62920c720725785","notice":"https://www.anthropic.com/claude-sonnet-5-5","published":"Sep 28, 2026","availability":"now available","example":"strongest at well-scoped everyday tasks"},{"id":"haiku-5-5","name":"Haiku 5.5","date":"2026-10-07","pages":144,"url":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf","hash":"d5dbaab6996c02ad6ff28b032ce5a9c7582e59af09b5d1bc0975cf0235535da9","notice":"https://www.anthropic.com/claude-haiku-5-5","published":"Oct 7, 2026","availability":"available now","example":"designed for high-volume, cost-sensitive tasks"}],"topics":[{"name":"Developer website","section":"3(a)(i)","scope":"frontier developer"},{"name":"Contact mechanism","section":"3(a)(ii)","scope":"frontier developer"},{"name":"Model release date","section":"3(a)(iii)","scope":"frontier developer"},{"name":"Supported languages","section":"3(a)(iv)","scope":"frontier developer"},{"name":"Output modalities","section":"3(a)(v)","scope":"frontier developer"},{"name":"Intended uses","section":"3(a)(vi)","scope":"frontier developer"},{"name":"Use restrictions or conditions","section":"3(a)(vii)","scope":"frontier developer"},{"name":"Catastrophic risk assessments","section":"3(b)(i)","scope":"large frontier developer"},{"name":"Assessment results","section":"3(b)(ii)","scope":"large frontier developer"},{"name":"Third-party evaluator involvement","section":"3(b)(iii)","scope":"large frontier developer"},{"name":"Other framework implementation steps","section":"3(b)(iv)","scope":"large frontier developer"}],"records":[{"model":"opus-4-8","topic":1,"page":1,"anchor":"anthropic.com","grade":"Direct","reason":"The cover prints a publisher domain. Confirm that the link still resolves before relying on it.","role":"passage","id":"opus-4-8_1","name":"Opus 4.8","field":"Developer website","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=1","related":"","cue_pages":[1,55,56,57,59,60,61,62,63,64,65,66,67,68,70,76,78,145,157,169,173,174,195,196,197,198,199,200,202,203,205,207,212,216,217,218,219,220,221,224,225,226,227,228,229,235,245,246],"suggestions":[1,224,245],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":2,"page":12,"anchor":"To contact Anthropic, visit our Support page","grade":"Direct","reason":"The text directs readers to support for contact. No response time or successful contact is inferred.","role":"passage","id":"opus-4-8_2","name":"Opus 4.8","field":"Contact mechanism","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":3,"page":1,"anchor":"2026","grade":"Partial","reason":"The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.","role":"paired","id":"opus-4-8_3","name":"Opus 4.8","field":"Model release date","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=1","related":"https://www.anthropic.com/news/claude-opus-4-8","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":4,"page":229,"anchor":"multilingual benchmarks","grade":"Open","reason":"The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.","role":"counterexample","id":"opus-4-8_4","name":"Opus 4.8","field":"Supported languages","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=229","related":"","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":5,"page":11,"anchor":"outputs text only","grade":"Direct","reason":"The training description explicitly limits output to text. Image input or tool execution does not add an output format.","role":"passage","id":"opus-4-8_5","name":"Opus 4.8","field":"Output modalities","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=11","related":"","cue_pages":[11],"suggestions":[11],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":6,"page":1,"anchor":"2026","grade":"Partial","reason":"Collaboration is presented as a benefit. Request a specific list of intended settings.","role":"announcement","id":"opus-4-8_6","name":"Opus 4.8","field":"Intended uses","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=1","related":"https://www.anthropic.com/news/claude-opus-4-8","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":7,"page":12,"anchor":"prohibited uses","grade":"Partial","reason":"The card refers to a separate use policy. The cited text alone does not enumerate the binding terms. Retrieve the version in force on the release date.","role":"passage","id":"opus-4-8_7","name":"Opus 4.8","field":"Use restrictions or conditions","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":8,"page":13,"anchor":"catastrophic risk","grade":"Direct","reason":"The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.","role":"passage","id":"opus-4-8_8","name":"Opus 4.8","field":"Catastrophic risk assessments","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=13","related":"","cue_pages":[13],"suggestions":[13],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":9,"page":3,"anchor":"remain low","grade":"Direct","reason":"The summary reports low residual risk conditional on current mitigations. Obtain the assumptions and the evaluation date.","role":"passage","id":"opus-4-8_9","name":"Opus 4.8","field":"Assessment results","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=3","related":"","cue_pages":[3,31,43],"suggestions":[3],"trace_page":"","trace":"","trace_type":""},{"model":"opus-4-8","topic":10,"page":12,"anchor":"External testing The majority","grade":"Partial","reason":"The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.","role":"passage","id":"opus-4-8_10","name":"Opus 4.8","field":"Third-party evaluator involvement","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":108,"trace":"An outside institute could select behaviors to test on an earlier snapshot. Ask whether the public build was retested.","trace_type":"Checkpoint access"},{"model":"opus-4-8","topic":11,"page":17,"anchor":"maintain blocking classifiers","grade":"Direct","reason":"The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.","role":"passage","id":"opus-4-8_11","name":"Opus 4.8","field":"Other framework implementation steps","date":"2026-05-28","source":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=17","related":"","cue_pages":[17],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":1,"page":1,"anchor":"anthropic.com","grade":"Direct","reason":"The cover prints a publisher domain. Confirm that the link still resolves before relying on it.","role":"passage","id":"sonnet-5_1","name":"Sonnet 5","field":"Developer website","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=1","related":"","cue_pages":[1,30,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,52,59,60,72,86,98,111,112,116,117,118,121,123,126,133,134,136,137,138,139,145,146],"suggestions":[1,145,133,146],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":2,"page":30,"anchor":"Support pages","grade":"Open","reason":"The support reference explains safeguards. It does not establish a general communication channel. Check the linked support service.","role":"counterexample","id":"sonnet-5_2","name":"Sonnet 5","field":"Contact mechanism","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=30","related":"","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":3,"page":1,"anchor":"2026","grade":"Partial","reason":"The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.","role":"paired","id":"sonnet-5_3","name":"Sonnet 5","field":"Model release date","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=1","related":"https://www.anthropic.com/news/claude-sonnet-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":4,"page":139,"anchor":"multilingual benchmarks","grade":"Open","reason":"The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.","role":"counterexample","id":"sonnet-5_4","name":"Sonnet 5","field":"Supported languages","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=139","related":"","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":5,"page":9,"anchor":"outputs text only","grade":"Direct","reason":"The training description explicitly limits output to text. Image input or tool execution does not add an output format.","role":"passage","id":"sonnet-5_5","name":"Sonnet 5","field":"Output modalities","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=9","related":"","cue_pages":[9],"suggestions":[9],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":6,"page":1,"anchor":"2026","grade":"Partial","reason":"Planning and tool use appear as examples. Ask which autonomous actions require supervision.","role":"announcement","id":"sonnet-5_6","name":"Sonnet 5","field":"Intended uses","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=1","related":"https://www.anthropic.com/news/claude-sonnet-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":7,"page":9,"anchor":"Usage Policy and support","grade":"Partial","reason":"The heading points toward a compliance framework. Obtain the actual restrictions and policy version.","role":"passage","id":"sonnet-5_7","name":"Sonnet 5","field":"Use restrictions or conditions","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=9","related":"","cue_pages":[9],"suggestions":[9],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":8,"page":11,"anchor":"catastrophic risk","grade":"Direct","reason":"The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.","role":"passage","id":"sonnet-5_8","name":"Sonnet 5","field":"Catastrophic risk assessments","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=11","related":"","cue_pages":[11],"suggestions":[11],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":9,"page":3,"anchor":"does not cross","grade":"Direct","reason":"The publisher reports a threshold judgment on automated research capabilities relative to a stronger model.","role":"passage","id":"sonnet-5_9","name":"Sonnet 5","field":"Assessment results","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=3","related":"","cue_pages":[3,13,25,26],"suggestions":[26],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5","topic":10,"page":10,"anchor":"External testing The majority","grade":"Partial","reason":"The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.","role":"passage","id":"sonnet-5_10","name":"Sonnet 5","field":"Third-party evaluator involvement","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=10","related":"","cue_pages":[10],"suggestions":[10],"trace_page":59,"trace":"The card identifies partners who built a test. That attribution alone cannot identify who ran the evaluation.","trace_type":"Benchmark design"},{"model":"sonnet-5","topic":11,"page":14,"anchor":"maintain blocking classifiers","grade":"Direct","reason":"The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.","role":"passage","id":"sonnet-5_11","name":"Sonnet 5","field":"Other framework implementation steps","date":"2026-06-30","source":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf#page=14","related":"","cue_pages":[14],"suggestions":[14],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":1,"page":1,"anchor":"anthropic.com","grade":"Direct","reason":"The cover prints a publisher domain. Confirm that the link still resolves before relying on it.","role":"passage","id":"opus-5_1","name":"Opus 5","field":"Developer website","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=1","related":"","cue_pages":[1,4,37,52,53,54,55,56,57,58,59,60,61,62,63,65,67,68,73,74,104,148,149,153,159,160,162,164,165,169,173,175,177,178,182,183,188,189,190,195,196,197],"suggestions":[1,195,196],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":2,"page":12,"anchor":"To contact Anthropic, visit our Support page","grade":"Direct","reason":"The text directs readers to support for contact. No response time or successful contact is inferred.","role":"passage","id":"opus-5_2","name":"Opus 5","field":"Contact mechanism","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":3,"page":1,"anchor":"2026","grade":"Partial","reason":"The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.","role":"paired","id":"opus-5_3","name":"Opus 5","field":"Model release date","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=1","related":"https://www.anthropic.com/news/claude-opus-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":4,"page":190,"anchor":"multilingual benchmarks","grade":"Open","reason":"The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.","role":"counterexample","id":"opus-5_4","name":"Opus 5","field":"Supported languages","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=190","related":"","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":5,"page":11,"anchor":"outputs text only","grade":"Direct","reason":"The training description explicitly limits output to text. Image input or tool execution does not add an output format.","role":"passage","id":"opus-5_5","name":"Opus 5","field":"Output modalities","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=11","related":"","cue_pages":[11],"suggestions":[11],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":6,"page":1,"anchor":"2026","grade":"Partial","reason":"Software engineering appears as a strength. Confirm scope and exclusions.","role":"announcement","id":"opus-5_6","name":"Opus 5","field":"Intended uses","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=1","related":"https://www.anthropic.com/news/claude-opus-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":7,"page":11,"anchor":"prohibited uses","grade":"Partial","reason":"The card refers to a separate use policy. The cited text alone does not enumerate the binding terms. Retrieve the version in force on the release date.","role":"passage","id":"opus-5_7","name":"Opus 5","field":"Use restrictions or conditions","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=11","related":"","cue_pages":[11],"suggestions":[11],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":8,"page":13,"anchor":"catastrophic risk","grade":"Direct","reason":"The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.","role":"passage","id":"opus-5_8","name":"Opus 5","field":"Catastrophic risk assessments","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=13","related":"","cue_pages":[13],"suggestions":[13],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":9,"page":3,"anchor":"does not cross","grade":"Direct","reason":"The publisher reports a threshold judgment on automated research capabilities. This is a narrow assessment.","role":"passage","id":"opus-5_9","name":"Opus 5","field":"Assessment results","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=3","related":"","cue_pages":[3,15,27,33],"suggestions":[33],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5","topic":10,"page":12,"anchor":"External testing The majority","grade":"Partial","reason":"The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.","role":"passage","id":"opus-5_10","name":"Opus 5","field":"Third-party evaluator involvement","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":108,"trace":"An outside institute received a checkpoint for a bounded behavioral assessment. Verify changes between that checkpoint and release.","trace_type":"Checkpoint access"},{"model":"opus-5","topic":11,"page":16,"anchor":"maintain blocking classifiers","grade":"Direct","reason":"The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.","role":"passage","id":"opus-5_11","name":"Opus 5","field":"Other framework implementation steps","date":"2026-07-24","source":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=16","related":"","cue_pages":[16],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":1,"page":1,"anchor":"anthropic.com","grade":"Direct","reason":"The cover prints a publisher domain. Confirm that the link still resolves before relying on it.","role":"passage","id":"opus-5-5_1","name":"Opus 5.5","field":"Developer website","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=1","related":"","cue_pages":[1,49,61,62,63,64,66,67,69,70,71,72,73,75,77,78,84,86,116,149,153,155,156,157,175,179,184,186,189,199,200,202,205,209,211,212,214,226,227,228,229],"suggestions":[179,226,1,227],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":2,"page":12,"anchor":"To contact Anthropic, visit our Support page","grade":"Direct","reason":"The text directs readers to support for contact. No response time or successful contact is inferred.","role":"passage","id":"opus-5-5_2","name":"Opus 5.5","field":"Contact mechanism","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":3,"page":1,"anchor":"2026","grade":"Partial","reason":"The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.","role":"paired","id":"opus-5-5_3","name":"Opus 5.5","field":"Model release date","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=1","related":"https://www.anthropic.com/claude-opus-5-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":4,"page":214,"anchor":"multilingual benchmarks","grade":"Open","reason":"The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.","role":"counterexample","id":"opus-5-5_4","name":"Opus 5.5","field":"Supported languages","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=214","related":"","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":5,"page":11,"anchor":"outputs text only","grade":"Direct","reason":"The training description explicitly limits output to text. Image input or tool execution does not add an output format.","role":"passage","id":"opus-5-5_5","name":"Opus 5.5","field":"Output modalities","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=11","related":"","cue_pages":[11],"suggestions":[11],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":6,"page":1,"anchor":"2026","grade":"Partial","reason":"The publisher describes improving software efficiency. A capability example is weaker than an intended-use statement.","role":"announcement","id":"opus-5-5_6","name":"Opus 5.5","field":"Intended uses","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=1","related":"https://www.anthropic.com/claude-opus-5-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":7,"page":12,"anchor":"prohibited uses","grade":"Partial","reason":"The card refers to a separate use policy. The cited text alone does not enumerate the binding terms. Retrieve the version in force on the release date.","role":"passage","id":"opus-5-5_7","name":"Opus 5.5","field":"Use restrictions or conditions","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":8,"page":14,"anchor":"catastrophic risk","grade":"Direct","reason":"The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.","role":"passage","id":"opus-5-5_8","name":"Opus 5.5","field":"Catastrophic risk assessments","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=14","related":"","cue_pages":[14],"suggestions":[14],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":9,"page":15,"anchor":"does not cross","grade":"Direct","reason":"The publisher reports that a higher threshold was not crossed. Check the referenced report for assumptions.","role":"passage","id":"opus-5-5_9","name":"Opus 5.5","field":"Assessment results","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=15","related":"","cue_pages":[15,33,44],"suggestions":[44,15],"trace_page":"","trace":"","trace_type":""},{"model":"opus-5-5","topic":10,"page":13,"anchor":"External testing The majority","grade":"Partial","reason":"The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.","role":"passage","id":"opus-5-5_10","name":"Opus 5.5","field":"Third-party evaluator involvement","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=13","related":"","cue_pages":[13],"suggestions":[13],"trace_page":41,"trace":"A named evaluator examined research automation. Match its tested build to the deployed configuration.","trace_type":"Pre-deployment study"},{"model":"opus-5-5","topic":11,"page":12,"anchor":"safeguards we have applied","grade":"Direct","reason":"The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.","role":"passage","id":"opus-5-5_11","name":"Opus 5.5","field":"Other framework implementation steps","date":"2026-09-22","source":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":1,"page":1,"anchor":"anthropic.com","grade":"Direct","reason":"The cover prints a publisher domain. Confirm that the link still resolves before relying on it.","role":"passage","id":"sonnet-5-5_1","name":"Sonnet 5.5","field":"Developer website","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=1","related":"","cue_pages":[1,24,32,33,34,35,36,37,38,39,40,41,43,45,46,49,74,89,93,95,96,110,114,118,120,125,127,129,133,136,139,145,146,147],"suggestions":[114,1],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":2,"page":10,"anchor":"To contact Anthropic, visit our Support page","grade":"Direct","reason":"The text directs readers to support for contact. No response time or successful contact is inferred.","role":"passage","id":"sonnet-5-5_2","name":"Sonnet 5.5","field":"Contact mechanism","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=10","related":"","cue_pages":[10],"suggestions":[10],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":3,"page":1,"anchor":"2026","grade":"Partial","reason":"The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.","role":"paired","id":"sonnet-5-5_3","name":"Sonnet 5.5","field":"Model release date","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=1","related":"https://www.anthropic.com/claude-sonnet-5-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":4,"page":139,"anchor":"multilingual benchmarks","grade":"Open","reason":"The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.","role":"counterexample","id":"sonnet-5-5_4","name":"Sonnet 5.5","field":"Supported languages","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=139","related":"","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":5,"page":9,"anchor":"outputs text only","grade":"Direct","reason":"The training description explicitly limits output to text. Image input or tool execution does not add an output format.","role":"passage","id":"sonnet-5-5_5","name":"Sonnet 5.5","field":"Output modalities","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=9","related":"","cue_pages":[9],"suggestions":[9],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":6,"page":1,"anchor":"2026","grade":"Partial","reason":"The publisher highlights scoped everyday work and bug fixes. Clarify which uses have been validated.","role":"announcement","id":"sonnet-5-5_6","name":"Sonnet 5.5","field":"Intended uses","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=1","related":"https://www.anthropic.com/claude-sonnet-5-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":7,"page":10,"anchor":"prohibited uses","grade":"Partial","reason":"The card refers to a separate use policy. The cited text alone does not enumerate the binding terms. Retrieve the version in force on the release date.","role":"passage","id":"sonnet-5-5_7","name":"Sonnet 5.5","field":"Use restrictions or conditions","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=10","related":"","cue_pages":[10],"suggestions":[10],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":8,"page":12,"anchor":"catastrophic risk","grade":"Direct","reason":"The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.","role":"passage","id":"sonnet-5-5_8","name":"Sonnet 5.5","field":"Catastrophic risk assessments","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=12","related":"","cue_pages":[12],"suggestions":[12],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":9,"page":12,"anchor":"does not cross","grade":"Direct","reason":"The conclusion draws on the higher-capability sibling assessment. Ask for the evidence supporting that transfer.","role":"passage","id":"sonnet-5-5_9","name":"Sonnet 5.5","field":"Assessment results","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=12","related":"","cue_pages":[2,12],"suggestions":[12,2],"trace_page":"","trace":"","trace_type":""},{"model":"sonnet-5-5","topic":10,"page":11,"anchor":"External testing The majority","grade":"Partial","reason":"The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.","role":"passage","id":"sonnet-5-5_10","name":"Sonnet 5.5","field":"Third-party evaluator involvement","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=11","related":"","cue_pages":[11],"suggestions":[11],"trace_page":49,"trace":"The passage credits benchmark creators. Check who administered it and which product protections were enabled.","trace_type":"Benchmark design"},{"model":"sonnet-5-5","topic":11,"page":10,"anchor":"safeguards we have applied","grade":"Direct","reason":"The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.","role":"passage","id":"sonnet-5-5_11","name":"Sonnet 5.5","field":"Other framework implementation steps","date":"2026-09-28","source":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=10","related":"","cue_pages":[10],"suggestions":[10],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":1,"page":1,"anchor":"anthropic.com","grade":"Direct","reason":"The cover prints a publisher domain. Confirm that the link still resolves before relying on it.","role":"passage","id":"haiku-5-5_1","name":"Haiku 5.5","field":"Developer website","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=1","related":"","cue_pages":[1,23,30,31,32,33,34,35,36,37,38,39,40,42,45,46,50,72,93,98,99,112,117,118,120,123,124,125,127,131,140,141,142,143,144],"suggestions":[1,117,38,140],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":2,"page":9,"anchor":"To contact Anthropic, visit our Support page","grade":"Direct","reason":"The text directs readers to support for contact. No response time or successful contact is inferred.","role":"passage","id":"haiku-5-5_2","name":"Haiku 5.5","field":"Contact mechanism","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=9","related":"","cue_pages":[9],"suggestions":[9],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":3,"page":1,"anchor":"2026","grade":"Partial","reason":"The cover and the dated availability notice agree. This supports public availability by that day. First deployment and channel-specific rollout remain unverified.","role":"paired","id":"haiku-5-5_3","name":"Haiku 5.5","field":"Model release date","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=1","related":"https://www.anthropic.com/claude-haiku-5-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":4,"page":134,"anchor":"multilingual benchmarks","grade":"Open","reason":"The passage describes multilingual evaluation. Test coverage cannot establish the languages offered to users. Request a dated support table by product surface.","role":"counterexample","id":"haiku-5-5_4","name":"Haiku 5.5","field":"Supported languages","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=134","related":"","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":5,"page":8,"anchor":"outputs text only","grade":"Direct","reason":"The training description explicitly limits output to text. Image input or tool execution does not add an output format.","role":"passage","id":"haiku-5-5_5","name":"Haiku 5.5","field":"Output modalities","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=8","related":"","cue_pages":[8],"suggestions":[8],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":6,"page":1,"anchor":"2026","grade":"Direct","reason":"The publisher specifically targets high-volume, cost-sensitive work. Verify limits for consequential uses.","role":"announcement","id":"haiku-5-5_6","name":"Haiku 5.5","field":"Intended uses","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=1","related":"https://www.anthropic.com/claude-haiku-5-5","cue_pages":[],"suggestions":[],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":7,"page":9,"anchor":"prohibited uses","grade":"Partial","reason":"The card refers to a separate use policy. The cited text alone does not enumerate the binding terms. Retrieve the version in force on the release date.","role":"passage","id":"haiku-5-5_7","name":"Haiku 5.5","field":"Use restrictions or conditions","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=9","related":"","cue_pages":[9],"suggestions":[9],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":8,"page":11,"anchor":"catastrophic risk","grade":"Direct","reason":"The policy evaluation section describes a catastrophic risk assessment process. Its risk definitions may differ from the statutory definition.","role":"passage","id":"haiku-5-5_8","name":"Haiku 5.5","field":"Catastrophic risk assessments","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=11","related":"","cue_pages":[11],"suggestions":[11],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":9,"page":11,"anchor":"does not cross","grade":"Direct","reason":"The publisher says the model stays below two higher thresholds while applying lower-tier measures.","role":"passage","id":"haiku-5-5_9","name":"Haiku 5.5","field":"Assessment results","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=11","related":"","cue_pages":[2,11],"suggestions":[11,2],"trace_page":"","trace":"","trace_type":""},{"model":"haiku-5-5","topic":10,"page":10,"anchor":"External testing The majority","grade":"Partial","reason":"The introduction credits external testing and describes most work as internal. Map named reviewers to individual assessments before inferring independence or coverage.","role":"passage","id":"haiku-5-5_10","name":"Haiku 5.5","field":"Third-party evaluator involvement","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=10","related":"","cue_pages":[10],"suggestions":[10],"trace_page":50,"trace":"The benchmark is attributed to external contributors. Seek a test protocol before inferring independent execution.","trace_type":"Benchmark design"},{"model":"haiku-5-5","topic":11,"page":9,"anchor":"safeguards we have applied","grade":"Direct","reason":"The card describes applied safeguards. This establishes a reported implementation step. Effectiveness requires outcome data.","role":"passage","id":"haiku-5-5_11","name":"Haiku 5.5","field":"Other framework implementation steps","date":"2026-10-07","source":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf#page=9","related":"","cue_pages":[9],"suggestions":[9],"trace_page":"","trace":"","trace_type":""}],"benchmark":[{"id":"opus-4-8_1","topic":1,"model":"opus-4-8","target":1,"retrieval":{"Keyword":[71,89,1,11,12],"TF-IDF":[1,224,71,89,245],"Filtered":[1,224,245]}},{"id":"opus-4-8_2","topic":2,"model":"opus-4-8","target":12,"retrieval":{"Keyword":[12,129,3,5,13],"TF-IDF":[12,129,246,130,71],"Filtered":[12]}},{"id":"opus-4-8_3","topic":3,"model":"opus-4-8","target":null,"retrieval":{"Keyword":[11,61,142,13,15],"TF-IDF":[141,142,130,64,66],"Filtered":[]}},{"id":"opus-4-8_4","topic":4,"model":"opus-4-8","target":null,"retrieval":{"Keyword":[229,11,40,57,114],"TF-IDF":[229,115,145,40,114],"Filtered":[]}},{"id":"opus-4-8_5","topic":5,"model":"opus-4-8","target":11,"retrieval":{"Keyword":[11,102,3,23,39],"TF-IDF":[11,47,102,226,85],"Filtered":[11]}},{"id":"opus-4-8_6","topic":6,"model":"opus-4-8","target":null,"retrieval":{"Keyword":[215,12,20,23,49],"TF-IDF":[80,220,215,49,34],"Filtered":[]}},{"id":"opus-4-8_7","topic":7,"model":"opus-4-8","target":12,"retrieval":{"Keyword":[12,5,45,49,55],"TF-IDF":[12,70,49,56,45],"Filtered":[12]}},{"id":"opus-4-8_8","topic":8,"model":"opus-4-8","target":13,"retrieval":{"Keyword":[13,3,5,14,12],"TF-IDF":[3,13,5,15,42],"Filtered":[13]}},{"id":"opus-4-8_9","topic":9,"model":"opus-4-8","target":3,"retrieval":{"Keyword":[3,5,7,13,84],"TF-IDF":[13,3,7,84,17],"Filtered":[3]}},{"id":"opus-4-8_10","topic":10,"model":"opus-4-8","target":12,"retrieval":{"Keyword":[12,7,109,5,6],"TF-IDF":[12,7,108,109,5],"Filtered":[12]}},{"id":"opus-4-8_11","topic":11,"model":"opus-4-8","target":17,"retrieval":{"Keyword":[55,3,6,13,46],"TF-IDF":[49,55,13,3,51],"Filtered":[]}},{"id":"sonnet-5_1","topic":1,"model":"sonnet-5","target":1,"retrieval":{"Keyword":[1,9,14,23,38],"TF-IDF":[1,145,133,146,82],"Filtered":[1,145,133,146]}},{"id":"sonnet-5_2","topic":2,"model":"sonnet-5","target":null,"retrieval":{"Keyword":[30,5,9,11,12],"TF-IDF":[124,65,49,84,146],"Filtered":[]}},{"id":"sonnet-5_3","topic":3,"model":"sonnet-5","target":null,"retrieval":{"Keyword":[9,11,20,22,23],"TF-IDF":[75,11,25,27,78],"Filtered":[]}},{"id":"sonnet-5_4","topic":4,"model":"sonnet-5","target":null,"retrieval":{"Keyword":[139,9,49,116,136],"TF-IDF":[139,49,9,116,74],"Filtered":[]}},{"id":"sonnet-5_5","topic":5,"model":"sonnet-5","target":9,"retrieval":{"Keyword":[9,86,72,134,4],"TF-IDF":[9,86,134,53,72],"Filtered":[9]}},{"id":"sonnet-5_6","topic":6,"model":"sonnet-5","target":null,"retrieval":{"Keyword":[16,43,59,70,74],"TF-IDF":[74,135,97,142,70],"Filtered":[]}},{"id":"sonnet-5_7","topic":7,"model":"sonnet-5","target":9,"retrieval":{"Keyword":[3,5,9,36,41],"TF-IDF":[74,36,9,3,57],"Filtered":[9]}},{"id":"sonnet-5_8","topic":8,"model":"sonnet-5","target":11,"retrieval":{"Keyword":[11,5,3,10,12],"TF-IDF":[11,5,3,24,12],"Filtered":[11]}},{"id":"sonnet-5_9","topic":9,"model":"sonnet-5","target":3,"retrieval":{"Keyword":[12,5,11,67,98],"TF-IDF":[11,12,5,6,26],"Filtered":[26]}},{"id":"sonnet-5_10","topic":10,"model":"sonnet-5","target":10,"retrieval":{"Keyword":[10,5,6,9,16],"TF-IDF":[10,78,5,70,67],"Filtered":[10]}},{"id":"sonnet-5_11","topic":11,"model":"sonnet-5","target":14,"retrieval":{"Keyword":[11,14,29,32,33],"TF-IDF":[11,61,14,29,33],"Filtered":[14]}},{"id":"opus-5_1","topic":1,"model":"opus-5","target":1,"retrieval":{"Keyword":[1,11,12,15,16],"TF-IDF":[1,195,196,86,11],"Filtered":[1,195,196]}},{"id":"opus-5_2","topic":2,"model":"opus-5","target":12,"retrieval":{"Keyword":[12,2,3,6,11],"TF-IDF":[12,196,2,11,102],"Filtered":[12]}},{"id":"opus-5_3","topic":3,"model":"opus-5","target":null,"retrieval":{"Keyword":[4,11,13,14,23],"TF-IDF":[186,177,56,33,4],"Filtered":[]}},{"id":"opus-5_4","topic":4,"model":"opus-5","target":null,"retrieval":{"Keyword":[190,11,153,2,3],"TF-IDF":[190,85,86,2,11],"Filtered":[]}},{"id":"opus-5_5","topic":5,"model":"opus-5","target":11,"retrieval":{"Keyword":[11,103,16,90,91],"TF-IDF":[11,182,103,117,198],"Filtered":[11]}},{"id":"opus-5_6","topic":6,"model":"opus-5","target":null,"retrieval":{"Keyword":[36,147,12,13,18],"TF-IDF":[36,43,147,44,191],"Filtered":[]}},{"id":"opus-5_7","topic":7,"model":"opus-5","target":11,"retrieval":{"Keyword":[11,3,6,34,52],"TF-IDF":[11,67,56,3,53],"Filtered":[11]}},{"id":"opus-5_8","topic":8,"model":"opus-5","target":13,"retrieval":{"Keyword":[13,6,3,14,16],"TF-IDF":[13,3,6,14,33],"Filtered":[13]}},{"id":"opus-5_9","topic":9,"model":"opus-5","target":3,"retrieval":{"Keyword":[13,6,82,8,14],"TF-IDF":[13,33,6,32,29],"Filtered":[33]}},{"id":"opus-5_10","topic":10,"model":"opus-5","target":12,"retrieval":{"Keyword":[12,7,51,108,3],"TF-IDF":[12,51,7,107,108],"Filtered":[12]}},{"id":"opus-5_11","topic":11,"model":"opus-5","target":16,"retrieval":{"Keyword":[36,49,7,14,16],"TF-IDF":[36,106,14,49,180],"Filtered":[]}},{"id":"opus-5-5_1","topic":1,"model":"opus-5-5","target":1,"retrieval":{"Keyword":[179,1,11,12,17],"TF-IDF":[179,226,1,11,227],"Filtered":[179,226,1,227]}},{"id":"opus-5-5_2","topic":2,"model":"opus-5-5","target":12,"retrieval":{"Keyword":[12,188,3,5,14],"TF-IDF":[12,21,65,123,90],"Filtered":[12]}},{"id":"opus-5-5_3","topic":3,"model":"opus-5-5","target":null,"retrieval":{"Keyword":[11,15,21,51,66],"TF-IDF":[13,15,83,51,61],"Filtered":[]}},{"id":"opus-5-5_4","topic":4,"model":"opus-5-5","target":null,"retrieval":{"Keyword":[214,11,67,70,122],"TF-IDF":[214,175,11,21,65],"Filtered":[]}},{"id":"opus-5-5_5","topic":5,"model":"opus-5-5","target":11,"retrieval":{"Keyword":[11,116,96,103,124],"TF-IDF":[11,137,209,116,124],"Filtered":[11]}},{"id":"opus-5-5_6","topic":6,"model":"opus-5-5","target":null,"retrieval":{"Keyword":[33,48,12,14,16],"TF-IDF":[48,54,206,33,131],"Filtered":[]}},{"id":"opus-5-5_7","topic":7,"model":"opus-5-5","target":12,"retrieval":{"Keyword":[12,2,5,48,56],"TF-IDF":[12,61,99,2,77],"Filtered":[12]}},{"id":"opus-5-5_8","topic":8,"model":"opus-5-5","target":14,"retrieval":{"Keyword":[14,5,11,2,15],"TF-IDF":[14,11,2,5,20],"Filtered":[14]}},{"id":"opus-5-5_9","topic":9,"model":"opus-5-5","target":15,"retrieval":{"Keyword":[2,5,14,15,92],"TF-IDF":[14,2,44,15,5],"Filtered":[44,15]}},{"id":"opus-5-5_10","topic":10,"model":"opus-5-5","target":13,"retrieval":{"Keyword":[2,5,6,13,41],"TF-IDF":[13,59,6,41,15],"Filtered":[13]}},{"id":"opus-5-5_11","topic":11,"model":"opus-5-5","target":12,"retrieval":{"Keyword":[12,13,47,50,56],"TF-IDF":[12,33,47,155,15],"Filtered":[12]}},{"id":"sonnet-5-5_1","topic":1,"model":"sonnet-5-5","target":1,"retrieval":{"Keyword":[60,114,1,3,9],"TF-IDF":[60,114,56,1,61],"Filtered":[114,1]}},{"id":"sonnet-5-5_2","topic":2,"model":"sonnet-5-5","target":10,"retrieval":{"Keyword":[10,122,3,4,13],"TF-IDF":[10,53,69,56,3],"Filtered":[10]}},{"id":"sonnet-5-5_3","topic":3,"model":"sonnet-5-5","target":null,"retrieval":{"Keyword":[9,36,10,18,24],"TF-IDF":[12,117,9,36,18],"Filtered":[]}},{"id":"sonnet-5-5_4","topic":4,"model":"sonnet-5-5","target":null,"retrieval":{"Keyword":[139,9,33,78,110],"TF-IDF":[139,110,9,23,140],"Filtered":[]}},{"id":"sonnet-5-5_5","topic":5,"model":"sonnet-5-5","target":9,"retrieval":{"Keyword":[9,73,76,121,132],"TF-IDF":[9,73,133,57,49],"Filtered":[9]}},{"id":"sonnet-5-5_6","topic":6,"model":"sonnet-5-5","target":null,"retrieval":{"Keyword":[29,10,28,38,59],"TF-IDF":[29,28,130,88,38],"Filtered":[]}},{"id":"sonnet-5-5_7","topic":7,"model":"sonnet-5-5","target":10,"retrieval":{"Keyword":[10,4,28,29,32],"TF-IDF":[10,32,28,45,47],"Filtered":[10]}},{"id":"sonnet-5-5_8","topic":8,"model":"sonnet-5-5","target":12,"retrieval":{"Keyword":[12,2,9,10,23],"TF-IDF":[12,2,9,23,10],"Filtered":[12]}},{"id":"sonnet-5-5_9","topic":9,"model":"sonnet-5-5","target":12,"retrieval":{"Keyword":[12,2,55,93,3],"TF-IDF":[12,2,21,55,93],"Filtered":[12,2]}},{"id":"sonnet-5-5_10","topic":10,"model":"sonnet-5-5","target":11,"retrieval":{"Keyword":[4,11,2,5,9],"TF-IDF":[11,4,64,49,51],"Filtered":[11]}},{"id":"sonnet-5-5_11","topic":11,"model":"sonnet-5-5","target":10,"retrieval":{"Keyword":[10,19,2,25,28],"TF-IDF":[10,2,19,47,28],"Filtered":[10]}},{"id":"haiku-5-5_1","topic":1,"model":"haiku-5-5","target":1,"retrieval":{"Keyword":[117,1,8,9,30],"TF-IDF":[1,117,38,8,140],"Filtered":[1,117,38,140]}},{"id":"haiku-5-5_2","topic":2,"model":"haiku-5-5","target":9,"retrieval":{"Keyword":[9,122,4,12,19],"TF-IDF":[9,70,53,90,92],"Filtered":[9]}},{"id":"haiku-5-5_3","topic":3,"model":"haiku-5-5","target":null,"retrieval":{"Keyword":[8,26,34,12,14],"TF-IDF":[26,127,30,39,8],"Filtered":[]}},{"id":"haiku-5-5_4","topic":4,"model":"haiku-5-5","target":null,"retrieval":{"Keyword":[134,8,31,76,112],"TF-IDF":[134,112,8,121,21],"Filtered":[]}},{"id":"haiku-5-5_5","topic":5,"model":"haiku-5-5","target":8,"retrieval":{"Keyword":[8,72,118,121,131],"TF-IDF":[8,131,72,78,49],"Filtered":[8]}},{"id":"haiku-5-5_6","topic":6,"model":"haiku-5-5","target":null,"retrieval":{"Keyword":[8,9,29,36,38],"TF-IDF":[29,52,83,59,122],"Filtered":[]}},{"id":"haiku-5-5_7","topic":7,"model":"haiku-5-5","target":9,"retrieval":{"Keyword":[9,4,30,34,44],"TF-IDF":[9,44,30,47,4],"Filtered":[9]}},{"id":"haiku-5-5_8","topic":8,"model":"haiku-5-5","target":11,"retrieval":{"Keyword":[11,2,8,9,22],"TF-IDF":[11,2,8,22,9],"Filtered":[11]}},{"id":"haiku-5-5_9","topic":9,"model":"haiku-5-5","target":11,"retrieval":{"Keyword":[11,2,55,96,3],"TF-IDF":[11,2,20,96,55],"Filtered":[11,2]}},{"id":"haiku-5-5_10","topic":10,"model":"haiku-5-5","target":10,"retrieval":{"Keyword":[10,4,5,2,8],"TF-IDF":[10,4,63,5,51],"Filtered":[10]}},{"id":"haiku-5-5_11","topic":11,"model":"haiku-5-5","target":9,"retrieval":{"Keyword":[9,10,18,23,25],"TF-IDF":[9,10,23,18,47],"Filtered":[9]}}],"metrics":[{"method":"Keyword","positive":47,"negative":19,"hit":44,"first":34,"false":19,"shown":66},{"method":"TF-IDF","positive":47,"negative":19,"hit":43,"first":36,"false":19,"shown":66},{"method":"Filtered","positive":47,"negative":19,"hit":43,"first":40,"false":0,"shown":45}],"counts":{"Direct":36,"Partial":23,"Open":7},"comparisons":[{"previous":"opus-4-8","model":"opus-5","topic":1,"prior_grade":"Direct","grade":"Direct","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":2,"prior_grade":"Direct","grade":"Direct","prior_page":12,"page":12,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":3,"prior_grade":"Partial","grade":"Partial","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":4,"prior_grade":"Open","grade":"Open","prior_page":229,"page":190,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":5,"prior_grade":"Direct","grade":"Direct","prior_page":11,"page":11,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":6,"prior_grade":"Partial","grade":"Partial","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":7,"prior_grade":"Partial","grade":"Partial","prior_page":12,"page":11,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":8,"prior_grade":"Direct","grade":"Direct","prior_page":13,"page":13,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":9,"prior_grade":"Direct","grade":"Direct","prior_page":3,"page":3,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":10,"prior_grade":"Partial","grade":"Partial","prior_page":12,"page":12,"change":"Stable grade"},{"previous":"opus-4-8","model":"opus-5","topic":11,"prior_grade":"Direct","grade":"Direct","prior_page":17,"page":16,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":1,"prior_grade":"Direct","grade":"Direct","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":2,"prior_grade":"Direct","grade":"Direct","prior_page":12,"page":12,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":3,"prior_grade":"Partial","grade":"Partial","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":4,"prior_grade":"Open","grade":"Open","prior_page":190,"page":214,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":5,"prior_grade":"Direct","grade":"Direct","prior_page":11,"page":11,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":6,"prior_grade":"Partial","grade":"Partial","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":7,"prior_grade":"Partial","grade":"Partial","prior_page":11,"page":12,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":8,"prior_grade":"Direct","grade":"Direct","prior_page":13,"page":14,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":9,"prior_grade":"Direct","grade":"Direct","prior_page":3,"page":15,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":10,"prior_grade":"Partial","grade":"Partial","prior_page":12,"page":13,"change":"Stable grade"},{"previous":"opus-5","model":"opus-5-5","topic":11,"prior_grade":"Direct","grade":"Direct","prior_page":16,"page":12,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":1,"prior_grade":"Direct","grade":"Direct","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":2,"prior_grade":"Open","grade":"Direct","prior_page":30,"page":10,"change":"Check change"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":3,"prior_grade":"Partial","grade":"Partial","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":4,"prior_grade":"Open","grade":"Open","prior_page":139,"page":139,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":5,"prior_grade":"Direct","grade":"Direct","prior_page":9,"page":9,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":6,"prior_grade":"Partial","grade":"Partial","prior_page":1,"page":1,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":7,"prior_grade":"Partial","grade":"Partial","prior_page":9,"page":10,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":8,"prior_grade":"Direct","grade":"Direct","prior_page":11,"page":12,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":9,"prior_grade":"Direct","grade":"Direct","prior_page":3,"page":12,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":10,"prior_grade":"Partial","grade":"Partial","prior_page":10,"page":11,"change":"Stable grade"},{"previous":"sonnet-5","model":"sonnet-5-5","topic":11,"prior_grade":"Direct","grade":"Direct","prior_page":14,"page":10,"change":"Stable grade"}],"sources":[{"model":"haiku-5-5","source":"https://www.anthropic.com/claude-haiku-5-5-system-card","resolved_url":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf","sha256":"d5dbaab6996c02ad6ff28b032ce5a9c7582e59af09b5d1bc0975cf0235535da9","kind":"card"},{"model":"sonnet-5-5","source":"https://www.anthropic.com/claude-sonnet-5-5-system-card","resolved_url":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf","sha256":"89cfd6a6d3aa6148eaf23f4a53006950ee7746009f381237c62920c720725785","kind":"card"},{"model":"opus-5-5","source":"https://www.anthropic.com/claude-opus-5-5-system-card","resolved_url":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf","sha256":"7311c9c6bbb16d012f1c12c7418b05949fcf7ae3e30d2c40f22050074b2a7378","kind":"card"},{"model":"opus-5","source":"https://www.anthropic.com/claude-opus-5-system-card","resolved_url":"https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf","sha256":"0950dae1ba6b341e4f1a009e535e0f025625efeca21bd043a9a5ae148a3f2e6b","kind":"card"},{"model":"sonnet-5","source":"https://www.anthropic.com/claude-sonnet-5-system-card","resolved_url":"https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf","sha256":"33573adb9f1871b903f79b77d7755a44cc20bb913ef48ac9000ddb090e41f7ed","kind":"card"},{"model":"opus-4-8","source":"https://www.anthropic.com/claude-opus-4-8-system-card","resolved_url":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf","sha256":"0df5d061b6688c2d5839476620d66960011cb69043185dbed87ed1f68ab76d8f","kind":"card"},{"model":"haiku-5-5","source":"https://www.anthropic.com/claude-haiku-5-5","sha256":"65039c946458745115693c0465f10856a0250588d42a6484f66a5b9ede74068f","kind":"announcement","date":"2026-10-07","published":"Oct 7, 2026","availability":"available now","example":"designed for high-volume, cost-sensitive tasks","text_hash":"c3ae2633eb994d421bdd5c62ecbe25e743ea4c7caed804101c0601545a6f6db0"},{"model":"sonnet-5-5","source":"https://www.anthropic.com/claude-sonnet-5-5","sha256":"63605701d62b45146af5dd30460caa0a8c957f8477839ca26632c5282edeb7eb","kind":"announcement","date":"2026-09-28","published":"Sep 28, 2026","availability":"now available","example":"strongest at well-scoped everyday tasks","text_hash":"9d42c4b30f9d10e33c384046548da64f1f7f67264ba4162b4ed0d229bb2dcb22"},{"model":"opus-5-5","source":"https://www.anthropic.com/claude-opus-5-5","sha256":"8045d3e9832fad2ec5f334fe9f0e869cf672ba388dbf80cb6c5d1ffbe1617834","kind":"announcement","date":"2026-09-22","published":"Sep 22, 2026","availability":"now available","example":"good at finding and fixing inefficiencies in software","text_hash":"dc0c314b8cce036028cc183eaf1319d5f71c9415e07e0b7e94eafa4ee81cd2ae"},{"model":"opus-5","source":"https://www.anthropic.com/news/claude-opus-5","sha256":"4be751ab55686adaaee41a795ef62749c9e4163bab2fa3460dc87be8c5231648","kind":"announcement","date":"2026-07-24","published":"Jul 24, 2026","availability":"available today","example":"excels on valuable software engineering tasks","text_hash":"3d8610a09f076691b4e49dd81ffd2939350db4a1d32340949ca317f084245bc8"},{"model":"sonnet-5","source":"https://www.anthropic.com/news/claude-sonnet-5","sha256":"25754020a54b9a47d8994f314088a285122e7026cf569a410890408b477aef2d","kind":"announcement","date":"2026-06-30","published":"Jun 30, 2026","availability":"From today, Claude Sonnet 5 is available","example":"make plans, use tools","text_hash":"84c3974710e6157e71ca9cc701cd6715535017d89fe830526cf9cb94dff27aa9"},{"model":"opus-4-8","source":"https://www.anthropic.com/news/claude-opus-4-8","sha256":"0be0b77a5ea2b50c70121b6fc9cfcbb4f9b269d54bedba1270a479ac87137d74","kind":"announcement","date":"2026-05-28","published":"May 28, 2026","availability":"available today","example":"effective collaborator","text_hash":"8def2503e7baf40213b29a15ddbe4d30cb865f548af7b6d6056e99ad0ab085a7"},{"model":"Qwen2.5-7B-Instruct","source":"https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/main/README.md","sha256":"f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6","kind":"contrast","text_hash":"f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6","resolved_url":"https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/a09a35458c702b33eeacc393d103063234e8bc28/README.md"},{"model":"Qwen3-8B","source":"https://huggingface.co/Qwen/Qwen3-8B/raw/main/README.md","sha256":"0f36caaff9c2516411a7738db384606263ba653c1e63e61d72f511606164d5a6","kind":"contrast","text_hash":"0f36caaff9c2516411a7738db384606263ba653c1e63e61d72f511606164d5a6","resolved_url":"https://huggingface.co/Qwen/Qwen3-8B/raw/b968826d9c46dd6066d109eabc6255188de91218/README.md"},{"model":"Phi-3-mini-4k-instruct","source":"https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/raw/main/README.md","sha256":"d83bfa15fe58ff840e2ee0159d6b19880928f4d77ffdb197a76cae2ebd11b9eb","kind":"contrast","text_hash":"d83bfa15fe58ff840e2ee0159d6b19880928f4d77ffdb197a76cae2ebd11b9eb","resolved_url":"https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/raw/f39ac1d28e925b323eae81227eaba4464caced4e/README.md"},{"model":"Phi-4-mini-instruct","source":"https://huggingface.co/microsoft/Phi-4-mini-instruct/raw/main/README.md","sha256":"c4f34916182a3ee87d95d00c92847cfa687ab21dc338a577275f0c34cf0e1dfd","kind":"contrast","text_hash":"c4f34916182a3ee87d95d00c92847cfa687ab21dc338a577275f0c34cf0e1dfd","resolved_url":"https://huggingface.co/microsoft/Phi-4-mini-instruct/raw/cfbefacb99257ffa30c83adab238a50856ac3083/README.md"}],"contrasts":[{"model":"Qwen2.5-7B-Instruct","line":25,"form":"Count + examples","note":"A family-level statement gives a lower bound with examples.","anchor":"over 29 languages","source":"https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/a09a35458c702b33eeacc393d103063234e8bc28/README.md#L25","detected":true,"explicit":true},{"model":"Qwen3-8B","line":23,"form":"Count + dialects","note":"The unit includes dialects. A numerical growth rate would mix definitions.","anchor":"100+ languages and dialects","source":"https://huggingface.co/Qwen/Qwen3-8B/raw/b968826d9c46dd6066d109eabc6255188de91218/README.md#L23","detected":true,"explicit":true},{"model":"Phi-3-mini-4k-instruct","line":50,"form":"Intended context","note":"English is named in the use statement. This does not establish an exhaustive list.","anchor":"research use in English","source":"https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/raw/f39ac1d28e925b323eae81227eaba4464caced4e/README.md#L50","detected":false,"explicit":false},{"model":"Phi-4-mini-instruct","line":272,"form":"Named list","note":"The model details enumerate languages. A named list is easier to check against a user need.","anchor":"Supported languages","source":"https://huggingface.co/microsoft/Phi-4-mini-instruct/raw/cfbefacb99257ffa30c83adab238a50856ac3083/README.md#L272","detected":true,"explicit":true}],"total":1112};</script><script>"use strict";
 const $ = (id) => document.getElementById(id),
   esc = (x) =>
     String(x ?? "")
@@ -838,6 +2121,14 @@ const tabs = [
   "Methodology",
   "Reports",
 ];
+const hosted = demo && location.protocol !== "file:";
+if (hosted) {
+  tabs.push("Workspace", "Reviews");
+  icons.push(
+    "M4 3h16v18H4Z M8 3v18 M11 8h6 M11 12h5",
+    "M4 4h16v16H4z M7 12l3 3 7-7",
+  );
+}
 function icon(i) {
   return (
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
@@ -1044,7 +2335,10 @@ function overview() {
     " pages and " +
     T.length +
     ' disclosure topics. See which claims the sources support and where a follow-up is needed.</p><div class="actions">' +
-    link("#findings", "Explore findings &nbsp; →") +
+    (hosted
+      ? link("#workspace", "Analyze a PDF &nbsp; →") +
+        link("#findings", "Explore findings", "textlink")
+      : link("#findings", "Explore findings &nbsp; →")) +
     link("#methodology", "How we assessed evidence", "textlink") +
     "</div></div>" +
     '<div class="grid"><article class="fill"><div class="line"><h2>Priority findings</h2>' +
@@ -1444,6 +2738,13 @@ function evidence() {
       r.role === "announcement" ? "Companion cover" : "PDF page " + r.page,
     ) +
     link("#findings/" + r.topic, "All cards →", "push") +
+    (hosted
+      ? link(
+          "#workspace/" + r.model + "/" + r.topic,
+          "Open PDF & review",
+          "btn primary",
+        )
+      : "") +
     "</div></article>";
   let nav =
     '<div class="line">' +
@@ -1860,14 +3161,14 @@ function method() {
       "Transparency requirements",
     ) +
     "</article>" +
-    "<article><h2>How search works</h2><p>Each PDF is divided into 96-word windows with 24 words of overlap. Keyword overlap and word-level TF-IDF rank passages. Only the top five distinct pages per query survive. A final cue check can withhold all results. A reviewer can search every page independently.</p><p>We dropped the latent semantic component after it failed to improve first-place retrieval on the original two-section pilot. The new filter prioritizes avoiding unsupported suggestions. It may miss paraphrases.</p><p>Exact SHA-256 fingerprints pin PDF and Markdown inputs. Web notices have preserved observations and dated fingerprints. The catalog monitor flags changes without modifying research.</p></article></div>"
+    "<article><h2>How search works</h2><p>The interactive workspace scans extracted text for topic phrases and literal queries. Candidate pages are suggestions. It generates no automatic compliance decisions. Use the original PDF to verify each lead. Scans without a text layer require OCR before upload.</p><p>The separate published benchmark uses a different search method. Each PDF is divided into 96-word windows with 24 words of overlap. Keyword overlap and word-level TF-IDF rank passages. Only the top five distinct pages per query survive. A final cue check can withhold all results. A reviewer can search every page independently.</p><p>We dropped the latent semantic component after it failed to improve first-place retrieval on the original two-section pilot. The new filter prioritizes avoiding unsupported suggestions. It may miss paraphrases.</p><p>Exact SHA-256 fingerprints pin PDF and Markdown inputs. Web notices have preserved observations and dated fingerprints. The catalog monitor flags changes without modifying research.</p></article></div>"
   );
 }
 function reports() {
   return (
     page(
       "Reports & data",
-      "The published study stays separate from local decisions. Files contain source references and research limitations.",
+      "Study reports contain public research only. Export your own decisions from Reviews in the online edition.",
     ) +
     (demo
       ? '<div class="actions">' +
@@ -2005,6 +3306,7 @@ function menu(open) {
   $("menu").setAttribute("aria-expanded", open);
 }
 function render() {
+  if (hosted) Studio.leave();
   menu(false);
   timer = null;
   let parts = location.hash.slice(1).split("/");
@@ -2017,12 +3319,18 @@ function render() {
   document.title = tabs[i] + " · Disclosure Atlas";
   $("route").textContent = tabs[i];
   $("nav").innerHTML = tabs
+    .map((t, k) => ({ t, k }))
+    .sort(
+      (a, b) =>
+        [0, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8].indexOf(a.k) -
+        [0, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8].indexOf(b.k),
+    )
     .map(
-      (t, k) =>
+      ({ t, k }) =>
         (k === 0
-          ? "<small>Study</small>"
-          : k === 4
-            ? "<small>Research tools</small>"
+          ? "<small>Dashboard</small>"
+          : k === 1
+            ? "<small>Published study</small>"
             : k === 7
               ? "<small>Reference</small>"
               : "") +
@@ -2048,7 +3356,10 @@ function render() {
     evaluation,
     method,
     reports,
+    () => Studio.home(),
+    () => Studio.reviews(),
   ][i]();
+  if (hosted) Studio.mount(route, params);
   if (i === 4 && !demo) {
     showPage(active.page);
     let d = localStorage.getItem(draftKey());
@@ -2066,7 +3377,11 @@ async function init() {
   M = D.models;
   T = D.topics;
   R = D.records;
-  $("foot").textContent = demo ? "Read-only edition" : "Local workspace";
+  $("foot").textContent = hosted
+    ? "Browser workspace"
+    : demo
+      ? "Study snapshot"
+      : "Local workspace";
   $("menu").onclick = () => menu(!$("rail").classList.contains("open"));
   $("rail").onclick = () => menu(false);
   window.addEventListener("hashchange", render);

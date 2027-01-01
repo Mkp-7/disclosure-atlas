@@ -1,4 +1,4 @@
-"""Build portable public HTML from the study only. No SQLite, drafts or PDF content."""
+"""Build interactive public HTML from the study only. No SQLite, drafts or PDF content."""
 
 import copy
 import json
@@ -30,7 +30,12 @@ def public_html(data):
     )
     if "window.snapshot=" not in text or 'src="/assets' in text:
         raise RuntimeError("Template changed")
-    return text
+    return text.replace(
+        "</head>", "<style>" + asset("studio.css") + "</style></head>"
+    ).replace(
+        "<script>window.snapshot=",
+        "<script>" + asset("studio.js") + "</script><script>window.snapshot=",
+    )
 
 
 def build_site(data):

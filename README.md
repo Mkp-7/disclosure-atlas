@@ -14,11 +14,21 @@
 
 The published grades include 36 direct statements, 23 partial answers and seven open questions. These are AI-assisted research judgments, not independent human decisions. Exact text matching verifies the locations of the anchors, not the truth of the claims. The primary set has a shared publisher and recurring headings. The other two publishers supply four focused contrasts, not additional fully graded releases.
 
+## Use the [browser workspace](https://mkp-7.github.io/disclosure-atlas/#workspace)
+
+No installation, login or local server. Select a published card or open a text-based PDF (50 MB, 600 pages maximum). Search by phrase, choose a topic and open a highlighted passage. Click **Cite page**, supply an alias and rationale, then save a decision. Topic leads are heuristic matches. An empty search does not establish missing disclosure. Use OCR before uploading image-only scans.
+
+- Reviewers can start in blind mode on separate devices, use distinct aliases and open byte-identical PDFs. This mode hides suggested pages and previously saved assessments. It is not an access control mechanism.
+- In [Reviews](https://mkp-7.github.io/disclosure-atlas/#reviews), choose one reviewer, export JSON and securely exchange files. Import the second file for matched comparison by document fingerprint and topic. Print to PDF or download CSV. Withdrawals preserve prior versions.
+- The browser processes files in memory and stores drafts and decisions in IndexedDB. Reopen the same PDF after a refresh to reattach it. Browser storage can be evicted. Export regularly. The export includes filenames, aliases and notes. PDF bytes are excluded. No shared account, cloud sync or automatic transfer of review data.
+- The public site downloads its reader from this repository and fetches built-in PDFs from their original host. It uses PDF.js 6.5.438 from pdfjs-dist (legacy build and worker, bundled resources and [license](docs/vendor/pdfjs/LICENSE)). Third-party hosting and browser extensions are outside the workspace's control. Use non-sensitive documents only.
+- The interactive keyword scan and the offline research benchmark are separate. Within an open report use **Compare another PDF** for normalized page differences or export topic leads.
+
 ## How to inspect a case
 
 Open [a multilingual test passage](https://mkp-7.github.io/disclosure-atlas/#evidence/opus-4-8_4). Follow the source to physical PDF page 229. Ask whether a performance benchmark constitutes a promise of language support. Next, [compare release dates](https://mkp-7.github.io/disclosure-atlas/#findings/3) using both source types. The browser edition runs without an account or API key.
 
-## Run the full workspace
+## Optional Python research pipeline
 
 Use Python 3.13. First build requires an internet connection for public PDFs and pinned Markdown. No paid service, cloud account or GPU is required. Extracted files remain on the machine.
 
@@ -35,10 +45,10 @@ On macOS or Linux use `.venv/bin/python` for the equivalent commands and launch 
 | Capability | Public edition | Local workspace |
 | --- | --- | --- |
 | Findings, comparisons, references, error cases | Yes | Yes |
-| Full resolution source pages | Publisher links | Highlighted previews and originals |
-| Phrase search, reviewer notes and history | No | Yes |
-| Blind task screen and agreement | No | Yes |
-| Revision intake | No | Local staging only |
+| Full resolution source pages | Embedded with highlights | Highlighted previews and originals |
+| Phrase search, reviewer notes and history | IndexedDB | SQLite |
+| Blind task screen and agreement | JSON exchange | Local aliases |
+| Revision intake | In-memory comparison | Local staging |
 
 The local workspace is single-machine software. It does not authenticate reviewers. Drafts use browser storage. Decisions append to `data/reviews.sqlite` and are grouped by dataset version. Use a separate browser profile per reviewer. Back up the journal with the server stopped. Avoid sensitive data in local folders that synchronize to other devices. Use the [pilot protocol](reports/pilot.md) before collecting independent labels or reporting effort.
 
@@ -52,7 +62,7 @@ The local workspace is single-machine software. It does not authenticate reviewe
 
 ## Repository map
 
-`src/extract.py` handles provenance. `src/build.py` calculates search results, comparisons and metrics. `src/app.py` serves local review tools. `src/publish.py` generates linked PDFs. `src/sitebuild.py` produces a self-contained read-only HTML file in docs. `web/` contains the shared interface. `tests/` contains regression and distribution checks.
+`src/extract.py` handles provenance. `src/build.py` calculates search results, comparisons and metrics. `src/app.py` serves local review tools. `src/publish.py` generates linked PDFs. `src/sitebuild.py` produces an interactive site in docs and a separate portable study snapshot. `web/` contains the shared interface. `tests/` contains regression and distribution checks.
 
 The full build regenerates the reports and snapshot. The accompanying walkthrough and screenshot are separate presentation assets. Public sources remain subject to their respective terms. No source PDFs, journal entries or candidate uploads are distributed.
 
