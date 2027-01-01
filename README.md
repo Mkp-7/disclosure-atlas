@@ -22,7 +22,7 @@ No installation, login or local server. Select a published card or open a text-b
 - In [Reviews](https://mkp-7.github.io/disclosure-atlas/#reviews), choose one reviewer, export JSON and securely exchange files. Import the second file for matched comparison by document fingerprint and topic. Print to PDF or download CSV. Withdrawals preserve prior versions.
 - The browser processes files in memory and stores drafts and decisions in IndexedDB. Reopen the same PDF after a refresh to reattach it. Browser storage can be evicted. Export regularly. The export includes filenames, aliases and notes. PDF bytes are excluded. No shared account, cloud sync or automatic transfer of review data.
 - The public site downloads its reader from this repository and fetches built-in PDFs from their original host. It uses PDF.js 6.5.438 from pdfjs-dist (legacy build and worker, bundled resources and [license](docs/vendor/pdfjs/LICENSE)). Third-party hosting and browser extensions are outside the workspace's control. Use non-sensitive documents only.
-- The interactive keyword scan and the offline research benchmark are separate. Within an open report use **Compare another PDF** for normalized page differences or export topic leads.
+- The interactive contextual ranking and the offline research benchmark are separate. Within an open report use **Compare another PDF** for normalized page differences or export topic leads.
 
 ## How to inspect a case
 
@@ -80,4 +80,5 @@ python tests/browser_check.py
 The script starts an isolated loopback server and disposable review journal. It tests citation saving, draft recovery, a blind trial, horizontal overflow and automated WCAG 2.0/2.1 A/AA rules on nine routes at two viewport widths in both editions. A clean scan is not a conformance certification. Manual assistive technology testing remains necessary.
 ## Browser release
 
-The PDFs and walkthrough above document the historical six-card baseline. [Research](https://mkp-7.github.io/disclosure-atlas/#research) adds 11 pinned Markdown cards and 121 exploratory topic screens. [Evaluation](https://mkp-7.github.io/disclosure-atlas/#evaluation) separates live PDF ranking from Python results. [Validation and threat model](reports/validation.md) covers reproducibility, transfer failures, privacy, assets and the uncompleted independent pilot.
+The PDFs and walkthrough above document the historical six-card baseline. [Research](https://mkp-7.github.io/disclosure-atlas/#research) adds 14 pinned Markdown cards and 154 exploratory topic screens. [Evaluation](https://mkp-7.github.io/disclosure-atlas/#evaluation) separates live PDF ranking from Python results. [Validation and threat model](reports/validation.md) covers reproducibility, transfer failures, privacy, assets and the independent pilot protocol.
+

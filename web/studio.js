@@ -231,7 +231,8 @@ const Studio = (() => {
       doc = await loading.promise;
       if (doc.numPages > 600)
         throw Error("Please split reports longer than 600 pages.");
-      const pages = [],
+      const paragraphs = [],
+        pages = [],
         hits = T.map(() => []);
       for (let n = 1; n <= doc.numPages; n++) {
         if (run !== token) {
@@ -242,6 +243,7 @@ const Studio = (() => {
           "Indexing page " + n + " of " + doc.numPages + "…";
         const page = await doc.getPage(n),
           content = await page.getTextContent();
+        paragraphs.push(blocks(content.items));
         const parts = content.items
           .filter((t) => t.str)
           .map((t) => normalize(t.str))
@@ -258,6 +260,7 @@ const Studio = (() => {
       const prior = file;
       file = {
         doc,
+        paragraphs,
         pages,
         hits,
         source: f,
@@ -308,12 +311,15 @@ const Studio = (() => {
         enableXfa: false,
       }).promise;
       if (doc.numPages > 600) throw Error("Page limit");
-      const other = [];
+      const other = [],
+        otherParagraphs = [];
       for (let n = 1; n <= doc.numPages; n++) {
         if (original !== file || !status.isConnected) return;
         const pg = await doc.getPage(n);
+        const { items } = await pg.getTextContent();
+        otherParagraphs.push(blocks(items));
         other.push(
-          (await pg.getTextContent()).items
+          items
             .map((i) => normalize(i.str || ""))
             .filter(Boolean)
             .join(" "),
@@ -342,7 +348,10 @@ const Studio = (() => {
         " · " +
         (otherOnly.join(", ") || "none") +
         ". Empty or scanned pages excluded. A wording or layout change can flag a whole page.";
-      status.insertAdjacentHTML("afterend", passageDiff(file.pages, other));
+      status.insertAdjacentHTML(
+        "afterend",
+        passageDiff(file.paragraphs, otherParagraphs),
+      );
     } catch {
       status.textContent =
         "Unable to compare. Select an unlocked text PDF up to 50 MB and 600 pages.";
@@ -350,12 +359,26 @@ const Studio = (() => {
       if (doc) doc.loadingTask.destroy().catch(() => {});
     }
   }
+  // Infer paragraph breaks from the vertical whitespace between PDF baselines.
+  function blocks(items) {
+    let y = null,
+      parts = [];
+    for (const item of items) {
+      if (!item.str?.trim()) continue;
+      const pos = item.transform[5];
+      if (y !== null && Math.abs(pos - y) > 1.55 * Math.max(6, item.height))
+        parts.push("\n");
+      parts.push(normalize(item.str));
+      y = pos;
+    }
+    return parts.join(" ").trim();
+  }
   function passageDiff(a, b) {
     $("passageDiff")?.remove();
     const chunks = (pages) =>
       pages.flatMap((text, i) =>
         text
-          .split(/(?<=[.!?])\s+(?=[A-Z0-9])/)
+          .split(text.includes("\n") ? /\n/ : /(?<=[.!?])\s+(?=[A-Z0-9])/)
           .map((t) => ({ n: i + 1, t: t.trim() }))
           .filter((x) => x.t),
       );
@@ -386,7 +409,7 @@ const Studio = (() => {
       );
     }
     return (
-      '<details id="passageDiff"><summary>Changed passages</summary><p>First 60 unmatched segments each way, up to 750 characters each. Sentence boundaries approximate paragraphs. Check extraction and formatting.</p>' +
+      '<details id="passageDiff"><summary>Changed passages</summary><p>First 60 unmatched segments each way, up to 750 characters each. Vertical whitespace approximates paragraphs. Continuous text falls back to sentence boundaries. Check extraction and formatting.</p>' +
       side(a, b, "Open file only") +
       side(b, a, "Comparison only") +
       "</details>"
@@ -470,6 +493,7 @@ const Studio = (() => {
         if (!b.isConnected) return;
         if (!t) throw Error();
         f.pages[n - 1] = t;
+        f.paragraphs[n - 1] = t;
         f.ocr.add(n);
         f.hits.splice(0, T.length, ...AtlasRank.rank(f.pages));
         keep();
@@ -539,7 +563,24 @@ const Studio = (() => {
   function caseLinks() {
     if (!$("caseLinks")) return;
     const rows = bundle.map((b) => b.hits[tab - 1][0]);
+    const values = rows.map((h, i) => {
+      if (!h) return "";
+      const segment = bundle[i].pages[h.n - 1].slice(h.pos, h.pos + 100);
+      return (
+        (tab === 3
+          ? segment.match(/\b(?:19|20)\d\d\b/)
+          : tab === 4
+            ? segment.match(/\b\d+\+?(?= languages)/i)
+            : null)?.[0] || ""
+      );
+    });
+    const conflict = new Set(values.filter(Boolean)).size > 1;
     $("caseLinks").innerHTML =
+      (conflict
+        ? '<p class="warn">Different values · ' +
+          esc(values.filter(Boolean).join(" / ")) +
+          " · Check version, dates and counting units.</p>"
+        : "") +
       (new Set(rows.filter(Boolean).map((h) => h.signal)).size > 1
         ? '<p class="warn">Possible conflict - verify polarity and scope.</p>'
         : "") +
@@ -931,7 +972,7 @@ const Studio = (() => {
       .join("");
   }
   function keep() {
-    if (!$("reviewerName") || !file) return;
+    if (!$("reviewerName") || !file || (blind && locked.has(tab))) return;
     identity = $("reviewerName").value.trim();
     const v = {
       page: $("refPage").value,
@@ -1042,6 +1083,12 @@ const Studio = (() => {
     if (!p && grades.slice(0, 2).includes(grade))
       return notice("Cite a page for Direct or Partial.");
     if (blind && locked.has(tab)) return;
+    for (const match of note.matchAll(/\[p\. (\d+)(?: OCR)?\] “([^”]+)”/g)) {
+      if (!file.pages[Number(match[1]) - 1]?.includes(match[2]))
+        return notice(
+          "A quoted passage does not match the cited page. Re-select it from Page text.",
+        );
+    }
     if (
       p &&
       !blind &&
@@ -1068,8 +1115,8 @@ const Studio = (() => {
         seconds: Math.round((Date.now() - started) / 1000),
       };
     try {
-      await append([item]);
       if (blind) locked.add(item.topic);
+      await append([item]);
       delete drafts[k];
       if (db) await storeData("drafts", (s) => s.delete(k));
       if ($("record") && getKey() === k) {
@@ -1085,6 +1132,7 @@ const Studio = (() => {
           : "Export before leaving this session",
       );
     } catch {
+      locked.delete(item.topic);
       notice("Couldn't save. Free browser storage and retry.");
     }
   }
@@ -1465,3 +1513,4 @@ const Studio = (() => {
   }
   return { home, reviews, leave, mount, guard };
 })();
+

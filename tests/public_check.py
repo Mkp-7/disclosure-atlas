@@ -59,10 +59,21 @@ extra = json.loads(
     .removesuffix(";")
 )
 assert extra["bench"] == json.loads((root / "data/browser.json").read_text())
-assert len(extra["cards"]) == 11
+assert len(extra["cards"]) == 14
 for c, ref in zip(
     extra["cards"], json.loads((root / "data/transfer.json").read_text())
 ):
     assert len(c.pop("ranks")) == len(c["labels"]) == 11
     assert len(c.pop("context")) == 11
     assert c == ref
+
+import sqlite3
+
+with sqlite3.connect(":memory:") as db:
+    aggregates = db.execute(
+        (root / "data/retrieval.sql").read_text(encoding="utf-8-sig"),
+        {"snapshot": json.dumps(extra["bench"])},
+    ).fetchall()
+    overall = next(row for row in aggregates if row[0] == "overall")
+    assert overall[2:5] == (47, 45, 47) and overall[6:8] == (19, 0)
+    print("Browser page MRR", overall[5])

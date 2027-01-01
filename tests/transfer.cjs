@@ -27,7 +27,7 @@ const output = JSON.stringify({
   bench: require("../data/browser.json"),
 }).replaceAll("<", "\\u003c");
 fs.writeFileSync("web/results.js", "const Results=" + output + ";\n");
-for (const kind of ["contrast", "transfer"]) {
+for (const kind of ["contrast", "transfer", "holdout"]) {
   for (const key of ["ranks", "context"]) {
     const r = cards
       .filter((c) => c.kind === kind)

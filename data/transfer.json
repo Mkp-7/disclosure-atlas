@@ -226,5 +226,65 @@
       0,
       0
     ]
+  },
+  {
+    "model": "falcon-7b-instruct",
+    "resolved_url": "https://huggingface.co/tiiuae/falcon-7b-instruct/raw/8782b5c5d8c9290412416618f36a133653e85285/README.md",
+    "sha256": "eec2ab4cc339576a8c6b9b874d2d969147742294895ed62a5f81e8739171ca8f",
+    "kind": "holdout",
+    "note": "English and French are listed, but line 106 warns of limited generalization beyond English. Request French validation before relying on the listing.",
+    "labels": [
+      84,
+      234,
+      0,
+      86,
+      0,
+      34,
+      102,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "model": "bloom",
+    "resolved_url": "https://huggingface.co/bigscience/bloom/raw/7f10a99ce7c08f03c7719a586cb2cbda1433ac05/README.md",
+    "sha256": "dfcc25552c185cdba2436f530678b29e39ae542157484d792145126b43d10770",
+    "kind": "holdout",
+    "note": "Line 241 marks the date as an estimate. Line 628 disavows earlier evaluation results. Ask for the corrected table, approval record and applicable checkpoint.",
+    "labels": [
+      227,
+      243,
+      -241,
+      218,
+      218,
+      476,
+      497,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "model": "DeepSeek-R1",
+    "resolved_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1/raw/56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad/README.md",
+    "sha256": "d26d26ddb518fee60c6c6bf7a708bd751b1619d93a4944f188143693d956c77f",
+    "kind": "holdout",
+    "note": "The service page and contact are explicit. The commercial permissions at line 219 coexist with variant-specific license references on lines 220-222. Resolve the exact derivative first.",
+    "labels": [
+      177,
+      239,
+      0,
+      0,
+      0,
+      -177,
+      -219,
+      0,
+      0,
+      0,
+      0
+    ]
   }
 ]

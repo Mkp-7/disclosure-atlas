@@ -1,14 +1,15 @@
-import csv
 import asyncio
+import csv
 import json
-import sys
 import os
-
-from playwright.async_api import async_playwright
+import sys
 from pathlib import Path
 
+from playwright.async_api import async_playwright
+
 base = sys.argv[1] if len(sys.argv) > 1 else "https://mkp-7.github.io/disclosure-atlas/"
-data = list(csv.DictReader(open("data/assessments.csv")))
+with open("data/assessments.csv", encoding="utf8") as source:
+    data = list(csv.DictReader(source))
 
 
 async def main():
@@ -39,7 +40,7 @@ async def main():
         results = await asyncio.gather(
             *[measure(r["model"]) for r in data if r["topic"] == "1"]
         )
-        allrows = sum(results, [])
+        allrows = [item for batch in results for item in batch]
         for i in [0, *range(1, 12)]:
             items = [r for r in allrows if not i or r[0] == i]
             pos = [r for r in items if r[1]]

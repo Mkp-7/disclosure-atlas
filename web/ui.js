@@ -259,7 +259,7 @@ function overview() {
     ' disclosure topics. See which claims the sources support and where a follow-up is needed.</p><div class="actions">' +
     (hosted
       ? link("#workspace", "Analyze a PDF &nbsp; →") +
-        link("#research", "Explore 11 more cards", "textlink")
+        link("#research", "Explore 14 more cards", "textlink")
       : link("#findings", "Explore findings &nbsp; →")) +
     link("#methodology", "How we assessed evidence", "textlink") +
     "</div></div>" +

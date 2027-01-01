@@ -57,8 +57,15 @@ const Research = (() => {
     return (
       page(
         "Cross-publisher research",
-        "11 additional Markdown cards across seven publisher accounts. Screen all 121 questions separately from the 66 PDF assessments. Open means no qualifying line was coded in this pass. It does not establish an omission or legal obligation.",
+        "14 additional Markdown cards across ten publisher accounts. Screen all 154 questions separately from the 66 PDF assessments. Open means no qualifying line was coded in this pass. It does not establish an omission or legal obligation.",
       ) +
+      "<article><small>Correction check · BLOOM</small><h2>Which results still stand?</h2><p>The " +
+      out(url(cards[12], 628), "publisher warning") +
+      " says earlier evaluation results were incorrect and released without approval. It does not identify every affected score. Preserve the revision and request the corrected table before using historical numbers to compare systems.</p><p>For " +
+      out(url(cards[11], 86), "Falcon") +
+      ", English and French are listed together, yet " +
+      out(url(cards[11], 106), "the limitations section") +
+      " cautions about generalization beyond English. Treat this as a qualification. Ask for language-specific performance and error rates before routing French-language requests.</p></article>" +
       "<article><small>Investigation · release identity</small><h2>Can a model name identify the tested release?</h2><p>OLMo 2 reused names after a tokenization change and retraining. A report keyed only to the name could attach earlier results to a replacement checkpoint. Request the revision, evaluation date and mapping of preview to current weights before relying on the comparison.</p>" +
       out(url(cards[5], 19), "Inspect the update at lines 17-19") +
       "<h3>Do larger language counts mean broader validated access?</h3><p>" +
@@ -100,7 +107,7 @@ const Research = (() => {
         .join("") +
       "</article>" +
       "<article><h2>Transfer test · exact line retrieval</h2>" +
-      ["transfer", "contrast"]
+      ["holdout", "transfer", "contrast"]
         .map((kind) => {
           const values = cards
             .filter((c) => c.kind === kind)
@@ -112,7 +119,9 @@ const Research = (() => {
             "<p><b>" +
             (kind === "transfer"
               ? "Seven additional cards"
-              : "Four earlier comparison cards") +
+              : kind === "holdout"
+                ? "Three cards after ranking freeze"
+                : "Four earlier comparison cards") +
             "</b> · " +
             values.filter((x) => x === 1).length +
             "/" +
@@ -133,7 +142,7 @@ const Research = (() => {
           );
         })
         .join("") +
-      "<p>The context search uses overlapping three-line windows and additional topic cues. A hit means the reference line falls within the window. This broader target is easier and was developed after inspecting errors. Each raw line was treated as one search unit. This deliberately tests short contexts. Headings and values often split across lines. Weak matches include partial references such as language tags. Uncoded topics are excluded. These are convenience samples with single-pass reference coding, not an independent blind benchmark. Do not pool with page results.</p><p>Direct requires explicit responsive text. Partial includes indirect clues, caveats and incomplete dates. Generic safety evaluations do not answer the catastrophic-risk questions. Publisher websites include product pages. Follow source links to check the surrounding text.</p>" +
+      "<p>Falcon, BLOOM and DeepSeek were coded after freezing the ranker at commit 1c933cc and before scoring them. A fourth candidate required authorization and was excluded. The context search uses overlapping three-line windows and additional topic cues. A hit means the reference line falls within the window. This broader target is easier and was developed after inspecting errors. Each raw line was treated as one search unit. This deliberately tests short contexts. Headings and values often split across lines. Weak matches include partial references such as language tags. Uncoded topics are excluded. These are convenience samples with single-pass reference coding, not an independent blind benchmark. Do not pool with page results.</p><p>Direct requires explicit responsive text. Partial includes indirect clues, caveats and incomplete dates. Generic safety evaluations do not answer the catastrophic-risk questions. Publisher websites include product pages. Follow source links to check the surrounding text.</p>" +
       out(
         "https://github.com/Mkp-7/disclosure-atlas/blob/main/data/transfer.json",
         "Pinned source manifest and annotations",
@@ -160,7 +169,7 @@ const Research = (() => {
         ) +
         "<span>→</span>" +
         tag(n > 0 ? "Direct" : n ? "Partial" : "Open") +
-        "</div><p>" +
+        "</div><p><b>Card-level note</b> · " +
         esc(c.note) +
         '</p><p class="help wrap">Raw line rank · ' +
         (r === null ? "no reference" : r || "miss") +
@@ -168,7 +177,7 @@ const Research = (() => {
         (r === null ? "no reference" : c.context[i] || "miss") +
         "<br>SHA-256 · " +
         c.sha256 +
-        '</p><button id="context">Find surrounding passages</button><div id="contexts" role="status"></div>';
+        '</p><button id="context">Verify source and find passages</button><div id="contexts" role="status"></div>';
       $("context").onclick = async (e) => {
         const box = $("contexts");
         box.textContent = "Checking pinned source…";
@@ -189,7 +198,15 @@ const Research = (() => {
             { chunks, hits: ranked } = AtlasRank.markdown(lines),
             hits = ranked[i];
           box.innerHTML =
-            hits
+            (n
+              ? '<div class="note wrap"><b>Verified revision · coded line ' +
+                Math.abs(n) +
+                "</b><p>" +
+                esc(lines[Math.abs(n) - 1]) +
+                "</p></div>"
+              : "") +
+            "<h3>Independent search suggestions</h3>" +
+            (hits
               .slice(0, 5)
               .map(
                 (h) =>
@@ -200,13 +217,31 @@ const Research = (() => {
                   "</p>",
               )
               .join("") ||
-            "No contextual cue found. Check the source directly.";
+              "No contextual cue found. Check the source directly.");
         } catch {
           box.textContent =
             "Could not verify this revision. Use the pinned source link.";
         }
       };
       $("gridCards").innerHTML =
+        '<h3>Source relationships</h3><p class="help">Select a topic to trace it across the source cards. Each connection represents a coded reference. Open questions remain visible below.</p><div class="relations">' +
+        T.map(
+          (t, k) =>
+            '<button data-question="' +
+            k +
+            '" aria-pressed="' +
+            (i === k) +
+            '">' +
+            esc(t.name) +
+            "<br><b>" +
+            cards.filter((b) => b.labels[k]).length +
+            " / " +
+            cards.length +
+            "</b></button>",
+        ).join("") +
+        '</div><div class="branch">' +
+        esc(T[i].name) +
+        " ↓</div>" +
         "<h3>Compare this question</h3>" +
         cards
           .map(
@@ -222,7 +257,17 @@ const Research = (() => {
           )
           .join("");
       $("gridCards")
-        .querySelectorAll("button")
+        .querySelectorAll("[data-question]")
+        .forEach(
+          (btn, k) =>
+            (btn.onclick = () => {
+              $("dimension").value = k + 1;
+              update();
+              $("dimension").focus();
+            }),
+        );
+      $("gridCards")
+        .querySelectorAll("[data-select]")
         .forEach(
           (b, j) =>
             (b.onclick = () => {

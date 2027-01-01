@@ -112,6 +112,11 @@ with TemporaryDirectory() as sandbox, sync_playwright() as pw:
     )
     assert "French" in p.text_content("#readText")
     p.fill("#refPage", "2")
+    p.locator("#readText").evaluate(
+        "el=>{el.closest('details').open=true;window.getSelection().selectAllChildren(el)}"
+    )
+    p.click("#quote")
+    assert "French" in p.input_value("#remarks")
     save(p, "Reader One", "Direct")
     p.fill("#remarks", "Changed view of evidence.")
     p.select_option("#vote", "Partial")
@@ -120,6 +125,12 @@ with TemporaryDirectory() as sandbox, sync_playwright() as pw:
     p.wait_for_function("document.querySelectorAll('[data-restore]').length===2")
     p.click('a[href="#reviews"]')
     p.wait_for_selector("#saveJson")
+    p.click("#brief summary")
+    p.fill("#affected", "Readers")
+    p.click("#draftLetter")
+    assert "Readers" in p.inner_text(
+        "#preview"
+    ) and "records custodian" in p.inner_text("#preview")
     a = export(p, "qa.json")
     assert all(m == "GET" and u.startswith(base) for m, u in requests)
     p.reload()
@@ -155,6 +166,31 @@ with TemporaryDirectory() as sandbox, sync_playwright() as pw:
     p.goto(base + "#research")
     p.click("#context")
     p.wait_for_selector("#contexts a", timeout=30000)
+    assert "Verified revision" in p.inner_text("#contexts")
+    p.click('[data-question="3"]')
+    p.click('[data-select="11"]')
+    assert p.input_value("#dimension") == "4" and p.input_value("#card") == "11"
+    p.click("#context")
+    p.wait_for_selector("#contexts .note", timeout=20000)
+    assert "French" in p.inner_text("#contexts .note")
+    p.goto(base + "#workspace")
+    with pymupdf.open() as doc:
+        doc.new_page().insert_text((50, 100), "Supported languages: 10 languages.")
+        other = doc.tobytes()
+    p.locator("#upload").set_input_files(
+        [
+            {"name": name, "mimeType": "application/pdf", "buffer": data}
+            for name, data in [("first.pdf", raw), ("second.pdf", other)]
+        ]
+    )
+    p.wait_for_selector("#caseLinks", state="attached")
+    p.locator("#caseLinks").evaluate("el=>el.closest('details').open=true")
+    p.select_option("#focusTopic", "4")
+    assert p.locator("[data-case]").count() == 2
+    p.click('[data-case="0"]')
+    p.wait_for_function(
+        "document.querySelector('.fileline strong').textContent==='first.pdf'"
+    )
     p.goto(base + "#evaluation")
     p.wait_for_selector("text=45 / 47")
     assert not errors, errors

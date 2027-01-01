@@ -10,7 +10,7 @@ The original public keyword scan selected the target first for 15 of 47 single-p
 
 ## External sources
 
-The [manifest](../data/transfer.json) pins eleven additional README files. Each array follows [topic order](../data/topics.json). Positive numbers indicate direct line references, negative numbers partial references and zeros unassigned questions. The absolute value is a one-based source line. Coding is exploratory and single-pass. An open cell may reflect incomplete review. No labels certify that another passage cannot answer the question. The scope is the card itself, excluding linked policies and technical papers.
+The [manifest](../data/transfer.json) pins fourteen additional README files. Each array follows [topic order](../data/topics.json). Positive numbers indicate direct line references, negative numbers partial references and zeros unassigned questions. The absolute value is a one-based source line. Coding is exploratory and single-pass. An open cell may reflect incomplete review. No labels certify that another passage cannot answer the question. The scope is the card itself, excluding linked policies and technical papers.
 
 Run `python tests/fetch_transfer.py` then `node tests/transfer.cjs` and `python src/sitebuild.py` after the core build. The transfer script verifies every byte digest and regenerates embedded results without storing raw documents in Git. A rank of zero means retrieval missed a selected line. Null means no target. The stricter raw-line test exposes failures when formatting, heading boundaries or indirect descriptions obscure meaning. Interactive three-line context search is a separate aid. A context hit requires the selected reference line to fall inside a returned three-line window. These exploratory results use a wider target and additional cues developed after inspecting the raw-line errors. Independent validation remains pending.
 
@@ -26,3 +26,9 @@ No human pilot or time savings are claimed. Use two separate clean profiles and 
 
 Blind mode removes assistance from the interface and locks completed topics for that session. It cannot prevent reloading, alternate tabs or reading the public source code. Controlled independent evaluation requires separate supervision.
 
+
+## Stress test after the ranking freeze
+
+Commit 1c933cc fixes both ranking methods before the Falcon, BLOOM and DeepSeek labels were assigned. A fourth candidate, Gemma 2 9B IT, required authenticated access and was excluded. Exact raw-line retrieval placed 4 of 16 references first and 4 in the first five. The three-line method placed 5 first and 7 in the first five. This sample shows that the strong PDF numbers do not establish performance across publishers. Topics, source units and document formatting all differ. The same analyst selected references and built the scoring code. Use the digest-checked coded line alongside search results.
+
+[SQLite aggregation](../data/retrieval.sql) reports first hit, top five, withhold counts and mean reciprocal rank by model and topic. Run the public check to recompute the overall PDF MRR of 0.9752. A miss contributes zero and non-targets are excluded. The 154 Markdown cells include 50 selected references and 104 open cells. Open cells were not used as ground-truth negatives.
