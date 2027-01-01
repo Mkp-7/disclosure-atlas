@@ -68,7 +68,7 @@ function count(list, g) {
   return list.filter((r) => r.grade === g).length;
 }
 function pct(n, d) {
-  return d ? ((100 * n) / d).toFixed(0) + "%" : "—";
+  return d ? ((100 * n) / d).toFixed(1) + "%" : "—";
 }
 function link(h, t, cls = "btn") {
   return '<a class="' + cls + '" href="' + h + '">' + t + "</a>";
@@ -532,7 +532,18 @@ function passage(r) {
               "<mark>" + esc(r.anchor) + "</mark>",
             )) +
         "</blockquote>") +
-    (r.trace ? '<div class="note"><strong>'+r.trace_type+'</strong><p>'+r.trace+'</p>'+out((demo?m.url:'/pdf/'+m.id)+'#page='+r.trace_page,'Second passage · p. '+r.trace_page)+'</div>' : '') +
+    (r.trace
+      ? '<div class="note"><strong>' +
+        r.trace_type +
+        "</strong><p>" +
+        r.trace +
+        "</p>" +
+        out(
+          (demo ? m.url : "/pdf/" + m.id) + "#page=" + r.trace_page,
+          "Second passage · p. " + r.trace_page,
+        ) +
+        "</div>"
+      : "") +
     (r.related
       ? "<p>" +
         out(m.notice, "Announcement · " + m.published) +
@@ -563,6 +574,51 @@ function choices(r) {
   );
 }
 let active, viewPage;
+window.addEventListener("keydown", (event) => {
+  if (
+    route !== "evidence" ||
+    !event.altKey ||
+    !["ArrowUp", "ArrowDown"].includes(event.key)
+  )
+    return;
+  event.preventDefault();
+  const next =
+    (R.indexOf(active) + (event.key === "ArrowDown" ? 1 : -1) + R.length) %
+    R.length;
+  go("evidence/" + R[next].id);
+});
+function traceContext(r) {
+  const b = D.benchmark.find((x) => x.id === r.id);
+  const related = M.map((m) => {
+    const other = row(m.id, r.topic);
+    return (
+      '<a class="tag ' +
+      other.grade +
+      (r.id === other.id ? " selected" : "") +
+      '" href="' +
+      key(other) +
+      '">' +
+      m.name +
+      " · " +
+      other.grade +
+      "</a>"
+    );
+  }).join("");
+  return (
+    '<article><h2>Same question across releases</h2><nav class="record-nav" aria-label="Other evidence records">' +
+    related +
+    "</nav><details><summary>How did search perform on this question?</summary><p>Reference · " +
+    (b.target ? "PDF page " + b.target : "Withhold a single-page answer") +
+    "</p>" +
+    Object.entries(b.retrieval)
+      .map(
+        ([method, v]) =>
+          "<p>" + method + " · " + (v.join(", ") || "withheld") + "</p>",
+      )
+      .join("") +
+    "<p>Ranked pages are search suggestions. The published assessment uses a separate reference record.</p></details></article>"
+  );
+}
 function evidence() {
   const r = (active =
     R.find((v) => v.id === params[0]) || R.find((v) => v.topic === 4));
@@ -606,26 +662,30 @@ function evidence() {
         "Open a cited source to check the wording. Use Next to follow the review sequence.",
       ) +
       choices(r) +
+      '<div class="stack">' +
       content +
-      nav
+      nav +
+      traceContext(r) +
+      "</div>"
     );
   return (
     page(
       "Evidence explorer",
-      "Check the original page, compare it with the assessment and record your own conclusion.",
+      "Check the original page, compare it with the assessment and record your own conclusion. Alt + ↑ or ↓ changes the record.",
     ) +
     choices(r) +
     '<div class="two"><div class="stack">' +
     nav +
     content +
-    '<article><h2>Search this card</h2><form class="pick" onsubmit="searchText(event)"><input aria-label="Exact phrase" id="phrase" maxlength="150" placeholder="Find an exact phrase" required><button>Find</button></form><div id="results" aria-live="polite"></div><p class="help">Filtered candidates · ' +
+    '<button class="mobile" onclick="document.getElementById(\'viewer\').scrollIntoView()">Jump to page preview ↓</button><article><h2>Search this card</h2><form class="pick" onsubmit="searchText(event)"><input aria-label="Exact phrase" id="phrase" maxlength="150" placeholder="Find an exact phrase" required><button>Find</button></form><div id="results" aria-live="polite"></div><p class="help">Filtered candidates · ' +
     (r.suggestions
       .map((n) => '<button onclick="showPage(' + n + ')">' + n + "</button>")
       .join(" ") || "No PDF suggestion") +
     "</p></article>" +
+    traceContext(r) +
     reviewForm(r) +
     "</div>" +
-    '<article class="doc"><div class="line"><button aria-label="Previous page" onclick="showPage(viewPage-1)">←</button><input id="pg" aria-label="Page" style="width:78px" type="number" min="1" max="' +
+    '<article class="doc" id="viewer"><div class="line"><button aria-label="Previous page" onclick="showPage(viewPage-1)">←</button><input id="pg" aria-label="Page" style="width:78px" type="number" min="1" max="' +
     m.pages +
     '" value="' +
     r.page +
@@ -1014,7 +1074,58 @@ function reports() {
       "The published study stays separate from local decisions. Files contain source references and research limitations.",
     ) +
     (demo
-      ? '<div class="actions">'+link('https://github.com/Mkp-7/disclosure-atlas','View repository ↗')+'<button onclick="downloadData()">Export public JSON</button></div><div class="two">'+[['memo.pdf','Executive memo','Decisions and follow-up requests'],['analysis.pdf','Research report','Observations, methods and citations'],['technical.pdf','Technical review','Design decisions and error analysis'],['screening.csv','Evidence register','Download grades and source links'],['benchmark.csv','Evaluation data','Page references and retrieval results'],['walkthrough.mp4','Guided tour','Captioned three-minute walkthrough']].map(([f,t,d])=>'<article><h2>'+t+'</h2><p>'+d+'</p>'+out('https://github.com/Mkp-7/disclosure-atlas/'+(f.endsWith('.pdf')?'blob':'raw')+'/main/reports/'+f,'Open '+f.split('.').at(-1).toUpperCase())+'</article>').join('')+'</div>'
+      ? '<div class="actions">' +
+        link(
+          "https://github.com/Mkp-7/disclosure-atlas",
+          "View repository ↗",
+        ) +
+        '<button onclick="downloadData()">Export public JSON</button></div><div class="two">' +
+        [
+          ["memo.pdf", "Executive memo", "Decisions and follow-up requests"],
+          [
+            "analysis.pdf",
+            "Research report",
+            "Observations, methods and citations",
+          ],
+          [
+            "technical.pdf",
+            "Technical review",
+            "Design decisions and error analysis",
+          ],
+          [
+            "screening.csv",
+            "Evidence register",
+            "Download grades and source links",
+          ],
+          [
+            "benchmark.csv",
+            "Evaluation data",
+            "Page references and retrieval results",
+          ],
+          [
+            "walkthrough.mp4",
+            "Guided tour",
+            "Captioned three-minute walkthrough",
+          ],
+        ]
+          .map(
+            ([f, t, d]) =>
+              "<article><h2>" +
+              t +
+              "</h2><p>" +
+              d +
+              "</p>" +
+              out(
+                "https://github.com/Mkp-7/disclosure-atlas/" +
+                  (f.endsWith(".pdf") ? "blob" : "raw") +
+                  "/main/reports/" +
+                  f,
+                "Open " + f.split(".").at(-1).toUpperCase(),
+              ) +
+              "</article>",
+          )
+          .join("") +
+        "</div>"
       : '<div class="two">' +
         [
           [
@@ -1173,4 +1284,3 @@ init().catch((err) => {
     "Could not load this view. Check the local server and reopen the overview.";
   console.error(err);
 });
-

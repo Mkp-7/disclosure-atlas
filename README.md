@@ -56,3 +56,15 @@ The local workspace is single-machine software. It does not authenticate reviewe
 
 The full build regenerates the reports and snapshot. The accompanying walkthrough and screenshot are separate presentation assets. Public sources remain subject to their respective terms. No source PDFs, journal entries or candidate uploads are distributed.
 
+
+### Optional browser checks
+
+Use a test environment with Playwright 1.60, Edge on Windows or Playwright Chromium on Linux, and axe-core 4.10.3 installed under work. From the root run the following after the study build.
+
+```sh
+python -m pip install playwright==1.60.0
+npm install --prefix work --no-save --ignore-scripts axe-core@4.10.3
+python tests/browser_check.py
+```
+
+The script starts an isolated loopback server and disposable review journal. It tests citation saving, draft recovery, a blind trial, horizontal overflow and automated WCAG 2.0/2.1 A/AA rules on nine routes at two viewport widths in both editions. A clean scan is not a conformance certification. Manual assistive technology testing remains necessary.

@@ -718,3 +718,41 @@ button:focus-visible {
     print-color-adjust: exact;
   }
 }
+main a:not(.btn):not(.tag):not(.listitem):not(.finding) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+main a:not(.btn):hover {
+  text-decoration-thickness: 2px;
+}
+#preview {
+  min-height: 160px;
+  background: #f3f6fa;
+}
+.doc {
+  scroll-margin-top: 80px;
+}
+.record-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.record-nav a {
+  padding: 10px 12px;
+}
+@media (max-width: 800px) {
+  .record-nav a {
+    flex: 1;
+    min-width: 126px;
+  }
+  .line .btn {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
