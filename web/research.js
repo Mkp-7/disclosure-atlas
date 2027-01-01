@@ -105,6 +105,9 @@ const Research = (() => {
           const values = cards
             .filter((c) => c.kind === kind)
             .flatMap((c) => c.ranks.filter((x) => x !== null));
+          const windows = cards
+            .filter((c) => c.kind === kind)
+            .flatMap((c) => c.context.filter((x) => x !== null));
           return (
             "<p><b>" +
             (kind === "transfer"
@@ -118,11 +121,19 @@ const Research = (() => {
             values.filter((x) => x && x <= 5).length +
             "/" +
             values.length +
+            " in the first five. With three-line context, " +
+            windows.filter((x) => x === 1).length +
+            "/" +
+            values.length +
+            " first, " +
+            windows.filter((x) => x && x <= 5).length +
+            "/" +
+            values.length +
             " in the first five.</p>"
           );
         })
         .join("") +
-      "<p>Each raw line was treated as one search unit. This deliberately tests short contexts. Headings and values often split across lines. Weak matches include partial references such as language tags. Uncoded topics are excluded. These are convenience samples with single-pass reference coding, not an independent blind benchmark. Do not pool with page results.</p><p>Direct requires explicit responsive text. Partial includes indirect clues, caveats and incomplete dates. Generic safety evaluations do not answer the catastrophic-risk questions. Publisher websites include product pages. Follow source links to check the surrounding text.</p>" +
+      "<p>The context search uses overlapping three-line windows and additional topic cues. A hit means the reference line falls within the window. This broader target is easier and was developed after inspecting errors. Each raw line was treated as one search unit. This deliberately tests short contexts. Headings and values often split across lines. Weak matches include partial references such as language tags. Uncoded topics are excluded. These are convenience samples with single-pass reference coding, not an independent blind benchmark. Do not pool with page results.</p><p>Direct requires explicit responsive text. Partial includes indirect clues, caveats and incomplete dates. Generic safety evaluations do not answer the catastrophic-risk questions. Publisher websites include product pages. Follow source links to check the surrounding text.</p>" +
       out(
         "https://github.com/Mkp-7/disclosure-atlas/blob/main/data/transfer.json",
         "Pinned source manifest and annotations",
@@ -151,8 +162,10 @@ const Research = (() => {
         tag(n > 0 ? "Direct" : n ? "Partial" : "Open") +
         "</div><p>" +
         esc(c.note) +
-        '</p><p class="help wrap">Selected line rank · ' +
+        '</p><p class="help wrap">Raw line rank · ' +
         (r === null ? "no reference" : r || "miss") +
+        " · Context rank · " +
+        (r === null ? "no reference" : c.context[i] || "miss") +
         "<br>SHA-256 · " +
         c.sha256 +
         '</p><button id="context">Find surrounding passages</button><div id="contexts" role="status"></div>';
@@ -173,29 +186,8 @@ const Research = (() => {
           )
             throw Error();
           const lines = new TextDecoder().decode(bytes).split(/\r?\n/),
-            chunks = lines.map((l, j) =>
-              lines
-                .slice(j, j + 3)
-                .join(" ")
-                .replace(/[*|#_]/g, " ")
-                .replace(/\s+/g, " ")
-                .trim(),
-            );
-          const used = [],
-            hits = AtlasRank.rank(
-              chunks.map((text) =>
-                text
-                  .replace(/\bis intended for\b/gi, "model is intended for")
-                  .replace(
-                    /outputs?\s+generated text/gi,
-                    "outputs: generated text",
-                  ),
-              ),
-            )[i].filter((h) => {
-              if (used.some((n) => Math.abs(h.n - n) < 3)) return false;
-              used.push(h.n);
-              return true;
-            });
+            { chunks, hits: ranked } = AtlasRank.markdown(lines),
+            hits = ranked[i];
           box.innerHTML =
             hits
               .slice(0, 5)

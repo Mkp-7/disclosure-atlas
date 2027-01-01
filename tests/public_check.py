@@ -64,4 +64,5 @@ for c, ref in zip(
     extra["cards"], json.loads((root / "data/transfer.json").read_text())
 ):
     assert len(c.pop("ranks")) == len(c["labels"]) == 11
+    assert len(c.pop("context")) == 11
     assert c == ref

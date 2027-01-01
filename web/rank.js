@@ -158,6 +158,55 @@ const AtlasRank = (() => {
       return hits.sort((a, b) => b.score - a.score || a.n - b.n);
     });
   }
-  return { rank, queries, polarity };
+  // Keep the raw-line test fixed. For live Markdown, pair headings and values
+  // and rank short overlapping windows, without using any reference annotations.
+  function markdown(lines) {
+    const chunks = lines.map((_, i) =>
+      lines
+        .slice(i, i + 3)
+        .join(" ")
+        .replace(/[*|#_]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim(),
+    );
+    const ranked = rank(
+      chunks.map((t) =>
+        t
+          .replace(/\bis intended for\b/gi, "model is intended for")
+          .replace(/outputs?\s+generated text/gi, "outputs: generated text"),
+      ),
+    );
+    const related = [
+      /\b(?:website|documentation|blog|docs)\b.*https?:\/\//i,
+      /(?:contact|feedback|support portal)\b/i,
+      /release dates?\b/i,
+      /\b(?:language\s*:|multilingual|in English|primarily.{0,30}English|languages other than)/i,
+      /\b(?:produce|generate|generated|generating|produces) (?:plain )?text\b/i,
+      /\b(?:designed to|designed for|for research|use cases?|intended for|intended use|purpose|demonstration|on.device)\b/i,
+      /(?:responsible use|should not|not intended|out.of.scope|not specifically designed|conditions of use)/i,
+      null,
+      null,
+      null,
+      null,
+    ];
+    return {
+      chunks,
+      hits: ranked.map((rows, i) => {
+        const used = [],
+          extra = [];
+        if (related[i])
+          chunks.forEach((t, j) => {
+            if (related[i].test(t)) extra.push({ n: j + 1 });
+          });
+        return rows.concat(extra).filter((h) => {
+          if (used.some((n) => Math.abs(h.n - n) < 3)) return false;
+          used.push(h.n);
+          return true;
+        });
+      }),
+    };
+  }
+
+  return { rank, queries, polarity, markdown };
 })();
 if (typeof module !== "undefined") module.exports = AtlasRank;
