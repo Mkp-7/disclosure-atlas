@@ -76,7 +76,7 @@ function count(list, g) {
   return list.filter((r) => r.grade === g).length;
 }
 function pct(n, d) {
-  return d ? ((100 * n) / d).toFixed(1) + "%" : "—";
+  return d ? ((100 * n) / d).toFixed(1) + "%" : "-";
 }
 function link(h, t, cls = "btn") {
   return '<a class="' + cls + '" href="' + h + '">' + t + "</a>";
@@ -247,7 +247,7 @@ function overview() {
     illustration() +
     "<small>Historical study &nbsp; / &nbsp; " +
     M[0].date.slice(0, 7) +
-    " — " +
+    " - " +
     M.at(-1).date.slice(0, 7) +
     "</small><h1>AI disclosure review</h1><p>" +
     M.length +
