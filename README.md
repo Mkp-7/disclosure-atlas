@@ -1,0 +1,58 @@
+# Disclosure Atlas
+
+[Explore the study](https://mkp-7.github.io/disclosure-atlas/) · [Executive memo](reports/memo.pdf) · [Full research](reports/analysis.pdf) · [Walkthrough](reports/walkthrough.mp4) · [Evidence register](reports/screening.csv)
+
+**Which public statements can a reader substantiate about an AI release?** This historical study traces 66 questions to six system cards, six availability notices and four comparison documents. It examines public claims. It does not certify safety or compliance.
+
+[![Review workspace with priority questions, evidence grades and comparison bars](docs/overview.png)](https://mkp-7.github.io/disclosure-atlas/)
+
+## Three things worth checking
+
+- **Languages.** Every primary card describes multilingual testing. The selected passages leave user-facing support unresolved. Compare [four ways of describing language scope](reports/contrasts.csv).
+- **Attribution.** Giving an outside evaluator access to a checkpoint and crediting a partner for benchmark design establish different facts. The [secondary citations](data/traces.csv) document the distinction.
+- **Chronology.** Cover and announcement dates agreed in all six cases. Confirm first deployment separately. The [within-family comparison](reports/comparison.csv) also identifies a change in contact instructions worth checking.
+
+The published grades include 36 direct statements, 23 partial answers and seven open questions. These are AI-assisted research judgments, not independent human decisions. Exact text matching verifies the locations of the anchors, not the truth of the claims. The primary set has a shared publisher and recurring headings. The other two publishers supply four focused contrasts, not additional fully graded releases.
+
+## How to inspect a case
+
+Open [a multilingual test passage](https://mkp-7.github.io/disclosure-atlas/#evidence/opus-4-8_4). Follow the source to physical PDF page 229. Ask whether a performance benchmark constitutes a promise of language support. Next, [compare release dates](https://mkp-7.github.io/disclosure-atlas/#findings/3) using both source types. The browser edition runs without an account or API key.
+
+## Run the full workspace
+
+Use Python 3.13. First build requires an internet connection for public PDFs and pinned Markdown. No paid service, cloud account or GPU is required. Extracted files remain on the machine.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python run.py --build
+.venv\Scripts\python -m unittest discover -s tests
+.\Start.cmd
+```
+
+On macOS or Linux use `.venv/bin/python` for the equivalent commands and launch with `.venv/bin/python run.py`. The app listens on the loopback interface at port 8765. Stop with Ctrl+C. Use `--port 8766` if the default port is occupied.
+
+| Capability | Public edition | Local workspace |
+| --- | --- | --- |
+| Findings, comparisons, references, error cases | Yes | Yes |
+| Full resolution source pages | Publisher links | Highlighted previews and originals |
+| Phrase search, reviewer notes and history | No | Yes |
+| Blind task screen and agreement | No | Yes |
+| Revision intake | No | Local staging only |
+
+The local workspace is single-machine software. It does not authenticate reviewers. Drafts use browser storage. Decisions append to `data/reviews.sqlite` and are grouped by dataset version. Use a separate browser profile per reviewer. Back up the journal with the server stopped. Avoid sensitive data in local folders that synchronize to other devices. Use the [pilot protocol](reports/pilot.md) before collecting independent labels or reporting effort.
+
+## Reproducibility and limitations
+
+- [PDF registry](data/sources.csv) and [companion records](data/companion.json) hold URLs and hashes. Notice excerpts preserve dated observations because live HTML can change. Rebuilding uses those observations. Run `python run.py --monitor` to recheck the live text and discover untracked entries. Weekly monitoring writes a job summary and never changes the reference corpus.
+- Page text uses one-based physical pages. A local Tesseract installation and TESSDATA_PREFIX are optional for scanned PDFs. Baseline cards contain selectable text. Candidate PDFs are compared by normalized page equality. Only upload trusted public material. Changes are staged under ignored data directories and require a new manifest, recorded rationale and a fresh build.
+- [Assessment records](data/assessments.csv) are separate from [ranked results](reports/benchmark.csv). The TF-IDF filter matched 40 of 47 reference pages first and withheld all 19 intentionally unresolved or cross-source suggestions. Labels and queries share development data. This is not a general accuracy claim. See [technical review](reports/technical.pdf) and [the comparison query](data/comparison.sql).
+- [Definitions](https://www.nysenate.gov/legislation/laws/GBS/1420) and [transparency provisions](https://www.nysenate.gov/legislation/laws/GBS/1421) inform the questions. Historical releases predate the January 2027 effective date. Eligibility, exemptions and current statements require separate investigation.
+- AI assisted with coding, document selection, annotation, analysis, tests and writing. Human validation, reviewer independence and reductions in review time are unestablished.
+
+## Repository map
+
+`src/extract.py` handles provenance. `src/build.py` calculates search results, comparisons and metrics. `src/app.py` serves local review tools. `src/publish.py` generates linked PDFs. `src/sitebuild.py` produces a self-contained read-only HTML file in docs. `web/` contains the shared interface. `tests/` contains regression and distribution checks.
+
+The full build regenerates the reports and snapshot. The accompanying walkthrough and screenshot are separate presentation assets. Public sources remain subject to their respective terms. No source PDFs, journal entries or candidate uploads are distributed.
+
