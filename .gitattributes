@@ -1,0 +1,4 @@
+docs/vendor/** -text
+*.png binary
+*.mp4 binary
+*.pdf binary
