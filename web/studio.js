@@ -253,7 +253,7 @@ const Studio = (() => {
         hits = T.map(() => []);
       for (let n = 1; n <= doc.numPages; n++) {
         if (run !== token) {
-          await doc.destroy();
+          await doc.loadingTask.destroy();
           return;
         }
         progress.textContent =
@@ -282,7 +282,7 @@ const Studio = (() => {
         page.cleanup();
       }
       if (run !== token) {
-        await doc.destroy();
+        await doc.loadingTask.destroy();
         return;
       }
       for (const h of hits) h.sort((x, y) => y.score - x.score || x.n - y.n);
@@ -295,10 +295,10 @@ const Studio = (() => {
         name: (m?.name || f.name).slice(0, 240),
         model: M.find((x) => x.hash === fingerprint),
       };
-      if (prior) prior.doc.destroy().catch(() => {});
+      if (prior) prior.doc.loadingTask.destroy().catch(() => {});
       enter();
     } catch (e) {
-      if (doc && doc !== file?.doc) doc.destroy().catch(() => {});
+      if (doc && doc !== file?.doc) doc.loadingTask.destroy().catch(() => {});
       if (token === run)
         progress.innerHTML =
           esc(
@@ -365,7 +365,7 @@ const Studio = (() => {
       status.textContent =
         "Unable to compare. Select an unlocked text PDF up to 50 MB and 600 pages.";
     } finally {
-      if (doc) doc.destroy().catch(() => {});
+      if (doc) doc.loadingTask.destroy().catch(() => {});
     }
   }
   function enter() {

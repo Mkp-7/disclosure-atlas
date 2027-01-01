@@ -32,13 +32,15 @@ with TemporaryDirectory() as sandbox, sync_playwright() as pw:
         channel=os.getenv("ATLAS_BROWSER", "msedge" if os.name == "nt" else "chromium")
     )
 
+    errors = []
+
     def launch(w):
         ctx = b.new_context(
             viewport={"width": w, "height": 880}, device_scale_factor=0.62
         )
         p = ctx.new_page()
         p.set_default_timeout(12000)
-        p.on("pageerror", lambda e: print("pageerror", e))
+        p.on("pageerror", lambda e: errors.append(str(e)))
         p.on("console", lambda x: print(x.text[:160]) if x.type == "error" else None)
         p.on("requestfailed", lambda r: print("failed", r.url[:110]))
         p.goto(base + "#workspace")
@@ -132,6 +134,7 @@ with TemporaryDirectory() as sandbox, sync_playwright() as pw:
         raise
     assert "1 matches" in p.inner_text("#pageInfo").lower()
     p.screenshot(path=sandbox + "/built.png")
+    assert not errors, errors
     b.close()
 server.shutdown()
 print(
